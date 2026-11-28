@@ -1,15 +1,12 @@
 import './style.css';
 import { copy } from './messages.js';
-import { createMusic } from './music.js';
 const DURATION_SECONDS = 36;
 const STAGE_STARTS = [0, 7, 13, 22, 28];
 const byId = (id) => document.getElementById(id);
-const music = createMusic();
 let seconds = 0;
 let playing = false;
 let previousTime;
 let frame;
-let audioGeneration = 0;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function setText(id, text) {
   byId(id).textContent = text;
@@ -30,7 +27,6 @@ function initialise() {
     'replay',
   ])
     setText(id, copy[id]);
-  setText('music-label', copy.music);
   setText('feedback-title', copy.feedback);
   setText('feedback-detail', copy.detail);
   byId('timeline').setAttribute('aria-label', copy.timeline);
@@ -43,7 +39,6 @@ function initialise() {
     seconds = Number(event.target.value);
     render();
   });
-  byId('music').addEventListener('change', syncMusic);
   window.addEventListener('pagehide', dispose);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) setPlaying(false);
@@ -51,26 +46,10 @@ function initialise() {
   render();
   frame = requestAnimationFrame(tick);
 }
-async function syncMusic() {
-  const generation = ++audioGeneration;
-  if (!playing || !byId('music').checked) {
-    music.stop();
-    return;
-  }
-  try {
-    await music.start();
-    if (generation !== audioGeneration && (!playing || !byId('music').checked))
-      music.stop();
-  } catch {
-    byId('music').checked = false;
-    setText('notice', copy.unavailable);
-  }
-}
 function setPlaying(value) {
   if (value && seconds >= DURATION_SECONDS) seconds = 0;
   playing = value;
   previousTime = undefined;
-  void syncMusic();
   render();
 }
 function render() {
@@ -107,6 +86,5 @@ function tick(now) {
 }
 function dispose() {
   cancelAnimationFrame(frame);
-  music.dispose();
 }
 initialise();

@@ -5,7 +5,6 @@ export const copy = {
   play: 'Play',
   pause: 'Pause',
   replay: 'Replay',
-  music: 'Background music',
   timeline: 'Playback position',
   note: 'Illustrative demo. No answer is submitted and no agent is connected.',
   essentials: 'The essentials',
@@ -22,7 +21,6 @@ export const copy = {
   feedback: 'You’ve got it',
   detail: 'The attempt ID keeps old feedback out of your new sitting.',
   evidence: 'Evidence checked against the code',
-  unavailable: 'Music is unavailable. The walkthrough can still play silently.',
   stages: [
     [
       'Start with your own explanation',

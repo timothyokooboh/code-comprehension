@@ -250,13 +250,6 @@ output {
   font: 11px monospace;
   white-space: nowrap;
 }
-label {
-  display: flex;
-  gap: 6px;
-  font-size: 12px;
-  align-items: center;
-  white-space: nowrap;
-}
 input {
   cursor: pointer;
   accent-color: #748b40;
@@ -272,10 +265,6 @@ input {
   font-size: 14px;
   line-height: 1.7;
   color: #606556;
-}
-#notice {
-  color: #855626;
-  font-size: 13px;
 }
 :focus-visible {
   outline: 2px solid #728947;
@@ -319,9 +308,6 @@ input {
   .controls {
     flex-wrap: wrap;
     gap: 10px;
-  }
-  .controls label {
-    width: 100%;
   }
   .scene-heading {
     padding: 20px;
