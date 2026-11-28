@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "visual-tour",
+  "type": "product",
+  "title": "Follow an answer through review",
+  "scope": ["General system architecture"],
+  "snapshot": {
+    "revision": "0123456789012345678901234567890123456789",
+    "capturedAt": "2026-11-26T12:00:00Z",
+    "includesUncommitted": false
+  },
+  "scenes": [
+    {
+      "id": "review",
+      "title": "Submit once. Stay in the quiz.",
+      "demo": {
+        "nodeId": "browser",
+        "title": "Why reject feedback from an earlier attempt?"
+      },
+      "nodes": [
+        {
+          "id": "browser",
+          "label": "Quiz browser"
+        },
+        {
+          "id": "runtime",
+          "label": "Local runtime"
+        },
+        {
+          "id": "agent",
+          "label": "Coding agent"
+        }
+      ],
+      "edges": [
+        {
+          "from": "browser",
+          "to": "runtime"
+        },
+        {
+          "from": "runtime",
+          "to": "agent"
+        },
+        {
+          "from": "agent",
+          "to": "runtime"
+        },
+        {
+          "from": "runtime",
+          "to": "browser"
+        }
+      ],
+      "beats": [
+        {
+          "text": "Start with your own explanation.",
+          "durationSeconds": 4,
+          "activeNodes": ["browser"],
+          "demo": {
+            "body": "A retake creates a new attempt. Old feedback belongs to the previous answer.",
+            "action": "Submit answer"
+          }
+        },
+        {
+          "text": "The runtime coordinates review. The active agent checks code evidence.",
+          "durationSeconds": 4,
+          "activeNodes": ["runtime", "agent"],
+          "activeEdges": [
+            {
+              "from": "browser",
+              "to": "runtime"
+            },
+            {
+              "from": "runtime",
+              "to": "agent"
+            }
+          ],
+          "demo": {
+            "body": "A retake creates a new attempt. Old feedback belongs to the previous answer.",
+            "action": "Reviewing your explanation\u2026"
+          }
+        },
+        {
+          "text": "Feedback returns to the question for this attempt.",
+          "durationSeconds": 4,
+          "activeNodes": ["browser"],
+          "activeEdges": [
+            {
+              "from": "agent",
+              "to": "runtime"
+            },
+            {
+              "from": "runtime",
+              "to": "browser"
+            }
+          ],
+          "demo": {
+            "body": "A retake creates a new attempt. Old feedback belongs to the previous answer.",
+            "action": "Evidence checked against the code",
+            "result": "You\u2019ve got it. The attempt ID keeps old feedback out of your new sitting."
+          }
+        }
+      ],
+      "references": [
+        {
+          "path": "packages/cli/src/written-review/state.ts"
+        }
+      ]
+    }
+  ],
+  "companion": {
+    "paragraphs": [
+      "The coding agent generates content grounded in current code. The local runtime validates its structure and serves the browser experience.",
+      "Written review requires an active agent. The runtime coordinates work and validates feedback without running a hidden model."
+    ],
+    "references": [
+      {
+        "path": "packages/cli/src/server.ts"
+      }
+    ],
+    "diagram": {
+      "format": "mermaid",
+      "source": "flowchart LR\n Agent --> Runtime --> Browser"
+    }
+  }
+}

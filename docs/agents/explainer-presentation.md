@@ -50,5 +50,45 @@ Limits enforced by the runtime:
 - Whole file: at most 256 KiB; combined duration at most 180 seconds.
 
 The renderer owns layout and controls. Author only text, nodes, edges, reading times,
-highlights, evidence, and optional Mermaid. No HTML, scripts, remote assets, audio,
+highlights, optional demo states and directed flows, evidence, and optional Mermaid. No HTML, scripts, remote assets, audio,
 model downloads, or animation source files are needed.
+
+## Show the behaviour
+
+Prefer a concrete input → action → outcome over a paragraph describing a module.
+Use short captions to explain why the visible change matters. Keep nodes stable
+across beats so the viewer can follow the flow. Use diagrams alone for backend
+boundaries; use a UI demo when the code has a relevant user-facing workflow.
+Choose a few seconds per beat based on how much the viewer must read. The 180-second
+limit is a ceiling, not a target. Playback is fully silent.
+
+A scene can include `demo: { "nodeId": "browser", "title": "Actual UI task" }`.
+The node must exist in that scene. The renderer shows it as a simplified UI window
+alongside the other nodes. Every beat in that scene must then include a complete
+`demo` state:
+
+```json
+{
+  "text": "The submitted answer waits for an active reviewer.",
+  "durationSeconds": 5,
+  "activeNodes": ["runtime"],
+  "activeEdges": [{ "from": "browser", "to": "runtime" }],
+  "demo": {
+    "body": "A concrete sample input grounded in the selected code.",
+    "action": "Reviewing your explanation…"
+  }
+}
+```
+
+On a later beat, add `demo.result` to replace the input with its visible outcome.
+Each beat is a complete state, so seeking never depends on earlier playback.
+Demo limits: title 60 characters, body 160, optional action 36, optional result 100.
+Use plain text only. Illustrate real behaviour with representative sample data;
+never imply the demonstration executes the real application. Cite the implementation
+in the scene references. Omit demos entirely when a diagram explains the behaviour better.
+
+Optional `activeEdges` selects up to six existing directed edges in that scene.
+Only select a flow when the cited code supports it; direction and sequence matter.
+Edges selected in one beat animate together. Use separate beats for ordered steps.
+Reduced-motion playback keeps edge highlights and removes travelling markers.
+Animations fit inside the beat duration and add no extra time.

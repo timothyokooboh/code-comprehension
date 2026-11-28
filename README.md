@@ -134,6 +134,16 @@ engine; exposing the setting does not guarantee it is honoured. Other browsers k
 the existing transcription behaviour. Returned punctuation is preserved, with no
 punctuation model or rule-based rewriting added.
 
+## Visual walkthroughs
+
+Both explainer skills produce silent walkthroughs with concise captions, directed
+flow animations, and simplified UI demonstrations where the code supports them.
+The viewer keeps play/pause, continuous seeking, chapter navigation, replay, and
+The essentials with code references. Existing diagram-only presentations still work;
+new UI demonstrations require freshly generated explainer content. Demos illustrate
+behaviour without executing the consuming application. Reduced-motion playback uses
+static flow highlights instead of moving markers.
+
 ## PR explainers
 
 Use `/pr-explainer` for a silent, code-grounded walkthrough before or independently

@@ -60,7 +60,15 @@ const { data, status, load } = useExplainer();
                 }}
               </li>
             </ul>
-            <p v-for="beat in scene.beats" :key="beat.text">{{ beat.text }}</p>
+            <template v-for="beat in scene.beats" :key="beat.text">
+              <p>{{ beat.text }}</p>
+              <template v-if="beat.demo">
+                <p>{{ scene.demo?.title }}</p>
+                <p>{{ beat.demo.body }}</p>
+                <p v-if="beat.demo.action">{{ beat.demo.action }}</p>
+                <p v-if="beat.demo.result">{{ beat.demo.result }}</p>
+              </template>
+            </template>
             <ul>
               <li v-for="reference in scene.references" :key="reference.path">
                 <code>{{

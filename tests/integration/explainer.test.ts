@@ -113,3 +113,40 @@ test('the exact aggregate ceilings are accepted, oversized data and inconsistent
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('visual demos validate through the CLI with bounded states and grounded flow references', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'visual-explainer-'));
+  const input = join(directory, 'input.json');
+  const visual = JSON.parse(
+    readFileSync(
+      new URL('../fixtures/visual-explainer.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  function validate(value: unknown) {
+    writeFileSync(input, JSON.stringify(value));
+    return runCli(['--validate-explainer', input]);
+  }
+  try {
+    expect(validate(visual).status).toBe(0);
+    const missingNode = structuredClone(visual);
+    missingNode.scenes[0].demo.nodeId = 'absent';
+    expect(validate(missingNode).stderr).toContain('scenes.0.demo.nodeId');
+    const missingState = structuredClone(visual);
+    delete missingState.scenes[0].beats[1].demo;
+    expect(validate(missingState).stderr).toContain('scenes.0.beats.1.demo');
+    const missingEdge = structuredClone(visual);
+    missingEdge.scenes[0].beats[1].activeEdges = [
+      { from: 'browser', to: 'agent' },
+    ];
+    expect(validate(missingEdge).stderr).toContain('activeEdges');
+    const oversized = structuredClone(visual);
+    oversized.scenes[0].beats[0].demo.body = 'x'.repeat(161);
+    expect(validate(oversized).stderr).toContain('demo.body');
+    const executable = structuredClone(visual);
+    executable.scenes[0].demo.html = '<button>Run</button>';
+    expect(validate(executable).status).toBe(1);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
