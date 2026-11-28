@@ -92,3 +92,21 @@ Only select a flow when the cited code supports it; direction and sequence matte
 Edges selected in one beat animate together. Use separate beats for ordered steps.
 Reduced-motion playback keeps edge highlights and removes travelling markers.
 Animations fit inside the beat duration and add no extra time.
+
+## Code evidence
+
+For each reference, prefer a focused `line` and optional inclusive `endLine`, plus
+an optional `description` (up to 160 characters) explaining what the code supports.
+Example: `{ "path": "src/review.ts", "line": 24, "endLine": 32,
+"description": "Rejects feedback from an earlier attempt." }`.
+Check ranges against the captured source. Use small ranges; the viewer captures at
+most 40 selected lines plus surrounding context. A path without a line shows an
+opening excerpt rather than guessing where the relevant implementation lives.
+
+Author references only. The runtime extracts the real source into session snapshots;
+never author `codeEvidence` or paste generated code into a reference. These snapshots
+remain fixed while the viewer is open. GitHub links are shown only when the captured
+file matches the captured commit and that commit is reachable from an advertised
+GitHub origin ref. Offline, unpublished, and locally modified code still has local
+snippets when readable. Missing/unsafe files or invalid ranges show an unavailable
+state rather than unrelated code.

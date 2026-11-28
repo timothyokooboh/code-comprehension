@@ -11,6 +11,7 @@
     "@code-comprehension/quiz-contract": "workspace:*",
     "@motion-canvas/2d": "3.17.2",
     "@motion-canvas/core": "3.17.2",
+    "highlight.js": "11.11.1",
     "mermaid": "12.3.0",
     "vue": "3.5.45"
   },

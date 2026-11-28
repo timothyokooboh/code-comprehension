@@ -2,6 +2,7 @@
 import { computed, ref, useId } from 'vue';
 import type { Question } from '@code-comprehension/quiz-contract';
 import { messages } from '../locales/en';
+import CodeReferences from './CodeReferences.vue';
 import QuestionDiagram from './QuestionDiagram.vue';
 
 const props = defineProps<{ question: Question; number: number }>();
@@ -28,11 +29,7 @@ function toggleExplanation() {
     >{{ toggleLabel }}</button>
     <h4 class="mt-7 text-sm font-semibold">{{ messages.explanation.references }}</h4>
     <p class="mt-1 text-sm text-slate-600">{{ messages.explanation.referenceHint }}</p>
-    <ul class="mt-2 space-y-1">
-      <li v-for="(reference, index) in question.references" :key="index">
-        <code class="select-text break-all text-sm">{{ messages.explanation.location(reference.path, reference.line) }}</code>
-      </li>
-    </ul>
+    <CodeReferences :references="question.references" />
     <QuestionDiagram v-if="question.diagram" :key="question.diagram.source" :source="question.diagram.source" />
   </section>
 </template>

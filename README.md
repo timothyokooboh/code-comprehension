@@ -153,3 +153,23 @@ availability, preparation, validation, and temporary-session cleanup.
 Use `/product-explainer` to learn one or more modules or **General system architecture**
 without first taking a quiz or configuring question-bank storage. See the
 [product explainer workflow](docs/product-explainer.md).
+
+### Inspect supporting code
+
+Quiz feedback and explainers include clickable code references. Each opens a modal
+with a bounded source snapshot, line numbers, highlighted referenced lines, and syntax
+highlighting for common languages. New generated references can include an inclusive
+`endLine` and a short `description`. Path-only references show an opening excerpt.
+
+The runtime captures snippets from the selected project at load time and preserves
+them through quiz recovery; reloading does not reread the source. Standalone file
+launches use the current working directory as their project. Product banks retain
+reference metadata, not snippets. Prepared workflows recheck source freshness before
+launch. Unreadable, ignored, unsafe, oversized, or missing source has an unavailable
+state instead of a guessed excerpt.
+
+“Open on GitHub” uses a full commit hash and line anchor. It appears only for a GitHub
+`origin` whose advertised refs establish that commit is published, and only when the
+captured file matches its committed contents. Network failure and unpublished or
+modified files leave the local snippet usable. No GitHub login or API key is required
+beyond any credentials already needed by the repository's Git remote.

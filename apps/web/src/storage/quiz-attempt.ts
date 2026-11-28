@@ -26,9 +26,11 @@ function parseAnswers(value: unknown, quiz: Quiz): Map<string, string[]> | null 
 
 export function createAttemptStorage(quiz: Quiz) {
   // Transport revisions protect agent requests; only a deliberate replacement resets an attempt.
-  const { runtimeRevision: _runtimeRevision, ...persistentQuiz } = quiz;
+  // Evidence belongs to the runtime session, not the answer identity or browser storage.
+  const { codeEvidence: _codeEvidence, ...assessment } = quiz;
+  const { runtimeRevision: _runtimeRevision, ...persistentQuiz } = assessment;
   const written = quiz.questions.some(question => question.type === questionTypes.written);
-  const identity = JSON.stringify(written ? quiz : persistentQuiz);
+  const identity = JSON.stringify(written ? assessment : persistentQuiz);
   const storage = () => written || quiz.type === assessmentTypes.pr ? sessionStorage : localStorage;
 
   function read(): Attempt | null {

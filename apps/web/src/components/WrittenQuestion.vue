@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId, type DeepReadonly } from 'vue';
 import { reviewStates, type WrittenQuestion, type WrittenFeedback, type ReviewErrorCode, type ReviewSnapshot } from '@code-comprehension/quiz-contract';
+import CodeReferences from './CodeReferences.vue';
 import WrittenAnswer from './WrittenAnswer.vue';
 import { messages } from '../locales/en';
 
@@ -10,6 +11,9 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ answer: [value: string[]]; recording: [active: boolean] }>();
 const inputId = useId();
+const feedbackReferences = computed(() => props.feedback?.references.map(reference =>
+  props.question.references.find(source => source.path === reference.path && source.line === reference.line && (reference.endLine === undefined || source.endLine === reference.endLine)) ?? reference,
+) ?? []);
 const reviewing = computed(() => !props.error && props.status === reviewStates.reviewing);
 const stateCopy = computed(() => messages.written.states[props.status ?? reviewStates.disconnected]);
 const statusText = computed(() => props.error ? messages.written.errors[props.error]
@@ -29,7 +33,7 @@ const recovery = computed(() => Boolean(props.error) || !props.submitted || prop
         <h5 class="mt-4 font-semibold">{{ messages.written.missing }}</h5>
         <p>{{ feedback.missing }}</p>
         <h5 class="mt-4 font-semibold">{{ messages.explanation.references }}</h5>
-        <ul><li v-for="reference in feedback.references" :key="messages.explanation.location(reference.path, reference.line)" class="break-all font-mono text-sm">{{ messages.explanation.location(reference.path, reference.line) }}</li></ul>
+        <CodeReferences :references="feedbackReferences" />
       </template>
       <template v-else>
         <div class="flex items-center gap-3 font-semibold">

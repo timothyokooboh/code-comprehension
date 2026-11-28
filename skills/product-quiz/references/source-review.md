@@ -58,3 +58,7 @@ require a new review at launch; active assessments remain stable after launch.
   only a number or user-facing sentence.
 - A helper changes but you cannot establish whether a diagram or failure scenario
   remains accurate. Regenerate rather than guessing that the change is harmless.
+
+When correcting a reference with an existing `endLine`, supply both the new `line`
+and `endLine` in its review receipt. Verify the entire inclusive range against the
+current source; a start-only correction cannot safely retain an old range end.

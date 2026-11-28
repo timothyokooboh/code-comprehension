@@ -99,3 +99,25 @@ test('semantic supporting-input changes can regenerate a general bank instead of
     expect(saved.quiz.questions[0].correctOptionIds).toEqual(['denied']);
   } finally { repo.dispose(); }
 });
+
+test('retaining a ranged reference requires an explicit valid end line', () => {
+  const repo = setup();
+  try {
+    const input = JSON.parse(readFileSync(join(repo.path,'generated.json'),'utf8'));
+    input.quiz.questions[0].references[0].endLine = 1;
+    repo.write('generated.json',JSON.stringify(input));
+    expect(runCli(['--save-product',join(repo.path,'generated.json'),'--repo',repo.path]).status).toBe(0);
+    repo.write('payment.ts','// heading\nexport const retries = 0;\n');
+    const review = check(repo.path);
+    const receipt = {bankId:'payments',reviewToken:review.reviewToken,confirmed:true,references:[{questionId:'retry',referenceIndex:0,line:2,endLine:undefined as number|undefined}]};
+    function retain() {
+      repo.write('review.json',JSON.stringify(receipt));
+      return runCli(['--retain-product',join(repo.path,'review.json'),'--repo',repo.path]);
+    }
+    expect(retain().stderr).toContain('endLine');
+    receipt.references[0]!.endLine=999;
+    expect(retain().status).toBe(1);
+    receipt.references[0]!.endLine=2;
+    expect(retain().status).toBe(0);
+  } finally {repo.dispose();}
+});

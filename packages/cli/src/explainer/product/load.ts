@@ -1,3 +1,4 @@
+import { captureExplainerEvidence } from '../../code-evidence/capture.js';
 import {
   assessmentTypes,
   type QuizValidationIssue,
@@ -48,5 +49,8 @@ export async function loadProductExplainer(path: string) {
   if (data.companion.references.some((reference) => !paths.has(reference.path)))
     issue(['companion', 'references'], productExplainerIssues.reference);
   if (issues.length) throw new ExplainerValidationError(issues);
-  return data;
+  const captured = await captureExplainerEvidence(data, manifest.repo);
+  const verified = await captureProductExplainerEvidence(manifest.repo, manifest.plan);
+  if (JSON.stringify(verified) !== JSON.stringify(current)) throw new CliError(cliErrorCodes.productExplainerChanged);
+  return captured;
 }

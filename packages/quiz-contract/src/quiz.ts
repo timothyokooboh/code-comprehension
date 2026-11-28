@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { sourceReferenceSchema, evidenceListSchema } from './code-evidence.ts';
+export { sourceReferenceSchema } from './code-evidence.ts';
 import { prComparisonSchema } from './pr.ts';
 
 export const questionCountSchema = z.number().int().positive();
@@ -21,7 +23,6 @@ const minimumOptions = 2;
 const minimumMultipleAnswers = 2;
 const text = z.string().trim().min(1);
 const identifier = text.regex(/^[a-zA-Z0-9_-]+$/);
-export const sourceReferenceSchema = z.strictObject({ path: text, line: z.number().int().positive().optional() });
 const optionSchema = z.strictObject({ id: identifier, text });
 
 const mcqQuestionSchema = z.strictObject({
@@ -63,6 +64,7 @@ const questionSchema = z.discriminatedUnion('type', [mcqQuestionSchema, writtenQ
 
 export const quizSchema = z.strictObject({
   schemaVersion: z.union([z.literal(quizSchemaVersion), z.literal(writtenQuizSchemaVersion)]),
+  codeEvidence: evidenceListSchema.optional(),
   runtimeRevision: z.uuid().optional(),
   attemptRevision: z.uuid().optional(),
   id: identifier,

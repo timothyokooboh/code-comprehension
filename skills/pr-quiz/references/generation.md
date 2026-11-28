@@ -57,3 +57,18 @@ Use diagrams only when they clarify an actual relationship or flow. Optional Mer
 source should be small, readable, and based on the same evidence. Explain unsupported
 or uncertain behaviour instead of inventing an answer, test result, assumption, or
 future PR. Distinguish tests you read from tests actually executed.
+
+### Supporting code excerpts
+
+Prefer focused references with `path`, `line`, optional inclusive `endLine`, and an
+optional `description` (up to 160 characters) stating what that code supports. Verify
+both ends against the current evidence. The viewer captures up to 40 selected lines
+plus context. Path-only references show an opening excerpt, so provide line numbers
+when the relevant behaviour is deeper in a file.
+
+The runtime captures real source snippets when it loads the assessment. Author only
+reference metadata, never `codeEvidence` or reproduced source. Local snapshots remain
+fixed for the active session and its recovery. GitHub links are available only for
+published commits whose file contents match the local snapshot; an absent link does
+not prevent local review. For written feedback, copy the supporting question reference
+including its range, rather than inventing new paths or ranges.

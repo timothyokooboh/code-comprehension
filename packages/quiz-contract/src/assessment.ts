@@ -13,7 +13,7 @@ const productSelectionShape = {
 export const productSelectionSchema = z.strictObject(productSelectionShape);
 export type ProductSelectionOptions = z.infer<typeof productSelectionSchema>;
 export const assessmentSourceSchema = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal(assessmentSourceKinds.file) }),
+  z.strictObject({ kind: z.literal(assessmentSourceKinds.file), repo: z.string().min(1).optional() }),
   z.strictObject({ kind: z.literal(assessmentSourceKinds.pr), directory: z.string().min(1) }),
   z.strictObject({ kind: z.literal(assessmentSourceKinds.product), repo: z.string().min(1), bankIds: z.array(z.string().min(1)).min(1), ...productSelectionShape }),
 ]);
