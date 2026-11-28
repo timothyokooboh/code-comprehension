@@ -31,7 +31,9 @@ test('silent explainer supports playback, chapters and a readable companion', as
     await expect(
       page.getByText('The essentials', { exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Source snapshot' })).toHaveCount(0);
+    await expect(
+      page.getByRole('heading', { name: 'Source snapshot' }),
+    ).toHaveCount(0);
   } finally {
     await app.stop();
   }
@@ -56,12 +58,16 @@ test('explainer request failures recover and the text equivalent works on mobile
     await expect(
       page.getByRole('button', { name: 'Play', exact: true }),
     ).toBeEnabled();
-    const transcript = page.getByRole('heading', { name: 'Scene-by-scene explanation' });
+    const transcript = page.getByRole('heading', {
+      name: 'Scene-by-scene explanation',
+    });
     await expect(transcript).toBeAttached();
     const bounds = await transcript.locator('..').boundingBox();
     expect(bounds!.width).toBe(1);
     expect(bounds!.height).toBe(1);
-    await expect(page.getByRole('heading', { name: 'The essentials' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'The essentials' }),
+    ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(390);
@@ -127,6 +133,62 @@ test('maximum chapter navigation fits the laptop and generated markup stays text
     await page.getByLabel('Playback position').focus();
     await page.keyboard.press('ArrowLeft');
     await expect(page.getByLabel('Playback position')).toHaveValue('45.9');
+  } finally {
+    await app.stop();
+  }
+});
+
+test('visual demo playback changes frames, seeks deterministically, and stays silent', async ({
+  page,
+}, testInfo) => {
+  const app = await launchCli([
+    '--explainer',
+    'tests/fixtures/visual-explainer.json',
+  ]);
+  try {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(`${app.url}/explainer`);
+    const play = page.getByRole('button', { name: 'Play', exact: true });
+    await expect(play).toBeEnabled();
+    const canvas = page.locator('.frame canvas');
+    const start = await canvas.screenshot();
+    await play.click();
+    await expect
+      .poll(async () =>
+        Number(await page.getByLabel('Playback position').inputValue()),
+      )
+      .toBeGreaterThan(0.2);
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.getByLabel('Playback position').fill('9');
+    await expect(page.getByLabel('Playback position')).toHaveValue('9');
+    await expect
+      .poll(async () => (await canvas.screenshot()).equals(start))
+      .toBe(false);
+    await page.screenshot({
+      path: testInfo.outputPath('visual-explainer.png'),
+    });
+    await expect(
+      page
+        .locator('.sr-only')
+        .getByText(
+          'You’ve got it. The attempt ID keeps old feedback out of your new sitting.',
+          { exact: true },
+        ),
+    ).toBeAttached();
+    await expect(page.locator('audio')).toHaveCount(0);
+    await page.getByLabel('Playback position').fill('0');
+    await expect
+      .poll(async () => (await canvas.screenshot()).equals(start))
+      .toBe(true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(play).toBeEnabled();
+    await page.getByLabel('Playback position').fill('5');
+    await expect(page.getByLabel('Playback position')).toHaveValue('5');
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
   } finally {
     await app.stop();
   }

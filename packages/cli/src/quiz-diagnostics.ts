@@ -10,6 +10,8 @@ function describeIssue(issue: QuizValidationIssue) {
       case productExplainerIssues.reference: return messages.explainer.productReference;
       case explainerIssueCodes.duration: return messages.explainer.duration;
       case explainerIssueCodes.words: return messages.explainer.words;
+      case explainerIssueCodes.demo: return messages.explainer.demo;
+      case explainerIssueCodes.flow: return messages.explainer.flow;
       case explainerIssueCodes.reference: return messages.explainer.reference;
       case explainerIssueCodes.comparison: return messages.explainer.comparison;
       case quizIssueCodes.duplicateId: return messages.quizValidation.duplicateId;

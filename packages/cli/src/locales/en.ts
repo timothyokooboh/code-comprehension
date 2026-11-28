@@ -2,7 +2,7 @@ import { applicationName } from '@code-comprehension/quiz-contract';
 import { cliErrorCodes, type CliErrorCode } from '../errors.js';
 
 export const messages = {
-  explainer: {
+  explainer: { demo: 'A scene with a demo requires a complete demo state on every beat. Omit beat demos when the scene has no demo.', flow: 'Each active edge must match an existing directed edge in this scene.',
     productPrepare: 'Capture current source evidence for selected product explainer scopes.',
     productValidate: 'Validate a prepared product explainer and its current evidence.',
     productStart: 'Launch a prepared product explainer without question-bank setup.',

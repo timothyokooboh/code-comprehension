@@ -17,6 +17,8 @@ export const explainerIssueCodes = {
   duration: 'explainer_duration',
   words: 'explainer_words',
   reference: 'explainer_reference',
+  demo: 'explainer_demo',
+  flow: 'explainer_flow',
   comparison: 'explainer_comparison',
 } as const;
 const text = z.string().trim().min(1);
@@ -28,22 +30,29 @@ const reference = z.strictObject({
   line: z.number().int().positive().optional(),
 });
 const references = z.array(reference).min(1).max(32);
+const edgeSchema = z.strictObject({ from: identifier, to: identifier });
+const demoStateSchema = z.strictObject({
+  body: text.max(160),
+  action: text.max(36).optional(),
+  result: text.max(100).optional(),
+});
 const sceneSchema = z.strictObject({
   id: identifier,
   title: text.max(80),
+  demo: z.strictObject({ nodeId: identifier, title: text.max(60) }).optional(),
   nodes: z
     .array(z.strictObject({ id: identifier, label: text.max(36) }))
     .min(1)
     .max(explainerLimits.nodes),
-  edges: z
-    .array(z.strictObject({ from: identifier, to: identifier }))
-    .max(explainerLimits.edges),
+  edges: z.array(edgeSchema).max(explainerLimits.edges),
   beats: z
     .array(
       z.strictObject({
         text: text.max(120),
         durationSeconds: z.number().min(2).max(30),
         activeNodes: z.array(identifier).max(explainerLimits.nodes),
+        activeEdges: z.array(edgeSchema).max(explainerLimits.edges).optional(),
+        demo: demoStateSchema.optional(),
       }),
     )
     .min(1)
@@ -115,7 +124,30 @@ export const explainerSchema = z
         )
       )
         issue(['scenes', index, 'edges'], explainerIssueCodes.reference);
+      if (scene.demo && !nodes.has(scene.demo.nodeId))
+        issue(
+          ['scenes', index, 'demo', 'nodeId'],
+          explainerIssueCodes.reference,
+        );
       scene.beats.forEach((beat, beatIndex) => {
+        if (Boolean(scene.demo) !== Boolean(beat.demo))
+          issue(
+            ['scenes', index, 'beats', beatIndex, 'demo'],
+            explainerIssueCodes.demo,
+          );
+        if (
+          beat.activeEdges?.some(
+            (edge) =>
+              !scene.edges.some(
+                (candidate) =>
+                  candidate.from === edge.from && candidate.to === edge.to,
+              ),
+          )
+        )
+          issue(
+            ['scenes', index, 'beats', beatIndex, 'activeEdges'],
+            explainerIssueCodes.flow,
+          );
         if (
           beat.activeNodes.some((id) => !nodes.has(id)) ||
           new Set(beat.activeNodes).size !== beat.activeNodes.length

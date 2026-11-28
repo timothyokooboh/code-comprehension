@@ -23,7 +23,10 @@ export function mountPlayer(
   data: Explainer,
   events: Events,
 ) {
-  const scene = createWalkthrough(data);
+  const scene = createWalkthrough(
+    data,
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   // Match Motion Canvas's compiled scene wrapper; Player supplies runtime fields.
   const description = {
     ...scene,
