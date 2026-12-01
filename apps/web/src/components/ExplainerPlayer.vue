@@ -83,7 +83,7 @@ function seekFromInput(event: Event) {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  background: #fafbf7;
+  background: #f4f1ff;
 }
 .frame {
   aspect-ratio: 8 / 3;
@@ -115,7 +115,7 @@ function seekFromInput(event: Event) {
 .controls input {
   flex: 1;
   min-width: 90px;
-  accent-color: var(--ink);
+  accent-color: #7450cd;
 }
 button {
   padding: 7px 12px;
@@ -127,7 +127,7 @@ button:enabled {
   cursor: pointer;
 }
 button:enabled:hover {
-  background: var(--accent);
+  background: #e5d9ff;
 }
 button:focus-visible {
   outline: 2px solid var(--ink);

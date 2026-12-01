@@ -2,13 +2,14 @@ import { Circle, Rect, Txt } from '@motion-canvas/2d';
 import type { ExplainerScene } from '@code-comprehension/quiz-contract';
 
 export const palette = {
-  background: '#fafbf7',
+  background: '#f4f1ff',
   paper: '#ffffff',
-  ink: '#242622',
-  muted: '#606556',
-  line: '#d8ddcf',
-  active: '#edf4dc',
-  accent: '#879c37',
+  ink: '#302747',
+  muted: '#70638a',
+  line: '#d5cbea',
+  active: '#e5d9ff',
+  accent: '#7450cd',
+  secondary: '#fff0e7',
 };
 export const presentation = { width: 1280, height: 480, fps: 30 };
 export type SceneBeat = ExplainerScene['beats'][number];
@@ -34,7 +35,7 @@ export function placeNodes(scene: ExplainerScene): Map<string, NodePlacement> {
 export function createNode(label: string, placement: NodePlacement) {
   const box = new Rect({
     ...placement,
-    y: -20,
+    y: -50,
     radius: 14,
     fill: palette.paper,
     stroke: palette.line,
@@ -54,7 +55,7 @@ export function createNode(label: string, placement: NodePlacement) {
 export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
   const box = new Rect({
     ...placement,
-    y: -20,
+    y: -50,
     radius: 14,
     fill: palette.paper,
     stroke: palette.line,
@@ -81,7 +82,7 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     width: 450,
     height: 32,
     radius: 6,
-    fill: '#273b2b',
+    fill: palette.accent,
   });
   const actionText = new Txt({
     width: 430,
@@ -114,7 +115,7 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     width: 454,
     height: 114,
     radius: 8,
-    fill: palette.active,
+    fill: palette.secondary,
     opacity: 0,
   });
   const resultText = new Txt({

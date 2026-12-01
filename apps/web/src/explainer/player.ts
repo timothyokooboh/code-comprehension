@@ -11,6 +11,7 @@ import {
 } from '@motion-canvas/core';
 import type { Explainer } from '@code-comprehension/quiz-contract';
 import { createWalkthrough, presentation } from './scene';
+import { palette } from './visuals';
 
 type Events = {
   ready: () => void;
@@ -43,7 +44,7 @@ export function mountPlayer(
   );
   const size = new Vector2(presentation.width, presentation.height);
   const stage = new Stage();
-  stage.configure({ size, resolutionScale: 1, background: '#fafbf7' });
+  stage.configure({ size, resolutionScale: 1, background: palette.background });
   container.append(stage.finalBuffer);
   const player = new Player(
     project,

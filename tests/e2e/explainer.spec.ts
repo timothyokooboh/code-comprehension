@@ -193,3 +193,27 @@ test('visual demo playback changes frames, seeks deterministically, and stays si
     await app.stop();
   }
 });
+
+test('Flow captions reveal on the seekable timeline and hold still with reduced motion', async ({ page }) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const canvas = page.locator('.frame canvas');
+    const position = page.getByLabel('Playback position');
+    const start = await canvas.screenshot();
+    await position.fill('1.5');
+    await expect.poll(async () => (await canvas.screenshot()).equals(start)).toBe(false);
+    const revealed = await canvas.screenshot();
+    await position.fill('2');
+    await expect.poll(async () => (await canvas.screenshot()).equals(revealed)).toBe(true);
+    await position.fill('0');
+    await expect.poll(async () => (await canvas.screenshot()).equals(start)).toBe(true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const reducedStart = await canvas.screenshot();
+    await position.fill('2');
+    await expect.poll(async () => (await canvas.screenshot()).equals(reducedStart)).toBe(true);
+  } finally { await app.stop(); }
+});
