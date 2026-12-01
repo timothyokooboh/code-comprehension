@@ -62,7 +62,7 @@ function restoreFocus() { return trigger; }
 </template>
 <style>
 @layer components {
-  .base-dialog { position: fixed; inset: 0; margin: auto; width: min(60rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-dialog); background: var(--canvas); color: var(--ink); box-shadow: var(--shadow-dialog); }
+  .base-dialog { position: fixed; inset: 0; height: fit-content; margin: auto; width: min(60rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-dialog); background: var(--canvas); color: var(--ink); box-shadow: var(--shadow-dialog); }
   .base-dialog[data-wide] { width: min(90vw, 80rem); }
   .base-dialog::backdrop { background: var(--color-backdrop); }
   .base-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-control-x); padding: var(--spacing-dialog); border-bottom: 1px solid var(--line); }

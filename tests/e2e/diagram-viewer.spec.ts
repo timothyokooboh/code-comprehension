@@ -41,6 +41,9 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       await expand.click();
       const dialog = page.getByRole('dialog', { name: 'Supporting diagram', exact: true });
       await expect(dialog).toBeVisible();
+      if (mode === 'animated') {
+        await page.evaluate(() => Promise.all(Reflect.get(window, 'diagramTransitionFinishes') as Promise<void>[]));
+      }
       const enlarged = dialog.getByRole('img');
       await expect(enlarged).toBeVisible();
       expect((await enlarged.boundingBox())!.width).toBeGreaterThan(originalWidth);
