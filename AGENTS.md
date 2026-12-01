@@ -52,3 +52,11 @@ Use the configured triage role mappings. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 Use a single-context layout. See `docs/agents/domain.md`.
+
+### UI SDK
+
+Before using UI SDK, follow its skill if installed and read
+`packages/ui-lib/node_modules/@ui-sdk/vue/docs/llms.txt`. For a new component,
+read its component page, relevant headings in `docs/core.md`, and `docs/rendering.md`
+next to that file. Keep SDK usage behind the shared controls described in
+`CONTRIBUTING.md`.

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BaseButton, type ButtonHandle } from '@code-comprehension/ui-lib';
 import { computed, useId, useTemplateRef } from 'vue';
 import {
   evidenceKey,
@@ -29,7 +30,7 @@ const location = computed(() =>
 );
 const id = useId();
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
-const trigger = useTemplateRef<HTMLButtonElement>('trigger');
+const trigger = useTemplateRef<ButtonHandle>('trigger');
 const { expanded, expand, close } = useDialogExpansion(dialog, trigger);
 const highlighted = useHighlightedCode(
   () => props.reference.path,
@@ -55,10 +56,10 @@ const lines = computed(() =>
 );
 </script>
 <template>
-  <button
+  <BaseButton
     ref="trigger"
     type="button"
-    class="reference-trigger"
+    variant="panel" class="reference-trigger"
     :aria-label="copy.open(location)"
     aria-haspopup="dialog"
     :aria-controls="id"
@@ -73,7 +74,7 @@ const lines = computed(() =>
       }}</span></span
     >
     <span aria-hidden="true" class="expand-icon">↗</span>
-  </button>
+  </BaseButton>
   <Teleport to="body">
     <dialog
       :id="id"
@@ -88,15 +89,15 @@ const lines = computed(() =>
           <p class="eyebrow">{{ copy.title }}</p>
           <h2 :id="`${id}-title`">{{ location }}</h2>
         </div>
-        <button
+        <BaseButton
           type="button"
           autofocus
-          class="close-button"
+          icon round compact variant="surface"
           :aria-label="copy.close"
           @click="close"
         >
           ×
-        </button>
+        </BaseButton>
       </header>
       <p v-if="reference.description" class="code-description">
         {{ reference.description }}
@@ -127,20 +128,7 @@ const lines = computed(() =>
   </Teleport>
 </template>
 <style scoped>
-.reference-trigger {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  text-align: left;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--canvas);
-  cursor: pointer;
-  transition: background-color 160ms ease;
-  color: var(--ink);
-}
+.reference-trigger { width: 100%; text-align: left; justify-content: flex-start; }
 .reference-trigger code {
   font-size: 0.8rem;
   overflow-wrap: anywhere;
@@ -193,17 +181,6 @@ h2 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #63705e;
-}
-.close-button {
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1.4rem;
-  line-height: 1;
-  background: var(--surface);
 }
 .code-description {
   margin: 1.2rem 1.5rem;
@@ -268,7 +245,7 @@ footer a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-:focus-visible {
+.code-scroll:focus-visible, footer a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -291,17 +268,6 @@ footer a {
 :deep(.hljs-title),
 :deep(.hljs-built_in) {
   color: #386c91;
-}
-@media (hover: hover) and (pointer: fine) {
-  .reference-trigger:hover,
-  .close-button:hover {
-    background: var(--surface);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reference-trigger {
-    transition: none;
-  }
 }
 @media (max-width: 600px) {
   .code-header {

@@ -1,0 +1,40 @@
+# UI library
+
+`BaseButton` owns button presentation and native interaction through UI SDK. Use it
+for application buttons; pass catalog-backed copy in the slot and accessible
+labels through attributes. Feature actions, loading state, dialogs, speech, and
+assessment data stay in the app.
+
+```vue
+<BaseButton type="submit" variant="primary" :disabled="saving">
+  {{ messages.save }}
+</BaseButton>
+<BaseButton icon :aria-label="messages.close" @click="close">
+  <CloseIcon aria-hidden="true" />
+</BaseButton>
+```
+
+- The default type is `button`; set `submit` or `reset` explicitly for forms.
+- `click` emits the original `MouseEvent`, including `detail` and cancellation.
+  Native keyboard activation therefore remains distinguishable from pointer clicks.
+- The exposed `ButtonHandle.focus(options?)` restores focus without exposing SDK
+  instances. Standard attributes, classes, styles, and other native listeners reach
+  the button. Pass layout classes at the call site, not replacement button skins.
+- Disabled buttons use native disabled semantics. The app explicitly controls
+  asynchronous pending/disabled state: emitting an event does not adopt a parent's
+  returned Promise. No SDK-owned loading announcement is introduced.
+- Variants preserve the existing primary, neutral, secondary, panel, outline,
+  surface, inverse, and light treatments. `icon`, `round`, and `compact` cover the
+  existing square/round icon controls; `press` enables the recovery action’s press
+  feedback. All motion respects reduced-motion preferences; icon-only content needs an accessible name.
+
+The app imports `@code-comprehension/ui-foundations/style.css` after Tailwind once.
+The library consumes its variables and adds component styles in `@layer components`,
+so app layout utilities can override layout. The app's explicit Tailwind `@source`
+includes this package; library utility names are static. The library has no reset,
+application message catalog, or domain dependency.
+
+UI SDK's Vue and core versions are pinned together. Before changing their usage,
+read the installed Vue package's `docs/llms.txt`, the relevant component page,
+`docs/rendering.md`, and relevant headings in `docs/core.md`. Import SDK components
+only here, so an SDK upgrade does not change application contracts.

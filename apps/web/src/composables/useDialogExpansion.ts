@@ -5,7 +5,7 @@ const motionQuery = '(prefers-reduced-motion: no-preference)';
 
 export function useDialogExpansion(
   dialog: Readonly<ShallowRef<HTMLDialogElement | null>>,
-  trigger: Readonly<ShallowRef<HTMLButtonElement | null>>,
+  trigger: Readonly<ShallowRef<Pick<HTMLElement, 'focus'> | null>>,
 ) {
   const expanded = ref(false);
   let active: ViewTransition | undefined;

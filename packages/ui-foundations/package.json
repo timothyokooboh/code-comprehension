@@ -1,0 +1,12 @@
+{
+  "name": "@code-comprehension/ui-foundations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./style.css": "./src/style.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}
