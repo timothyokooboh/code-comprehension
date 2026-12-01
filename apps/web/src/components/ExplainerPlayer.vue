@@ -42,9 +42,16 @@ function seekFromInput(event: Event) {
     </div>
     <div class="controls">
       <button :disabled="status !== explainerStates.ready" @click="toggle">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path v-if="playing" d="M6 4h4v16H6zM14 4h4v16h-4z" />
+          <path v-else d="m7 4 14 8-14 8z" />
+        </svg>
         {{ playing ? copy.pause : copy.play }}
       </button>
       <button :disabled="status !== explainerStates.ready" @click="replay">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
+        </svg>
         {{ copy.replay }}
       </button>
       <input
@@ -83,7 +90,7 @@ function seekFromInput(event: Event) {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  background: #fafbf7;
+  background: #f4f1ff;
 }
 .frame {
   aspect-ratio: 8 / 3;
@@ -115,9 +122,13 @@ function seekFromInput(event: Event) {
 .controls input {
   flex: 1;
   min-width: 90px;
-  accent-color: var(--ink);
+  accent-color: #7450cd;
 }
 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 7px 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -127,7 +138,7 @@ button:enabled {
   cursor: pointer;
 }
 button:enabled:hover {
-  background: var(--accent);
+  background: #e5d9ff;
 }
 button:focus-visible {
   outline: 2px solid var(--ink);

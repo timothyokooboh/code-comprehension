@@ -1,8 +1,9 @@
 import { makeScene2D, Txt } from '@motion-canvas/2d';
-import { all, waitFor } from '@motion-canvas/core';
+import { all } from '@motion-canvas/core';
 import type { Explainer } from '@code-comprehension/quiz-contract';
 import { createDemo, createNode, placeNodes, palette } from './visuals';
 import { createFlow } from './flow';
+import { createCaption } from './caption';
 export { presentation } from './visuals';
 
 export function createWalkthrough(data: Explainer, reducedMotion = false) {
@@ -11,17 +12,6 @@ export function createWalkthrough(data: Explainer, reducedMotion = false) {
     view.fontFamily('system-ui, sans-serif');
     for (const scene of data.scenes) {
       view.removeChildren();
-      view.add(
-        new Txt({
-          text: scene.title,
-          y: -190,
-          fontSize: 30,
-          fontWeight: 500,
-          fill: palette.ink,
-          width: 1160,
-          textWrap: true,
-        }),
-      );
       const placements = placeNodes(scene);
       const flow = createFlow(scene, placements);
       view.add(flow.nodes);
@@ -36,26 +26,30 @@ export function createWalkthrough(data: Explainer, reducedMotion = false) {
         view.add(box);
         return box;
       });
-      const caption = new Txt({
-        y: 185,
-        width: 1120,
-        fontSize: 25,
-        textWrap: true,
-        fill: palette.muted,
-      });
-      view.add(caption);
+      const caption = createCaption();
+      view.add(caption.node);
       for (const beat of scene.beats) {
-        caption.text(beat.text);
         demo?.show(beat);
         boxes.forEach((box, index) => {
           const active = beat.activeNodes.includes(scene.nodes[index]!.id);
           box.stroke(active ? palette.accent : palette.line);
-          box.fill(
-            active && box !== demo?.box ? palette.active : palette.paper,
-          );
+          const isDemo = box === demo?.box;
+          const inactiveFill = index === boxes.length - 1
+            ? palette.secondary
+            : palette.paper;
+          box.fill(isDemo ? palette.paper : active ? palette.accent : inactiveFill);
+          if (!isDemo) {
+            box.findAll((node): node is Txt => node instanceof Txt)
+              .forEach(label => label.fill(active ? palette.paper : palette.ink));
+          }
         });
         yield* all(
-          waitFor(beat.durationSeconds),
+          caption.show(
+            beat.text,
+            beat.durationSeconds,
+            reducedMotion,
+            scene === data.scenes.at(-1) && beat === scene.beats.at(-1),
+          ),
           flow.animate(beat, reducedMotion),
         );
       }
