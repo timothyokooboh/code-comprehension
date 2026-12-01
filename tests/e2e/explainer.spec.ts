@@ -217,3 +217,36 @@ test('Flow captions reveal on the seekable timeline and hold still with reduced 
     await expect.poll(async () => (await canvas.screenshot()).equals(reducedStart)).toBe(true);
   } finally { await app.stop(); }
 });
+
+test('scene library renders captured code, repairs and sampled items with reversible seeking', async ({ page }, testInfo) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/scene-library-explainer.json']);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(`${app.url}/explainer`);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const position = page.getByLabel('Playback position');
+    const canvas = page.locator('.frame canvas');
+    for (const [name, seconds] of [['code', '10'], ['repair', '21'], ['sampling', '35']] as const) {
+      await position.fill(seconds);
+      await expect(position).toHaveValue(seconds);
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+    }
+    const retake = await canvas.screenshot();
+    await position.fill('29');
+    await expect.poll(async () => (await canvas.screenshot()).equals(retake)).toBe(false);
+    await position.fill('35');
+    await expect.poll(async () => (await canvas.screenshot()).equals(retake)).toBe(true);
+    const transcript = page.locator('.sr-only');
+    await expect(transcript.getByText('Structure is not factual correctness', {exact: true})).toBeAttached();
+    await expect(transcript.locator('pre').first()).toContainText('captureSources(project.root, bank)');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    await position.fill('33');
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    expect(errors).toEqual([]);
+  } finally { await app.stop(); }
+});

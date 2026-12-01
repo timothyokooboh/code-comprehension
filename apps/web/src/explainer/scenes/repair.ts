@@ -1,0 +1,26 @@
+import { Txt } from '@motion-canvas/2d';
+import { waitFor } from '@motion-canvas/core';
+import { sceneKinds, repairStates, type ExplainerScene } from '@code-comprehension/quiz-contract';
+import { createEditor } from './panel';
+import { palette, type SceneBeat } from '../visuals';
+
+export function createRepairScene(scene: ExplainerScene) {
+  if (scene.visual?.kind !== sceneKinds.repair) throw new TypeError('Expected repair scene');
+  const visual = scene.visual;
+  const count = Math.max(visual.before.length, visual.after.length);
+  const { panel, rows, annotation } = createEditor(visual.label, Array(count).fill(''));
+  const status = new Txt({ x: 425, y: -120, width: 235, fontSize: 20, textWrap: true, fill: palette.muted });
+  function* animate(beat: SceneBeat) {
+    if (beat.visual?.kind !== sceneKinds.repair) return;
+    const repaired = beat.visual.state === repairStates.after;
+    const lines = repaired ? visual.after : visual.before;
+    rows.forEach((row, index) => {
+      row.findFirst((node): node is Txt => node instanceof Txt)!.text(lines[index] ?? '');
+      row.fill(index === visual.changedLine - 1 ? repaired ? palette.active : palette.secondary : palette.paper);
+    });
+    status.text(repaired ? visual.afterLabel : visual.beforeLabel);
+    annotation.text(beat.visual.annotation);
+    yield* waitFor(beat.durationSeconds);
+  }
+  return { nodes: [panel, status, annotation], animate };
+}

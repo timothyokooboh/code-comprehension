@@ -20,7 +20,9 @@ No product setup, cache, or question-format choice is needed.
 
 ## 2. Author a proportionate walkthrough
 
-Read [presentation.md](references/presentation.md) before writing JSON to the returned
+Read [presentation.md](references/presentation.md), including its visual-selection guidance.
+Choose diagram, UI demo, code walkthrough, validation repair or collection sampling
+according to the behaviour being explained before writing JSON to the returned
 `explainerPath`. Copy the runtime's comparison and snapshot exactly. Read relevant
 surrounding code and tests; make every explanation traceable to the captured evidence.
 
