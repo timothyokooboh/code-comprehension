@@ -19,20 +19,20 @@ function reloadPage() {
   <section class="empty-state" aria-labelledby="assessment-empty-title">
     <div class="workspace-sketch" aria-hidden="true">
       <svg viewBox="0 0 240 180" fill="none">
-        <circle cx="120" cy="90" r="78" fill="var(--accent-soft)" />
+        <circle cx="120" cy="90" r="78" fill="var(--color-accent-soft)" />
         <g transform="rotate(-7 115 86)">
-          <rect x="54" y="28" width="132" height="120" rx="7" fill="var(--ink)" />
-          <rect x="49" y="23" width="132" height="120" rx="7" fill="white" stroke="var(--ink)" stroke-width="2" />
-          <path d="M50 49h130" stroke="var(--ink)" stroke-width="2" />
-          <circle cx="62" cy="36" r="2" fill="var(--ink)" />
-          <circle cx="71" cy="36" r="2" fill="var(--ink)" />
-          <rect x="65" y="66" width="14" height="14" rx="2" fill="var(--accent)" stroke="var(--ink)" />
-          <path d="m68 72 3 3 5-6M91 72h65M91 98h49M91 121h59" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
-          <rect x="65" y="92" width="14" height="14" rx="2" stroke="var(--line)" stroke-width="2" />
-          <rect x="65" y="115" width="14" height="14" rx="2" stroke="var(--line)" stroke-width="2" />
+          <rect x="54" y="28" width="132" height="120" rx="7" fill="var(--color-ink)" />
+          <rect x="49" y="23" width="132" height="120" rx="7" fill="var(--color-canvas)" stroke="var(--color-ink)" stroke-width="2" />
+          <path d="M50 49h130" stroke="var(--color-ink)" stroke-width="2" />
+          <circle cx="62" cy="36" r="2" fill="var(--color-ink)" />
+          <circle cx="71" cy="36" r="2" fill="var(--color-ink)" />
+          <rect x="65" y="66" width="14" height="14" rx="2" fill="var(--color-accent)" stroke="var(--color-ink)" />
+          <path d="m68 72 3 3 5-6M91 72h65M91 98h49M91 121h59" stroke="var(--color-ink)" stroke-width="2" stroke-linecap="round" />
+          <rect x="65" y="92" width="14" height="14" rx="2" stroke="var(--color-line)" stroke-width="2" />
+          <rect x="65" y="115" width="14" height="14" rx="2" stroke="var(--color-line)" stroke-width="2" />
         </g>
-        <circle cx="182" cy="133" r="25" fill="var(--accent)" stroke="var(--ink)" stroke-width="2" />
-        <path d="m170 137 8-8m8 8 8-8m-15-7 7 7m-10 10 7 7M165 119l-4-4m38 34 4 4" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="182" cy="133" r="25" fill="var(--color-accent)" stroke="var(--color-ink)" stroke-width="2" />
+        <path d="m170 137 8-8m8 8 8-8m-15-7 7 7m-10 10 7 7M165 119l-4-4m38 34 4 4" stroke="var(--color-ink)" stroke-width="2.5" stroke-linecap="round" />
       </svg>
     </div>
     <p class="eyebrow">{{ copy.eyebrow }}</p>
@@ -62,12 +62,12 @@ function reloadPage() {
 .empty-state { max-width: 620px; margin: clamp(2rem, 7vh, 5rem) auto; padding: 0 1.5rem 2rem; text-align: center; }
 .workspace-sketch { width: 220px; margin: 0 auto 1.5rem; }
 .empty-title { margin: .75rem 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
-.empty-description { max-width: 440px; margin: 0 auto; font-size: .9375rem; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
-.recovery-steps { margin: 2rem 0; padding: 1.5rem 0; border-block: 1px solid var(--line); list-style: none; display: grid; gap: 1.25rem; text-align: left; }
-.recovery-step { display: flex; gap: 1rem; font-size: .875rem; line-height: 1.65; color: var(--muted); }
-.step-number { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; font-family: ui-monospace, monospace; font-size: .75rem; color: var(--ink); }
-.step-title { margin-bottom: .25rem; font-weight: 600; color: var(--ink); }
+.empty-description { max-width: 440px; margin: 0 auto; font-size: .9375rem; line-height: 1.7; color: var(--color-muted); text-wrap: pretty; }
+.recovery-steps { margin: 2rem 0; padding: 1.5rem 0; border-block: 1px solid var(--color-line); list-style: none; display: grid; gap: 1.25rem; text-align: left; }
+.recovery-step { display: flex; gap: 1rem; font-size: var(--text-control); line-height: 1.65; color: var(--color-muted); }
+.step-number { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid var(--color-line); border-radius: 50%; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink); }
+.step-title { margin-bottom: .25rem; font-weight: 600; color: var(--color-ink); }
 .reload-button { min-height: 44px; gap: .65rem; }
-.empty-footer { margin-top: 2rem; font-family: ui-monospace, monospace; font-size: .6875rem; color: var(--muted); }
+.empty-footer { margin-top: 2rem; font-family: var(--font-mono); font-size: var(--text-caption); color: var(--color-muted); }
 @media (max-width: 480px) { .workspace-sketch { width: 170px; margin-bottom: 1rem; } .recovery-steps { margin: 1.5rem 0; } }
 </style>

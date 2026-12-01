@@ -57,10 +57,10 @@ function seekChapter(id: string) {
 </template>
 <style scoped>
 .player {
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-player);
   overflow: hidden;
-  background: #fafbf7;
+  background: var(--color-flow-background);
 }
 .frame {
   aspect-ratio: 8 / 3;

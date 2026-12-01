@@ -197,3 +197,24 @@ test('visual demo playback changes frames, seeks deterministically, and stays si
     await app.stop();
   }
 });
+
+test('the renderer captures foundation colours at setup without changing its palette mid-playback', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.style.setProperty('--color-flow-background', '#112233');
+    });
+  });
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const canvas = page.locator('canvas');
+    const pixel = () => canvas.evaluate((element: HTMLCanvasElement) =>
+      Array.from(element.getContext('2d')!.getImageData(0, 0, 1, 1).data));
+    await expect.poll(pixel).toEqual([17, 34, 51, 255]);
+    await page.evaluate(() => document.documentElement.style.setProperty('--color-flow-background', '#abcdef'));
+    await page.getByLabel('Playback position').fill('5');
+    await expect(page.getByLabel('Playback position')).toHaveValue('5');
+    await expect.poll(pixel).toEqual([17, 34, 51, 255]);
+  } finally { await app.stop(); }
+});

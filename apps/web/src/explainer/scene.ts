@@ -1,21 +1,22 @@
+import type { ExplainerTheme } from './theme';
 import { makeScene2D, Txt } from '@motion-canvas/2d';
 import { all, waitFor } from '@motion-canvas/core';
 import type { Explainer } from '@code-comprehension/quiz-contract';
-import { createDemo, createNode, placeNodes, palette } from './visuals';
+import { createDemo, createNode, placeNodes } from './visuals';
 import { createFlow } from './flow';
 export { presentation } from './visuals';
 
-export function createWalkthrough(data: Explainer, reducedMotion = false) {
+export function createWalkthrough(data: Explainer, palette: ExplainerTheme, reducedMotion = false) {
   return makeScene2D(function* (view) {
     view.fill(palette.background);
-    view.fontFamily('system-ui, sans-serif');
+    view.fontFamily(palette.font);
     for (const scene of data.scenes) {
       view.removeChildren();
       view.add(
         new Txt({
           text: scene.title,
           y: -190,
-          fontSize: 30,
+          fontSize: palette.titleSize,
           fontWeight: 500,
           fill: palette.ink,
           width: 1160,
@@ -23,23 +24,23 @@ export function createWalkthrough(data: Explainer, reducedMotion = false) {
         }),
       );
       const placements = placeNodes(scene);
-      const flow = createFlow(scene, placements);
+      const flow = createFlow(scene, placements, palette);
       view.add(flow.nodes);
       const demo = scene.demo
-        ? createDemo(scene, placements.get(scene.demo.nodeId)!)
+        ? createDemo(scene, placements.get(scene.demo.nodeId)!, palette)
         : undefined;
       const boxes = scene.nodes.map((node) => {
         const box =
           node.id === scene.demo?.nodeId
             ? demo!.box
-            : createNode(node.label, placements.get(node.id)!);
+            : createNode(node.label, placements.get(node.id)!, palette);
         view.add(box);
         return box;
       });
       const caption = new Txt({
         y: 185,
         width: 1120,
-        fontSize: 25,
+        fontSize: palette.captionSize,
         textWrap: true,
         fill: palette.muted,
       });

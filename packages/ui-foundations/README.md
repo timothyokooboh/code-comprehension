@@ -2,8 +2,7 @@
 
 This internal CSS-only package owns semantic colour, typography, spacing, radius,
 shadow, focus, and motion tokens. Tailwind v4's `@theme` exposes theme values to
-utilities; `:root` holds interaction settings and compatibility aliases for the
-app's existing CSS variables. New semantic values belong here rather than in
+utilities; `:root` holds interaction and renderer settings. New semantic values belong here rather than in
 individual components.
 
 Import `@code-comprehension/ui-foundations/style.css` once from the application's

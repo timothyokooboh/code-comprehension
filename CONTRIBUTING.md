@@ -32,3 +32,6 @@ to a cleanup ticket.
   installed SDK documentation as described in `packages/ui-lib/README.md`.
 - The app CSS entry imports Tailwind and foundations once and scans `ui-lib` sources.
   See the two package READMEs for import ownership and public contracts.
+- Reuse the answer, dialog, select and slider primitives as well as buttons. See
+  `docs/ui-system.md` for the inventory, extension rules, renderer token bridge and
+  intentional application-owned visual exceptions.

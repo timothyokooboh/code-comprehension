@@ -49,7 +49,7 @@ async function submitReview() {
       <p v-if="displayUnavailable" role="status" class="mb-4 text-sm">{{ messages.quiz.displayUnavailable }}</p>
       <div class="workspace-caption">
         <span class="eyebrow">{{ result ? messages.workspace.evidence : messages.workspace.prompt }}</span>
-        <span class="text-xs text-slate-500">{{ messages.workspace.questionCount(assessment.questions.length) }}</span>
+        <span class="text-xs text-muted">{{ messages.workspace.questionCount(assessment.questions.length) }}</span>
       </div>
       <form :id="formId" @submit.prevent="submitReview">
         <template v-for="(question, index) in assessment.questions" :key="question.id">
@@ -64,9 +64,9 @@ async function submitReview() {
             :submitted="result !== null" :locked="reviewLocked" @answer="answer(question.id, $event)"
           />
         </template>
-        <p v-if="reviewError" role="alert" class="mt-4 text-red-800">{{ messages.written.errors[reviewError] }} {{ reviewLocked ? messages.written.retryLocked : '' }}</p>
+        <p v-if="reviewError" role="alert" class="mt-4 text-danger">{{ messages.written.errors[reviewError] }} {{ reviewLocked ? messages.written.retryLocked : '' }}</p>
         <div v-if="!result" class="py-7">
-          <p class="mb-4 text-sm text-slate-500">{{ recordingQuestions.size ? messages.speech.finishFirst : messages.quiz.submitHint }}</p>
+          <p class="mb-4 text-sm text-muted">{{ recordingQuestions.size ? messages.speech.finishFirst : messages.quiz.submitHint }}</p>
           <BaseButton :disabled="!canSubmit || reviewBusy || recordingQuestions.size > 0" type="submit" variant="primary" @click="pointerSubmission = $event.detail > 0">
             {{ messages.quiz.submit }}<span aria-hidden="true">↗</span>
           </BaseButton>
@@ -79,7 +79,7 @@ async function submitReview() {
 <style scoped>
 .quiz-workspace { display: grid; grid-template-columns: minmax(0, 1fr); }
 .workspace-content { width: 100%; max-width: 60rem; min-width: 0; margin-inline: auto; padding: 1.5rem; }
-.workspace-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.workspace-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-line); }
 @media (min-width: 1024px) {
   .quiz-workspace { grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 89px); }
   .workspace-content { padding: 2rem clamp(1.5rem, 3vw, 4rem); }

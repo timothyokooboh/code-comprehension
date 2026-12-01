@@ -23,11 +23,11 @@ defineExpose({ focusEnd });
 @layer components {
   .base-textarea {
     display: block; width: 100%; height: var(--editor-height); resize: none;
-    border: 1px solid var(--line); border-radius: var(--radius-editor);
-    background: var(--canvas); box-shadow: var(--shadow-editor);
+    border: 1px solid var(--color-line); border-radius: var(--radius-editor);
+    background: var(--color-canvas); box-shadow: var(--shadow-editor);
     padding: var(--spacing-control-x); line-height: var(--editor-line-height);
   }
   .base-textarea[data-accessory] { padding-bottom: var(--editor-accessory-space); }
-  .base-textarea:focus-visible { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset); }
+  .base-textarea:focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
 }
 </style>

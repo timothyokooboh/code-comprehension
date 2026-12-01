@@ -9,7 +9,7 @@ import { messages } from './locales/en';
 
 <template>
   <main class="mx-auto min-h-screen max-w-[1800px]">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300 bg-white px-6 py-5 lg:px-9">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-canvas px-6 py-5 lg:px-9">
       <div class="flex items-center gap-3">
         <span aria-hidden="true" class="brand-mark">
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
@@ -19,7 +19,7 @@ import { messages } from './locales/en';
         </span>
         <div>
           <h1 class="text-lg font-semibold tracking-tight">{{ messages.app.title }}</h1>
-          <p class="text-xs text-slate-500">{{ messages.app.tagline }}</p>
+          <p class="text-xs text-muted">{{ messages.app.tagline }}</p>
         </div>
       </div>
       <RuntimeConnection />
@@ -30,5 +30,5 @@ import { messages } from './locales/en';
 </template>
 
 <style scoped>
-.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; background: var(--accent); border: 1px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-3deg); }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; background: var(--color-accent); border: 1px solid var(--color-ink); border-radius: var(--radius-control); box-shadow: var(--shadow-brand); transform: rotate(-3deg); }
 </style>
