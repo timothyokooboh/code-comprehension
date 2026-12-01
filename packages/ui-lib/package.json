@@ -1,0 +1,24 @@
+{
+  "name": "@code-comprehension/ui-lib",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@code-comprehension/ui-foundations": "workspace:*",
+    "@ui-sdk/vue": "0.1.0-beta.23",
+    "@ui-sdk/core": "0.1.0-beta.23"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vue": "3.5.45",
+    "vue-tsc": "^3.0.0"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  }
+}

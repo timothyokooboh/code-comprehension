@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BaseButton } from '@code-comprehension/ui-lib';
 import { explainerStates } from '../explainer/state';
 import { computed, ref } from 'vue';
 import {
@@ -38,15 +39,15 @@ function seekFromInput(event: Event) {
       {{ copy.loading }}
     </p>
     <div v-if="status === explainerStates.failed" role="alert">
-      {{ copy.renderFailed }} <button @click="connect">{{ copy.retry }}</button>
+      {{ copy.renderFailed }} <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
     </div>
     <div class="controls">
-      <button :disabled="status !== explainerStates.ready" @click="toggle">
+      <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="toggle">
         {{ playing ? copy.pause : copy.play }}
-      </button>
-      <button :disabled="status !== explainerStates.ready" @click="replay">
+      </BaseButton>
+      <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="replay">
         {{ copy.replay }}
-      </button>
+      </BaseButton>
       <input
         :aria-label="copy.position"
         type="range"
@@ -116,25 +117,6 @@ function seekFromInput(event: Event) {
   flex: 1;
   min-width: 90px;
   accent-color: var(--ink);
-}
-button {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: white;
-}
-button:enabled {
-  cursor: pointer;
-}
-button:enabled:hover {
-  background: var(--accent);
-}
-button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-button:disabled {
-  opacity: 0.5;
 }
 output {
   font-variant-numeric: tabular-nums;

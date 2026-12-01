@@ -11,6 +11,11 @@ test('answer both question types, review score, and retake to a perfect score', 
     await expect(page.getByRole('heading', { name: 'Payment retries' })).toBeVisible();
     await expect(page.getByText('Choose one answer.', { exact: true })).toBeVisible();
     await expect(page.getByText('Choose all correct answers.', { exact: true })).toBeVisible();
+    const submitButton = page.getByRole('button', { name: 'Submit answers' });
+    await expect(submitButton).toBeDisabled();
+    await expect(submitButton).toHaveCSS('cursor', 'not-allowed');
+    await expect(submitButton).toHaveCSS('display', 'inline-flex');
+    await expect(submitButton).toHaveCSS('background-color', 'rgb(36, 38, 34)');
     const radio = page.getByRole('radio', { name: 'Retry with the same payment key' });
     await radio.focus();
     await page.keyboard.press('Space');
@@ -29,7 +34,10 @@ test('answer both question types, review score, and retake to a perfect score', 
     await expect(page.getByText('Correct answers: Reuse the idempotency key; Record the provider response')).toBeVisible();
     await expect(radio).toBeDisabled();
 
-    await page.getByRole('button', { name: 'Retake quiz' }).click();
+    const retakeButton = page.getByRole('button', { name: 'Retake quiz' });
+    await expect(retakeButton).toHaveCSS('justify-content', 'center');
+    await expect(retakeButton).toHaveCSS('cursor', 'pointer');
+    await retakeButton.press('Enter');
     await expect(page.getByRole('heading', { name: /Score:/ })).toHaveCount(0);
     await expect(radio).not.toBeChecked();
     await expect(key).not.toBeChecked();

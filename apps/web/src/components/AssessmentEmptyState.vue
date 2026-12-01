@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BaseButton } from '@code-comprehension/ui-lib';
 import { computed } from 'vue';
 import { quizLoadErrorCodes, type QuizLoadErrorCode } from '../api/quiz-errors';
 import { messages } from '../locales/en';
@@ -49,10 +50,10 @@ function reloadPage() {
         <div><h3 class="step-title">{{ copy.reloadTitle }}</h3><p>{{ copy.reloadDescription }}</p></div>
       </li>
     </ol>
-    <button v-if="errorCode" type="button" class="primary-button reload-button" @click="reloadPage">
+    <BaseButton v-if="errorCode" type="button" variant="primary" press class="reload-button" @click="reloadPage">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5M20 7v5l-4-4" /></svg>
       {{ copy.reload }}
-    </button>
+    </BaseButton>
     <p class="empty-footer">{{ copy.footer }}</p>
   </section>
 </template>
@@ -67,7 +68,6 @@ function reloadPage() {
 .step-number { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; font-family: ui-monospace, monospace; font-size: .75rem; color: var(--ink); }
 .step-title { margin-bottom: .25rem; font-weight: 600; color: var(--ink); }
 .reload-button { min-height: 44px; gap: .65rem; }
-.reload-button:active { transform: scale(.98); }
 .empty-footer { margin-top: 2rem; font-family: ui-monospace, monospace; font-size: .6875rem; color: var(--muted); }
 @media (max-width: 480px) { .workspace-sketch { width: 170px; margin-bottom: 1rem; } .recovery-steps { margin: 1.5rem 0; } }
 </style>

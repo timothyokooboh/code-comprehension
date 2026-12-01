@@ -13,7 +13,9 @@
     "@motion-canvas/core": "3.17.2",
     "highlight.js": "11.11.1",
     "mermaid": "12.3.0",
-    "vue": "3.5.45"
+    "vue": "3.5.45",
+    "@code-comprehension/ui-foundations": "workspace:*",
+    "@code-comprehension/ui-lib": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

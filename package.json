@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "pnpm build && node packages/cli/dist/index.js --dev-ui apps/web",
     "build": "pnpm --filter @code-comprehension/web build && node scripts/build-cli.mjs",
-    "typecheck": "tsc --noEmit && pnpm --filter @code-comprehension/web typecheck",
+    "typecheck": "tsc --noEmit && pnpm --filter @code-comprehension/web typecheck && pnpm --filter @code-comprehension/ui-lib typecheck",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test": "pnpm build && pnpm test:unit && pnpm test:e2e",

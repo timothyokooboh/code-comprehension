@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BaseButton } from '@code-comprehension/ui-lib';
 import { ref, useId, watch } from 'vue';
 import { provideCodeEvidence } from '../code-evidence/context';
 import { useAssessmentDisplay } from '../composables/useAssessmentDisplay';
@@ -66,9 +67,9 @@ async function submitReview() {
         <p v-if="reviewError" role="alert" class="mt-4 text-red-800">{{ messages.written.errors[reviewError] }} {{ reviewLocked ? messages.written.retryLocked : '' }}</p>
         <div v-if="!result" class="py-7">
           <p class="mb-4 text-sm text-slate-500">{{ recordingQuestions.size ? messages.speech.finishFirst : messages.quiz.submitHint }}</p>
-          <button :disabled="!canSubmit || reviewBusy || recordingQuestions.size > 0" type="submit" class="primary-button" @click="pointerSubmission = $event.detail > 0">
+          <BaseButton :disabled="!canSubmit || reviewBusy || recordingQuestions.size > 0" type="submit" variant="primary" @click="pointerSubmission = $event.detail > 0">
             {{ messages.quiz.submit }}<span aria-hidden="true">↗</span>
-          </button>
+          </BaseButton>
         </div>
       </form>
     </div>

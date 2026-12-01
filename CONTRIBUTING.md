@@ -20,3 +20,15 @@ to a cleanup ticket.
 - Own cancellation and cleanup beside the asynchronous workflow that creates it.
 - Test observable behaviour through the agreed public boundaries. Preserve the
   success and failure cases when restructuring implementation.
+
+## Shared browser UI
+
+- Use `packages/ui-foundations` for semantic design tokens and `packages/ui-lib`
+  for reusable controls. Application components own feature layout and behaviour.
+- Use `BaseButton` for buttons, including icon controls; pass catalog-backed text
+  and accessible names. Add a shared variant when a new visual treatment is needed
+  instead of duplicating button styles in the app.
+- Keep UI SDK imports inside `ui-lib`. Before changing a component, read its
+  installed SDK documentation as described in `packages/ui-lib/README.md`.
+- The app CSS entry imports Tailwind and foundations once and scans `ui-lib` sources.
+  See the two package READMEs for import ownership and public contracts.

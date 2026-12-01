@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { BaseButton } from '@code-comprehension/ui-lib';
 import { computed } from 'vue';
 import { evidenceKey } from '@code-comprehension/quiz-contract';
 import { provideCodeEvidence } from '../code-evidence/context';
@@ -21,7 +22,7 @@ const references = computed(() => data.value ? [...new Map([
       {{ copy.loading }}
     </p>
     <div v-else-if="status === explainerStates.failed" role="alert">
-      {{ copy.failed }} <button @click="load">{{ copy.retry }}</button>
+      {{ copy.failed }} <BaseButton variant="bare" @click="load">{{ copy.retry }}</BaseButton>
     </div>
     <template v-else-if="data">
       <header>
