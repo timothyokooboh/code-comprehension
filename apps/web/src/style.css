@@ -1,3 +1,5 @@
+@layer ui-sdk, theme, base, components, utilities;
+
 @import "tailwindcss";
 
 @import "@code-comprehension/ui-foundations/style.css";
@@ -19,6 +21,9 @@ body {
 
 .eyebrow { font-family: ui-monospace, monospace; font-size: .75rem; font-weight: 500; line-height: 1.5; color: var(--muted); }
 :where(a, summary):focus-visible { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset); }
+
+/* Keep controls usable while their visual snapshots animate. */
+::view-transition { pointer-events: none; }
 
 /* Snapshot the answer/evidence panels; keep the surrounding application stationary. */
 ::view-transition-group(*) {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { BaseButton, type ButtonHandle } from '@code-comprehension/ui-lib';
-import { computed, useId, useTemplateRef } from 'vue';
+import { BaseButton, BaseDialog } from '@code-comprehension/ui-lib';
+import { computed, useId, ref } from 'vue';
 import {
   evidenceKey,
   evidenceStates,
@@ -9,7 +9,6 @@ import {
 } from '@code-comprehension/quiz-contract';
 import { useCodeEvidence } from '../code-evidence/context';
 import { useHighlightedCode } from '../code-evidence/highlight';
-import { useDialogExpansion } from '../composables/useDialogExpansion';
 import { codeEvidenceMessages as copy } from '../locales/code-evidence.en';
 const props = defineProps<{ reference: SourceReference }>();
 const evidence = useCodeEvidence();
@@ -29,9 +28,7 @@ const location = computed(() =>
   ),
 );
 const id = useId();
-const dialog = useTemplateRef<HTMLDialogElement>('dialog');
-const trigger = useTemplateRef<ButtonHandle>('trigger');
-const { expanded, expand, close } = useDialogExpansion(dialog, trigger);
+const expanded = ref(false);
 const highlighted = useHighlightedCode(
   () => props.reference.path,
   () => snapshot.value?.lines ?? [],
@@ -56,15 +53,14 @@ const lines = computed(() =>
 );
 </script>
 <template>
-  <BaseButton
-    ref="trigger"
+  <BaseDialog v-model:open="expanded" :title="location" :close-label="copy.close" :inset="false" :transition-name="`code-reference-${id}`">
+    <template #eyebrow><p class="eyebrow">{{ copy.title }}</p></template>
+    <template #title><code>{{ location }}</code></template>
+    <template #trigger="{ attributes }">
+  <BaseButton v-bind="attributes"
     type="button"
     variant="panel" class="reference-trigger"
     :aria-label="copy.open(location)"
-    aria-haspopup="dialog"
-    :aria-controls="id"
-    :aria-expanded="expanded"
-    @click="expand"
   >
     <span class="reference-icon" aria-hidden="true">&lt;/&gt;</span>
     <span
@@ -75,30 +71,7 @@ const lines = computed(() =>
     >
     <span aria-hidden="true" class="expand-icon">↗</span>
   </BaseButton>
-  <Teleport to="body">
-    <dialog
-      :id="id"
-      ref="dialog"
-      class="code-dialog"
-      :style="{ viewTransitionName: `code-reference-${id}` }"
-      :aria-labelledby="`${id}-title`"
-      @cancel.prevent="close()"
-    >
-      <header class="code-header">
-        <div>
-          <p class="eyebrow">{{ copy.title }}</p>
-          <h2 :id="`${id}-title`">{{ location }}</h2>
-        </div>
-        <BaseButton
-          type="button"
-          autofocus
-          icon round compact variant="muted"
-          :aria-label="copy.close"
-          @click="close"
-        >
-          ×
-        </BaseButton>
-      </header>
+    </template>
       <p v-if="reference.description" class="code-description">
         {{ reference.description }}
       </p>
@@ -124,8 +97,7 @@ const lines = computed(() =>
           >{{ copy.github }} <span aria-hidden="true">↗</span></a
         ><span v-else>{{ copy.local }}</span>
       </footer>
-    </dialog>
-  </Teleport>
+  </BaseDialog>
 </template>
 <style scoped>
 .reference-trigger { width: 100%; text-align: left; justify-content: flex-start; }
@@ -145,36 +117,6 @@ const lines = computed(() =>
   font-size: 0.8rem;
   margin-top: 0.25rem;
   color: #647062;
-}
-.code-dialog {
-  margin: auto;
-  width: min(960px, calc(100vw - 2rem));
-  max-height: calc(100dvh - 2rem);
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--canvas);
-  color: var(--ink);
-  box-shadow: 0 24px 80px #0003;
-  overflow: auto;
-}
-.code-dialog::backdrop {
-  background: #17201980;
-}
-.code-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.4rem 1.5rem;
-  border-bottom: 1px solid var(--line);
-}
-h2 {
-  font:
-    500 0.95rem ui-monospace,
-    monospace;
-  overflow-wrap: anywhere;
-  margin-top: 0.5rem;
 }
 .eyebrow {
   font-size: 0.68rem;
@@ -270,9 +212,6 @@ footer a {
   color: #386c91;
 }
 @media (max-width: 600px) {
-  .code-header {
-    padding: 1rem;
-  }
   .snapshot-meta {
     padding: 1rem;
   }
