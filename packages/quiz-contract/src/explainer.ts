@@ -1,3 +1,4 @@
+import { sceneVisualSchema, beatVisualSchema, visualIssues, sceneVisualIssue } from './explainer-visual.ts';
 import { z } from 'zod';
 import { sourceReferenceSchema, evidenceListSchema } from './code-evidence.ts';
 import { assessmentTypes } from './quiz.ts';
@@ -15,6 +16,7 @@ export const explainerLimits = {
   edges: 6,
 } as const;
 export const explainerIssueCodes = {
+  visual: sceneVisualIssue,
   duration: 'explainer_duration',
   words: 'explainer_words',
   reference: 'explainer_reference',
@@ -36,15 +38,16 @@ const demoStateSchema = z.strictObject({
 const sceneSchema = z.strictObject({
   id: identifier,
   title: text.max(80),
+  visual: sceneVisualSchema.optional(),
   demo: z.strictObject({ nodeId: identifier, title: text.max(60) }).optional(),
   nodes: z
     .array(z.strictObject({ id: identifier, label: text.max(36) }))
-    .min(1)
     .max(explainerLimits.nodes),
   edges: z.array(edgeSchema).max(explainerLimits.edges),
   beats: z
     .array(
       z.strictObject({
+        visual: beatVisualSchema.optional(),
         text: text.max(120),
         durationSeconds: z.number().min(2).max(30),
         activeNodes: z.array(identifier).max(explainerLimits.nodes),
@@ -110,6 +113,7 @@ export const explainerSchema = z
       if (ids.has(scene.id))
         issue(['scenes', index, 'id'], explainerIssueCodes.reference);
       ids.add(scene.id);
+      visualIssues(scene).forEach(path => issue(['scenes', index, ...path], explainerIssueCodes.visual));
       const nodes = new Set(scene.nodes.map((node) => node.id));
       if (nodes.size !== scene.nodes.length)
         issue(['scenes', index, 'nodes'], explainerIssueCodes.reference);

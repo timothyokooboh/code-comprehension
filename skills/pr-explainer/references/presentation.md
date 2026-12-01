@@ -40,7 +40,7 @@ Limits enforced by the runtime:
 - IDs: 1–64 letters/numbers/underscores/hyphens; scene and node IDs are unique.
 - Overall title: 120 characters; scope: 1–12 labels, up to 120 characters each.
 - Scenes: 1–24; scene title: up to 80 characters.
-- Nodes per scene: 1–4, labels up to 36 characters. Edges: 0–6, referencing distinct
+- Diagram nodes per scene: 1–4 (empty for specialised visual scenes), labels up to 36 characters. Edges: 0–6, referencing distinct
   existing nodes in that scene. Empty edges are valid for a simple single-node change.
 - Beats per scene: 1–3; text up to 120 characters; each duration 2–30 seconds.
   `activeNodes` references existing scene nodes without duplicates. Match reading time
@@ -52,7 +52,7 @@ Limits enforced by the runtime:
 - Whole file: at most 256 KiB; combined duration at most 180 seconds.
 
 The renderer owns layout and controls. Author only text, nodes, edges, reading times,
-highlights, optional demo states and directed flows, evidence, and optional Mermaid. No HTML, scripts, remote assets, audio,
+highlights, optional demo states, specialised visual states and directed flows, evidence, and optional Mermaid. No HTML, scripts, remote assets, audio,
 model downloads, or animation source files are needed.
 
 ## Show the behaviour
@@ -112,3 +112,85 @@ file matches the captured commit and that commit is reachable from an advertised
 GitHub origin ref. Offline, unpublished, and locally modified code still has local
 snippets when readable. Missing/unsafe files or invalid ranges show an unavailable
 state rather than unrelated code.
+
+## Choose a visual for the behaviour
+
+Choose one visual responsibility per scene. Use connected nodes for boundaries and
+relationships, a UI demo for an action and its visible result, `code` for tracing a
+small implementation, `repair` for a concrete validation failure and correction, and
+`sampling` for selection from a collection. Reuse a type when it fits; visual variety
+is not a quota. Keep captions focused on why the visible action matters. Scene titles
+remain chapter labels; they do not appear inside the video.
+
+The three additional scene types use `visual` on the scene and every beat. Set
+`nodes: []`, `edges: []`, and each beat's `activeNodes: []`; omit demo and activeEdges.
+Existing diagram/demo scenes omit visual. All other presentation limits, references,
+snapshot rules and duration ceilings still apply. Each beat supplies complete state;
+playback and seeking must not depend on an earlier beat being watched.
+
+### Code walkthrough
+
+Use actual captured code, never agent-authored source text. Add a focused reference
+with `line` and `endLine`, spanning at most **six lines**, then select its zero-based
+index in the scene's references:
+
+```json
+"visual": {"kind":"code", "referenceIndex":0}
+```
+
+Each beat highlights an absolute line inside that reference:
+
+```json
+"visual": {"kind":"code", "line":26, "annotation":"Capture source fingerprints"}
+```
+
+Read the source and verify the line explains the caption. The renderer uses the
+runtime's captured snippet; unavailable evidence displays recovery copy rather than
+invented source. Long lines are shortened to 160 characters for display; supporting
+reference modals retain the captured excerpt. Prefer short source lines that can be
+read on a laptop. Code walkthroughs show the real implementation, not pseudocode.
+
+### Validation repair
+
+Use a small illustrative input or output excerpt to demonstrate a specific rejection
+and correction. Cite the actual validator. Label excerpts as illustrative when they
+are not complete valid documents. Explain what validation establishes and what it
+does not; passing a schema does not establish factual correctness.
+
+```json
+"visual": {
+  "kind":"repair", "label":"Illustrative answer excerpt",
+  "before":["{", "  \"correctOptionIds\": [\"missing\"]", "}"],
+  "after":["{", "  \"correctOptionIds\": [\"existing\"]", "}"],
+  "changedLine":2, "beforeLabel":"Unknown option", "afterLabel":"Option exists"
+}
+```
+
+Each beat uses `{"kind":"repair","state":"before","annotation":"Reference is missing"}`
+or state `after`. `changedLine` is one-based and must exist and differ in both excerpts.
+Each excerpt has 1–6 lines, each at most 160 characters. Labels/annotations have at
+most 60 characters. These examples are displayed text, never executed or treated as
+real validation results. The agent must verify that the claimed repair is supported.
+
+### Question sampling / collection selection
+
+Use for a bank, filter, selection or retake. Show a small representative collection;
+state when counts are illustrative. Source references must support selection rules.
+
+```json
+"visual": {
+  "kind":"sampling", "bankLabel":"Question bank", "selectionLabel":"Sitting",
+  "items":[{"id":"q1","label":"Q01"},{"id":"q2","label":"Q02"}]
+}
+```
+
+Each beat supplies `{"kind":"sampling","selectedIds":["q1"],"annotation":"First draw"}`.
+A later beat can select `q2`. An empty array shows the collection before selection.
+Allow 1–12 unique items (labels at most 16 characters), and 0–4 unique selected IDs
+that exist in the collection. The original collection stays visible while copies move
+into the selection. Do not imply a retake always has entirely new questions or that
+selected items are removed. Use enough time for movement and caption reading.
+
+Before validation, check each scene's kind, complete beat states, evidence ranges,
+and semantic claims. Decision flows, general before/after comparisons and sequence
+lanes are not additional supported types yet; use the available visuals where honest.
