@@ -23,6 +23,7 @@ body {
 :where(a, summary):focus-visible { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset); }
 
 /* Keep controls usable while their visual snapshots animate. */
+:root { view-transition-name: none; }
 ::view-transition { pointer-events: none; }
 
 /* Snapshot the answer/evidence panels; keep the surrounding application stationary. */

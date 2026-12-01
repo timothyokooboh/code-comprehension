@@ -17,7 +17,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
         document.startViewTransition = (update) => {
           const transition = start(update);
           state.diagramTransitionFinishes.push(transition.finished);
-          void transition.ready.then(() => state.diagramTransitions.push('ready'), () => state.diagramTransitions.push('skipped'));
+          void transition.ready.then(() => state.diagramTransitions.push('ready'), error => state.diagramTransitions.push(String(error)));
           return transition;
         };
       });
@@ -69,7 +69,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       if (mode === 'animated') {
         const transitions = await page.evaluate(() => Reflect.get(window, 'diagramTransitions') as string[]);
         expect(transitions.filter((state) => state === 'ready').length).toBeGreaterThanOrEqual(2);
-        expect(transitions).not.toContain('skipped');
+        expect(transitions).toEqual(transitions.map(() => 'ready'));
       }
     } finally { await app.stop(); }
   });

@@ -9,7 +9,7 @@ export function mount() {
       return () => h('section', [
         h(BaseButton, {}, () => 'Background action'),
         visible.value ? h(BaseDialog, {
-          open: open.value, title: 'Viewer', closeLabel: 'Close viewer',
+          open: open.value, transitionName: 'viewer-content', title: 'Viewer', closeLabel: 'Close viewer',
           'onUpdate:open': (value: boolean) => { open.value = value; },
         }, {
           trigger: ({ attributes }: { attributes: Record<string, unknown> }) => h(BaseButton, attributes, () => 'Open viewer'),

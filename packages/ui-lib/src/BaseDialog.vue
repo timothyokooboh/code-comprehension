@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@ui-sdk/vue/dialog';
-import { computed, useId, onScopeDispose } from 'vue';
+import { computed, useId, nextTick } from 'vue';
 import BaseButton from './BaseButton.vue';
 import { useDialogMotion } from './useDialogMotion';
 
@@ -13,17 +13,10 @@ const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 const id = useId();
 const closeId = `${id}-close`;
 let trigger: HTMLElement | null = null;
-let finishCommit: (() => void) | undefined;
-function committed() { finishCommit?.(); finishCommit = undefined; }
-// Capture the settled SDK layout, including top-layer placement and focus.
 async function updateOpen(value: boolean) {
-  committed();
-  if (props.open === value) return;
-  const completion = new Promise<void>(resolve => { finishCommit = resolve; });
   emit('update:open', value);
-  await completion;
+  await nextTick();
 }
-onScopeDispose(committed);
 const { change } = useDialogMotion(updateOpen);
 function openDialog(event: MouseEvent) {
   trigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
@@ -41,11 +34,10 @@ const triggerAttributes = computed(() => ({
 function restoreFocus() { return trigger; }
 </script>
 <template>
-  <Dialog :open="open" :close-on-outside-press="false" presentation="dialog" @open-change="requested" @open-change-complete="committed">
+  <Dialog :open="open" :close-on-outside-press="false" presentation="dialog" @open-change="requested">
     <slot name="trigger" :attributes="triggerAttributes" :expanded="open" />
-    <DialogContent v-bind="$attrs" :id="id" :initial-focus="`#${closeId}`" :final-focus="restoreFocus"
-      class="base-dialog" :data-wide="wide || undefined" :data-inset="inset || undefined"
-      :style="{ viewTransitionName: transitionName ?? 'none' }">
+    <DialogContent keep-mounted v-bind="$attrs" :id="id" :initial-focus="`#${closeId}`" :final-focus="restoreFocus"
+      class="base-dialog" :data-wide="wide || undefined" :data-inset="inset || undefined">
       <header class="base-dialog-header">
         <div class="base-dialog-heading">
           <slot name="eyebrow" />
@@ -56,7 +48,7 @@ function restoreFocus() { return trigger; }
         </BaseButton>
       </header>
       <DialogDescription v-if="description" class="base-dialog-description">{{ description }}</DialogDescription>
-      <div class="base-dialog-content"><slot :expanded="open" /></div>
+      <div class="base-dialog-content" :style="{ viewTransitionName: transitionName ?? 'none' }"><slot :expanded="open" /></div>
     </DialogContent>
   </Dialog>
 </template>
