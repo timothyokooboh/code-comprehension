@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
+import { provideCodeEvidence } from '../code-evidence/context';
 import { useAssessmentDisplay } from '../composables/useAssessmentDisplay';
 import { questionTypes, type Quiz } from '@code-comprehension/quiz-contract';
 import { useQuizAttempt } from '../composables/useQuizAttempt';
@@ -12,6 +13,7 @@ import { useReviewTransition } from '../composables/useReviewTransition';
 
 const props = defineProps<{ quiz: Quiz }>();
 const { assessment, attemptId, answers, result, canSubmit, answer, submit, retake, restoreReview, nextQuestionIds } = useQuizAttempt(props.quiz);
+provideCodeEvidence(() => assessment.value.codeEvidence);
 const { unavailable: displayUnavailable } = useAssessmentDisplay(assessment, attemptId);
 const review = useWrittenReview(assessment);
 const { snapshot: reviewSnapshot, busy: reviewBusy, error: reviewError, locked: reviewLocked } = review;

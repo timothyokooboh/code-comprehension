@@ -126,7 +126,7 @@ export const messages = {
     showConcise: 'Show concise explanation',
     showDetailed: 'Show detailed explanation',
     references: 'Supporting code',
-    referenceHint: 'Locations are relative to the repository root. Open them in your editor to inspect the evidence.',
+    referenceHint: 'Select a reference to inspect the supporting code.',
     location: (path: string, line?: number) => line === undefined ? path : `${path}:${line}`,
   },
   assessment: {

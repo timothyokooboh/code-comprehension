@@ -1,3 +1,4 @@
+import { interruptViewTransition, startViewTransition } from '../motion/view-transition';
 import { nextTick, onScopeDispose } from 'vue';
 
 const reviewLayoutQuery = '(min-width: 1280px) and (prefers-reduced-motion: no-preference)';
@@ -6,13 +7,13 @@ export function useReviewTransition() {
   let active: ViewTransition | undefined;
 
   async function updateReview(update: () => void, animate: boolean) {
-    active?.skipTransition();
+    interruptViewTransition();
     if (!animate || !document.startViewTransition || !matchMedia(reviewLayoutQuery).matches) {
       update();
       await nextTick();
       return;
     }
-    const transition = document.startViewTransition(async () => {
+    const transition = startViewTransition(async () => {
       update();
       await nextTick();
     });

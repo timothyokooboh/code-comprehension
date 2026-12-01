@@ -29,14 +29,14 @@ async function openBrowser(url: string) {
 }
 
 export async function launch(options: { port: number; open: boolean; quiz?: string; devUi?: string }) {
-  const quiz = options.quiz ? await loadQuiz(options.quiz) : null;
+  const quiz = options.quiz ? await loadQuiz(options.quiz, process.cwd()) : null;
   await launchAssessment(options, quiz);
 }
 
 export async function launchAssessment(
   options: { port: number; open: boolean; resumeReview?: string; devUi?: string }, quiz: Quiz | null,
   cleanup: () => Promise<void> = async () => {},
-  source: AssessmentSource = { kind: assessmentSourceKinds.file },
+  source: AssessmentSource = { kind: assessmentSourceKinds.file, repo: process.cwd() },
 ) {
   const app = await startServer(options.port, quiz, source, options.resumeReview, options.devUi);
   registerShutdown(app, cleanup);

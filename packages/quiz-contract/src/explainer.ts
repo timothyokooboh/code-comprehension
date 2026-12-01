@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sourceReferenceSchema, evidenceListSchema } from './code-evidence.ts';
 import { assessmentTypes } from './quiz.ts';
 import { prComparisonSchema } from './pr.ts';
 
@@ -23,12 +24,8 @@ export const explainerIssueCodes = {
 } as const;
 const text = z.string().trim().min(1);
 const identifier = text.max(64).regex(/^[a-zA-Z0-9_-]+$/);
-const reference = z.strictObject({
-  path: text
-    .max(512)
-    .regex(/^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/),
-  line: z.number().int().positive().optional(),
-});
+const reference = sourceReferenceSchema.refine(value =>
+  value.path.length <= 512 && /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/.test(value.path), {path: ['path']});
 const references = z.array(reference).min(1).max(32);
 const edgeSchema = z.strictObject({ from: identifier, to: identifier });
 const demoStateSchema = z.strictObject({
@@ -66,6 +63,7 @@ function sceneDuration(scene: z.infer<typeof sceneSchema>) {
 export const explainerSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
+    codeEvidence: evidenceListSchema.optional(),
     id: identifier,
     type: z.enum(assessmentTypes),
     title: text.max(120),

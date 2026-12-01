@@ -10,6 +10,6 @@ export async function loadRevision(source: AssessmentSource, input: RevisionInpu
     format: input.format ?? source.format, writtenCount: input.writtenCount ?? source.writtenCount,
   });
   if (source.kind === assessmentSourceKinds.pr && 'quizPath' in input) return loadPrAssessment(source.directory, input.quizPath);
-  if (source.kind === assessmentSourceKinds.file && 'quizPath' in input) return loadQuiz(input.quizPath);
+  if (source.kind === assessmentSourceKinds.file && 'quizPath' in input) return loadQuiz(input.quizPath, source.repo);
   throw new CliError(cliErrorCodes.assessmentSourceInvalid);
 }

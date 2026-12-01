@@ -1,3 +1,4 @@
+import { captureExplainerEvidence } from './code-evidence/capture.js';
 import { prepareProductExplainer, discardProductExplainer } from './explainer/product/session.js';
 import { loadProductExplainer } from './explainer/product/load.js';
 import { closeRecovery } from './written-review/recovery.js';
@@ -77,7 +78,7 @@ export async function runCommand(options: CommandOptions) {
     await loadExplainer(options.validateExplainer);
     console.log(messages.explainer.valid);
   } else if (options.explainer) {
-    await launchExplainer(options, await loadExplainer(options.explainer));
+    await launchExplainer(options, await captureExplainerEvidence(await loadExplainer(options.explainer), process.cwd()));
   } else if (options.resumeReview) {
     await launchAssessment(options, null);
   } else if (options.closeReview) {

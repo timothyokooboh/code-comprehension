@@ -96,7 +96,7 @@ export function createWrittenReview(getQuiz: () => Quiz | null, saved?: SavedRev
     if (value.reviews.length !== questions.length || new Set(value.reviews.map(r => r.questionId)).size !== questions.length) throw new ReviewError(reviewErrors.invalid);
     for (const item of value.reviews) {
       const question = questions.find(q => q.id === item.questionId);
-      if (!question || item.references.some(ref => !question.references.some(source => source.path === ref.path && source.line === ref.line))) throw new ReviewError(reviewErrors.invalid);
+      if (!question || item.references.some(ref => !question.references.some(source => source.path === ref.path && source.line === ref.line && (ref.endLine === undefined || source.endLine === ref.endLine)))) throw new ReviewError(reviewErrors.invalid);
     }
     if (feedback && JSON.stringify(feedback) !== JSON.stringify(value)) throw new ReviewError(reviewErrors.stale);
     return value;

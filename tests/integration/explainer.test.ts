@@ -18,7 +18,7 @@ test('validated explainers launch as a fixed read-only snapshot without changing
     try {
       const response = await fetch(`${app.url}/api/explainer`);
       expect(response.status).toBe(200);
-      expect(await response.json()).toEqual(fixture);
+      expect(await response.json()).toMatchObject(fixture);
       writeFileSync(
         input,
         JSON.stringify({ ...fixture, title: 'A later replacement' }),

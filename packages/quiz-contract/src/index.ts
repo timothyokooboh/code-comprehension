@@ -17,3 +17,5 @@ export * from './selection.ts';
 export * from './assessment.ts';
 export * from './written-review.ts';
 export * from './explainer.ts';
+
+export * from './code-evidence.ts';

@@ -1,3 +1,4 @@
+import { captureExplainerEvidence } from '../code-evidence/capture.js';
 import {
   assessmentTypes,
   explainerIssueCodes,
@@ -39,5 +40,7 @@ export async function loadPrExplainer(directory: string) {
     });
   }
   if (issues.length) throw new ExplainerValidationError(issues);
-  return data;
+  const captured = await captureExplainerEvidence(data, session.manifest.repo);
+  await readCurrentPrEvidence(directory);
+  return captured;
 }

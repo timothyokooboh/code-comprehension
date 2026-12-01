@@ -39,7 +39,8 @@ test('combines independently valid banks with stable identities and removes dupl
     try {
       const { runtimeRevision: _revision, ...reordered } = await (await fetch(`${reversed.url}/api/quiz`)).json();
       const { runtimeRevision: _firstRevision, ...original } = first;
-      expect(reordered).toEqual(original);
+      const withoutCaptureTime = (quiz: typeof original) => ({...quiz,codeEvidence: quiz.codeEvidence?.map(({capturedAt: _capturedAt,...evidence}) => evidence)});
+      expect(withoutCaptureTime(reordered)).toEqual(withoutCaptureTime(original));
     }
     finally { await reversed.stop(); }
   } finally { repo.dispose(); }

@@ -1,8 +1,9 @@
+import { interruptViewTransition, startViewTransition } from '../motion/view-transition';
 import { nextTick, onScopeDispose, readonly, ref, type ShallowRef } from 'vue';
 
 const motionQuery = '(prefers-reduced-motion: no-preference)';
 
-export function useDiagramExpansion(
+export function useDialogExpansion(
   dialog: Readonly<ShallowRef<HTMLDialogElement | null>>,
   trigger: Readonly<ShallowRef<HTMLButtonElement | null>>,
 ) {
@@ -19,7 +20,7 @@ export function useDiagramExpansion(
 
   async function changeExpanded(open: boolean, animate: boolean) {
     const operation = ++revision;
-    active?.skipTransition();
+    interruptViewTransition();
     async function update() {
       if (operation !== revision || !dialog.value) return;
       expanded.value = open;
@@ -39,7 +40,7 @@ export function useDiagramExpansion(
       await update();
       return;
     }
-    const transition = document.startViewTransition(update);
+    const transition = startViewTransition(update);
     active = transition;
     void transition.ready.catch(() => {});
     try { await transition.finished; }

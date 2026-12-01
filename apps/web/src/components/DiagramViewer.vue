@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useId, useTemplateRef } from 'vue';
 import { messages } from '../locales/en';
-import { useDiagramExpansion } from '../composables/useDiagramExpansion';
+import { useDialogExpansion } from '../composables/useDialogExpansion';
 
 defineProps<{ url: string }>();
 const id = useId();
 const transitionName = `diagram-image-${id}`;
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
 const trigger = useTemplateRef<HTMLButtonElement>('trigger');
-const { expanded, expand, close } = useDiagramExpansion(dialog, trigger);
+const { expanded, expand, close } = useDialogExpansion(dialog, trigger);
 </script>
 
 <template>

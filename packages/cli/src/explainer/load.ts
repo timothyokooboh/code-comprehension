@@ -40,5 +40,5 @@ export async function readExplainerJson(path: string) {
 export async function loadExplainer(path: string) {
   const parsed = explainerSchema.safeParse(await readExplainerJson(path));
   if (!parsed.success) throw new ExplainerValidationError(parsed.error.issues);
-  return parsed.data;
+  return {...parsed.data, codeEvidence: undefined};
 }

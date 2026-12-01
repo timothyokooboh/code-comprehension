@@ -14,7 +14,7 @@ const reviewSchema = z.strictObject({
   reviewToken: z.string().regex(/^[a-f0-9]{64}$/),
   confirmed: z.literal(true),
   reviewedFocus: z.literal(architectureFocus).optional(),
-  references: z.array(z.strictObject({ questionId: z.string().min(1), referenceIndex: z.number().int().nonnegative(), line: z.number().int().positive() })),
+  references: z.array(z.strictObject({ questionId: z.string().min(1), referenceIndex: z.number().int().nonnegative(), line: z.number().int().positive(), endLine: z.number().int().positive().optional() })),
 });
 
 function correctReferences(quiz: Quiz, updates: z.infer<typeof reviewSchema>['references']) {
@@ -25,7 +25,10 @@ function correctReferences(quiz: Quiz, updates: z.infer<typeof reviewSchema>['re
     const reference = questions.find(({ id }) => id === update.questionId)?.references[update.referenceIndex];
     if (!reference || seen.has(key)) throw new CliError(cliErrorCodes.productReviewInvalid);
     seen.add(key);
+    if (reference.endLine !== undefined && update.endLine === undefined) throw new CliError(cliErrorCodes.productReviewInvalid);
+    if (update.endLine !== undefined && update.endLine < update.line) throw new CliError(cliErrorCodes.productReviewInvalid);
     reference.line = update.line;
+    reference.endLine = update.endLine;
   }
   return { ...quiz, questions };
 }
@@ -41,7 +44,7 @@ async function validateReferenceLines(root: string, quiz: Quiz) {
         catch (cause) { throw new CliError(cliErrorCodes.productSourcesUnavailable, { cause }); }
         lineCounts.set(reference.path, count);
       }
-      if (reference.line > count) throw new CliError(cliErrorCodes.productReviewInvalid);
+      if (reference.line > count || (reference.endLine ?? reference.line) > count) throw new CliError(cliErrorCodes.productReviewInvalid);
     }
   }
 }

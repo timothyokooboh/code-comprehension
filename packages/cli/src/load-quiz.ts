@@ -1,3 +1,4 @@
+import { captureQuizEvidence } from './code-evidence/capture.js';
 import { readFile } from 'node:fs/promises';
 import { quizSchema, type QuizValidationIssue } from '@code-comprehension/quiz-contract';
 import { CliError, cliErrorCodes } from './errors.js';
@@ -22,8 +23,8 @@ export async function readQuizData(path: string): Promise<unknown> {
   }
 }
 
-export async function loadQuiz(path: string) {
+export async function loadQuiz(path: string, repo?: string) {
   const result = quizSchema.safeParse(await readQuizData(path));
   if (!result.success) throw new QuizValidationError(result.error.issues);
-  return result.data;
+  return repo ? captureQuizEvidence(result.data, repo) : { ...result.data, codeEvidence: undefined };
 }

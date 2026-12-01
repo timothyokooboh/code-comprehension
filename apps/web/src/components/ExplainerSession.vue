@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { evidenceKey } from '@code-comprehension/quiz-contract';
+import { provideCodeEvidence } from '../code-evidence/context';
+import CodeReferences from './CodeReferences.vue';
 import { explainerStates } from '../explainer/state';
 import { useExplainer } from '../explainer/useExplainer';
 import { explainerMessages as copy } from '../locales/explainer.en';
@@ -6,6 +10,10 @@ import ExplainerPlayer from './ExplainerPlayer.vue';
 import QuestionDiagram from './QuestionDiagram.vue';
 import PrComparison from './PrComparison.vue';
 const { data, status, load } = useExplainer();
+provideCodeEvidence(() => data.value?.codeEvidence);
+const references = computed(() => data.value ? [...new Map([
+  ...data.value.companion.references, ...data.value.scenes.flatMap(scene => scene.references),
+].map(reference => [evidenceKey(reference), reference])).values()] : []);
 </script>
 <template>
   <article class="walkthrough">
@@ -32,14 +40,7 @@ const { data, status, load } = useExplainer();
           v-if="data.companion.diagram"
           :source="data.companion.diagram.source"
         />
-        <ul>
-          <li
-            v-for="reference in data.companion.references"
-            :key="reference.path"
-          >
-            <code>{{ copy.reference(reference.path, reference.line) }}</code>
-          </li>
-        </ul>
+        <CodeReferences :references="references" />
         <PrComparison v-if="data.comparison" :comparison="data.comparison" />
         <div class="sr-only">
           <h2>{{ copy.transcript }}</h2>

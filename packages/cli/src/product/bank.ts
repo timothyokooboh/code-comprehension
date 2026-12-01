@@ -1,3 +1,4 @@
+import { captureQuizEvidence } from '../code-evidence/capture.js';
 import { questionFormats, type ProductSelectionOptions } from '@code-comprehension/quiz-contract';
 import { formatProductAssessment } from './format.js';
 import { join } from 'node:path';
@@ -42,5 +43,10 @@ export async function productAssessment(repo: string, ids: string[], selection: 
     if (result.status !== cacheStatuses.reusable) throw new CliError(cliErrorCodes.productGenerationRequired);
     banks.push(result.bank);
   }
-  return formatProductAssessment(composeProductBanks(banks, selection.questionsPerSession ?? project.config.questionsPerSession), selection.format ?? questionFormats.mcq, selection.writtenCount);
+  const captured = await captureQuizEvidence(formatProductAssessment(composeProductBanks(banks, selection.questionsPerSession ?? project.config.questionsPerSession), selection.format ?? questionFormats.mcq, selection.writtenCount), project.root);
+  for (const bank of banks) {
+    const verified = await inspectProductCache(repo, bank.id, false, selection.format ?? questionFormats.mcq);
+    if (verified.status !== cacheStatuses.reusable) throw new CliError(cliErrorCodes.productReviewRequired);
+  }
+  return captured;
 }
