@@ -92,7 +92,7 @@ const lines = computed(() =>
         <BaseButton
           type="button"
           autofocus
-          icon round compact variant="surface"
+          icon round compact variant="muted"
           :aria-label="copy.close"
           @click="close"
         >

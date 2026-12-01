@@ -58,22 +58,30 @@ defineExpose<ButtonHandle>({ focus });
     border-color: var(--action);
     background: var(--action);
     color: var(--accent);
-    padding: .85rem 1.1rem;
+    gap: var(--spacing-control-primary-gap);
+    padding: var(--spacing-control-primary-y) var(--spacing-control-primary-x);
     font-size: var(--text-control);
     font-weight: var(--font-weight-control);
   }
   .base-button[data-variant="secondary"] {
-    padding: 7px 12px;
+    padding: var(--spacing-control-secondary-y) var(--spacing-control-secondary-x);
     border-radius: var(--radius-control-soft);
   }
   .base-button[data-variant="panel"] {
-    padding: .7rem .8rem;
+    padding: var(--spacing-control-panel-y) var(--spacing-control-panel-x);
     border-radius: var(--radius-panel);
   }
   .base-button[data-variant="outline"] {
     border-color: var(--color-line-strong);
     font-weight: var(--font-weight-control);
   }
+  .base-button[data-variant="bare"] {
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .base-button[data-variant="muted"],
   .base-button[data-variant="surface"] {
     background: var(--surface);
   }
@@ -91,31 +99,31 @@ defineExpose<ButtonHandle>({ focus });
   }
   .base-button[data-icon] {
     flex-shrink: 0;
-    width: var(--control-icon-size);
-    height: var(--control-icon-size);
+    width: var(--spacing-control-icon);
+    height: var(--spacing-control-icon);
     padding: 0;
   }
-  .base-button[data-icon] svg {
-    width: 1.25rem;
-    height: 1.25rem;
+  .base-button[data-icon] svg:not([width]) {
+    width: var(--spacing-control-glyph);
+    height: var(--spacing-control-glyph);
   }
   .base-button[data-round] {
     border-radius: 50%;
   }
   .base-button[data-compact] {
-    width: 2rem;
-    height: 2rem;
-    font-size: 1.4rem;
+    width: var(--spacing-control-icon-compact);
+    height: var(--spacing-control-icon-compact);
+    font-size: var(--text-icon-close);
     line-height: 1;
   }
   .base-button[data-press]:enabled:active {
-    transform: scale(.98);
+    transform: scale(var(--control-press-scale));
   }
-  .base-button[data-round]:enabled:active {
-    transform: scale(.97);
+  .base-button[data-round][data-press]:enabled:active {
+    transform: scale(var(--control-round-press-scale));
   }
   @media (hover: hover) and (pointer: fine) {
-    .base-button:enabled:hover {
+    .base-button:not([data-variant="bare"]):enabled:hover {
       background: var(--surface);
     }
     .base-button[data-variant="secondary"]:enabled:hover {
@@ -142,7 +150,7 @@ defineExpose<ButtonHandle>({ focus });
       transition: none;
     }
     .base-button[data-press]:enabled:active,
-    .base-button[data-round]:enabled:active {
+    .base-button[data-round][data-press]:enabled:active {
       transform: none;
     }
   }

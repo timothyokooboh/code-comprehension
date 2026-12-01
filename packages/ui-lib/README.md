@@ -24,11 +24,13 @@ assessment data stay in the app.
   asynchronous pending/disabled state: emitting an event does not adopt a parent's
   returned Promise. No SDK-owned loading announcement is introduced.
 - Variants preserve the existing primary, neutral, secondary, panel, outline,
-  surface, inverse, and light treatments. `icon`, `round`, and `compact` cover the
-  existing square/round icon controls; `press` enables the recovery action’s press
+  surface, muted, inverse, light, and bare treatments. `icon`, `round`, and `compact` cover the
+  existing square/round icon controls; `press` enables the recovery and dictation actions’ press
   feedback. All motion respects reduced-motion preferences; icon-only content needs an accessible name.
 
-The app imports `@code-comprehension/ui-foundations/style.css` after Tailwind once.
+The app imports its CSS entry before its root component, establishing Tailwind’s
+layer order before component CSS. That entry imports
+`@code-comprehension/ui-foundations/style.css` after Tailwind once.
 The library consumes its variables and adds component styles in `@layer components`,
 so app layout utilities can override layout. The app's explicit Tailwind `@source`
 includes this package; library utility names are static. The library has no reset,

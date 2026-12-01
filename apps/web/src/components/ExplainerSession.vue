@@ -22,7 +22,7 @@ const references = computed(() => data.value ? [...new Map([
       {{ copy.loading }}
     </p>
     <div v-else-if="status === explainerStates.failed" role="alert">
-      {{ copy.failed }} <BaseButton @click="load">{{ copy.retry }}</BaseButton>
+      {{ copy.failed }} <BaseButton variant="bare" @click="load">{{ copy.retry }}</BaseButton>
     </div>
     <template v-else-if="data">
       <header>

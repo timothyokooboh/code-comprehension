@@ -40,13 +40,13 @@ onBeforeUnmount(() => { speech.cancel(); emit('recording', false); });
   <div class="answer-editor">
     <div v-if="active" class="recording-surface" @keydown.esc.prevent="speech.cancel">
       <div class="recording-pill" role="group" :aria-label="messages.speech.recording">
-        <BaseButton ref="cancelButton" type="button" icon round variant="inverse" :aria-label="messages.speech.cancel" :title="messages.speech.cancel" @click="speech.cancel">
+        <BaseButton ref="cancelButton" type="button" icon round press variant="inverse" :aria-label="messages.speech.cancel" :title="messages.speech.cancel" @click="speech.cancel">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </BaseButton>
         <div class="waveform" aria-hidden="true">
           <span v-for="(level, index) in levels" :key="index" class="wave-bar" :style="{ transform: `scaleY(${Math.max(.08, level)})` }" />
         </div>
-        <BaseButton ref="stopButton" type="button" icon round variant="light" :disabled="state !== speechStates.listening"
+        <BaseButton ref="stopButton" type="button" icon round press variant="light" :disabled="state !== speechStates.listening"
           :aria-label="messages.speech.stop" :title="messages.speech.stop" @click="speech.stop">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" /></svg>
         </BaseButton>
@@ -56,7 +56,7 @@ onBeforeUnmount(() => { speech.cancel(); emit('recording', false); });
     <template v-else>
       <textarea :id="id" ref="textarea" :value="answer" :readonly="readonly" :maxlength="reviewLimits.answerCharacters" rows="3"
         :placeholder="messages.written.placeholder" class="answer-input" @input="update" />
-      <BaseButton type="button" icon round variant="surface" class="microphone-button" :disabled="readonly || !supported"
+      <BaseButton type="button" icon round press variant="surface" class="microphone-button" :disabled="readonly || !supported"
         :aria-label="messages.speech.start" :title="supported ? messages.speech.start : messages.speech.errors.unsupported" @click="start">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />

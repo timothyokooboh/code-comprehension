@@ -17,6 +17,17 @@
   --spacing-control-gap: .75rem;
   --spacing-control-x: 1rem;
   --spacing-control-y: .5rem;
+  --text-icon-close: 1.4rem;
+  --spacing-control-primary-gap: 1rem;
+  --spacing-control-primary-x: 1.1rem;
+  --spacing-control-primary-y: .85rem;
+  --spacing-control-secondary-x: 12px;
+  --spacing-control-secondary-y: 7px;
+  --spacing-control-panel-x: .8rem;
+  --spacing-control-panel-y: .7rem;
+  --spacing-control-icon: 2.5rem;
+  --spacing-control-icon-compact: 2rem;
+  --spacing-control-glyph: 1.25rem;
   --radius-control: .25rem;
   --radius-control-soft: .375rem;
   --radius-panel: .5rem;
@@ -42,7 +53,8 @@
   --motion-reduced-duration: 100ms;
   --motion-press-easing: cubic-bezier(.23, 1, .32, 1);
   --control-disabled-opacity: .45;
-  --control-icon-size: 2.5rem;
+  --control-press-scale: .98;
+  --control-round-press-scale: .97;
   --color-inverse: #ffffff;
   --color-inverse-action: #444444;
   --color-inverse-action-hover: #595959;

@@ -15,6 +15,7 @@ test('answer both question types, review score, and retake to a perfect score', 
     await expect(submitButton).toBeDisabled();
     await expect(submitButton).toHaveCSS('cursor', 'not-allowed');
     await expect(submitButton).toHaveCSS('display', 'inline-flex');
+    await expect(submitButton).toHaveCSS('background-color', 'rgb(36, 38, 34)');
     const radio = page.getByRole('radio', { name: 'Retry with the same payment key' });
     await radio.focus();
     await page.keyboard.press('Space');
