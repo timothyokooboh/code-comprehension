@@ -44,8 +44,7 @@ const recovery = computed(() => Boolean(props.error) || !props.submitted || prop
         <p class="mt-2 text-sm leading-6">{{ submitted ? stateCopy.detail : messages.written.pendingDetail }}</p>
       </template>
     </div>
-    <label :for="inputId" class="mt-6 mb-2 block text-sm font-semibold">{{ messages.written.answer }}</label>
-    <WrittenAnswer :id="inputId" :answer="answer" :readonly="submitted || Boolean(locked)"
+    <WrittenAnswer class="mt-6" :id="inputId" :answer="answer" :readonly="submitted || Boolean(locked)"
       @answer="emit('answer', $event)" @recording="emit('recording', $event)" />
   </section>
 </template>

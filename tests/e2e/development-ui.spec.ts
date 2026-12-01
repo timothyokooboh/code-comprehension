@@ -35,8 +35,7 @@ test('live UI edits and reloads preserve mixed answers and the active review att
 
     const component = join(directory, 'src/components/WrittenAnswer.vue');
     const source = await readFile(component, 'utf8');
-    await writeFile(component, source.replace('class="answer-editor"', 'class="answer-editor" data-live-update="ready"')
-      .replace('border-radius: .875rem', 'border-radius: 1.125rem'));
+    await writeFile(component, source.replace('class="answer-editor"', 'class="answer-editor" data-live-update="ready" style="--radius-editor: 1.125rem"'));
     await expect(page.locator('[data-live-update="ready"]')).toBeVisible();
     await expect(answer).toHaveCSS('border-radius', '18px');
     expect(await page.evaluate(() => (window as unknown as { liveMarker: boolean }).liveMarker)).toBe(true);
