@@ -61,8 +61,8 @@ function reloadPage() {
 <style scoped>
 .empty-state { max-width: 620px; margin: clamp(2rem, 7vh, 5rem) auto; padding: 0 1.5rem 2rem; text-align: center; }
 .workspace-sketch { width: 220px; margin: 0 auto 1.5rem; }
-.empty-title { margin: .75rem 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
-.empty-description { max-width: 440px; margin: 0 auto; font-size: .9375rem; line-height: 1.7; color: var(--color-muted); text-wrap: pretty; }
+.empty-title { margin: .75rem 0; font-size: var(--text-empty-title); line-height: 1.15; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+.empty-description { max-width: 440px; margin: 0 auto; font-size: var(--text-body-small); line-height: 1.7; color: var(--color-muted); text-wrap: pretty; }
 .recovery-steps { margin: 2rem 0; padding: 1.5rem 0; border-block: 1px solid var(--color-line); list-style: none; display: grid; gap: 1.25rem; text-align: left; }
 .recovery-step { display: flex; gap: 1rem; font-size: var(--text-control); line-height: 1.65; color: var(--color-muted); }
 .step-number { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid var(--color-line); border-radius: 50%; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink); }

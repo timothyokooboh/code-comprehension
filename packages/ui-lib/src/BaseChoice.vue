@@ -1,5 +1,6 @@
 <script setup lang="ts">
-defineProps<{ tone?: 'neutral' | 'selected' | 'correct' | 'incorrect'; disabled?: boolean }>();
+import type { ChoiceTone } from './choice';
+defineProps<{ tone?: ChoiceTone; disabled?: boolean }>();
 </script>
 <template><label class="base-choice" :data-tone="tone ?? 'neutral'" :data-disabled="disabled || undefined"><slot /></label></template>
 <style>

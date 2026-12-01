@@ -119,7 +119,7 @@ const lines = computed(() =>
   color: var(--color-code-description);
 }
 .eyebrow {
-  font-size: 0.68rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-code-label);
@@ -170,7 +170,7 @@ pre {
 }
 .notice {
   padding: 1rem 1.5rem;
-  font-size: 0.85rem;
+  font-size: var(--text-control);
 }
 footer {
   padding: 1rem 1.5rem;
@@ -212,7 +212,7 @@ footer a {
     padding: 1rem;
   }
   pre {
-    font-size: 12px;
+    font-size: var(--text-xs);
   }
 }
 </style>

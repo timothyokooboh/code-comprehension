@@ -131,7 +131,9 @@ test('maximum chapter navigation fits the laptop and generated markup stays text
     expect(bounds!.y + bounds!.height).toBeLessThan(768);
     await chapters.click();
     await expect(page.getByRole('listbox')).toBeVisible();
+    await expect(chapters).toBeFocused();
     await page.keyboard.press('End');
+    await expect(page.getByRole('option').last()).toHaveAttribute('data-highlighted');
     await page.keyboard.press('Enter');
     await expect(page.getByLabel('Playback position')).toHaveValue('46');
     await page.getByLabel('Playback position').focus();

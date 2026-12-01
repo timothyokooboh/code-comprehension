@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BaseRadio, BaseRadioGroup, BaseCheckbox, BaseChoice } from '@code-comprehension/ui-lib';
+import { BaseRadio, BaseRadioGroup, BaseCheckbox, BaseChoice, type ChoiceTone } from '@code-comprehension/ui-lib';
 import { computed, useId } from 'vue';
 import { questionTypes, type McqQuestion } from '@code-comprehension/quiz-contract';
 import { messages } from '../locales/en';
@@ -30,11 +30,12 @@ const options = computed(() => props.question.options.map((option) => {
   } else if (incorrect) {
     feedback = messages.quiz.incorrectSelected;
   }
+  const tone: ChoiceTone = incorrect ? 'incorrect' : props.submitted && correct ? 'correct' : highlighted ? 'selected' : 'neutral';
   return {
     ...option,
     selected,
     feedback,
-    tone: (incorrect ? 'incorrect' : props.submitted && correct ? 'correct' : highlighted ? 'selected' : 'neutral') as 'neutral' | 'selected' | 'correct' | 'incorrect',
+    tone,
   };
 }));
 
