@@ -44,6 +44,7 @@ export function createNode(label: string, placement: NodePlacement) {
   box.add(
     new Txt({
       text: label,
+      textAlign: 'center',
       width: placement.width - 24,
       textWrap: true,
       fontSize: 23,
