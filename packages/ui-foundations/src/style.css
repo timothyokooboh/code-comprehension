@@ -1,5 +1,8 @@
 /* Tokens only: the application imports Tailwind's reset once. */
 @theme static {
+  --color-inverse: #ffffff;
+  --color-inverse-action: #444444;
+  --color-inverse-action-hover: #595959;
   --text-empty-title: clamp(1.75rem, 4vw, 2.5rem);
   --text-body-small: .9375rem;
   --text-section-title: 1.6rem;
@@ -116,7 +119,4 @@
   --control-disabled-opacity: .45;
   --control-press-scale: .98;
   --control-round-press-scale: .97;
-  --color-inverse: #ffffff;
-  --color-inverse-action: #444444;
-  --color-inverse-action-hover: #595959;
 }
