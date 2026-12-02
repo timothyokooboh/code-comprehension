@@ -1,3 +1,4 @@
+import { readExplainerTheme } from './theme';
 import {
   bootstrap,
   MetaFile,
@@ -23,8 +24,10 @@ export function mountPlayer(
   data: Explainer,
   events: Events,
 ) {
+  const theme = readExplainerTheme(container);
   const scene = createWalkthrough(
     data,
+    theme,
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   // Match Motion Canvas's compiled scene wrapper; Player supplies runtime fields.
@@ -43,7 +46,7 @@ export function mountPlayer(
   );
   const size = new Vector2(presentation.width, presentation.height);
   const stage = new Stage();
-  stage.configure({ size, resolutionScale: 1, background: '#fafbf7' });
+  stage.configure({ size, resolutionScale: 1, background: theme.background });
   container.append(stage.finalBuffer);
   const player = new Player(
     project,

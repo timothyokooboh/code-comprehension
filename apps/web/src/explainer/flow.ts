@@ -1,11 +1,13 @@
+import type { ExplainerTheme } from './theme';
 import { Circle, Line } from '@motion-canvas/2d';
 import { all, tween, type ThreadGenerator } from '@motion-canvas/core';
 import type { ExplainerScene } from '@code-comprehension/quiz-contract';
-import { palette, type NodePlacement, type SceneBeat } from './visuals';
+import { type NodePlacement, type SceneBeat } from './visuals';
 
 export function createFlow(
   scene: ExplainerScene,
   placements: Map<string, NodePlacement>,
+  palette: ExplainerTheme,
 ) {
   const paths = scene.edges.map((edge, index) => {
     const from = placements.get(edge.from)!;

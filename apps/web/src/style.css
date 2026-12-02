@@ -7,8 +7,8 @@
 
 body {
   margin: 0;
-  background: var(--canvas);
-  color: var(--ink);
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
 
 /* Mermaid needs layout measurements without exposing its temporary render surface. */
@@ -19,8 +19,8 @@ body {
   pointer-events: none;
 }
 
-.eyebrow { font-family: ui-monospace, monospace; font-size: .75rem; font-weight: 500; line-height: 1.5; color: var(--muted); }
-:where(a, summary):focus-visible { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; line-height: 1.5; color: var(--color-muted); }
+:where(a, summary):focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
 
 /* Keep controls usable while their visual snapshots animate. */
 :root { view-transition-name: none; }
@@ -28,11 +28,9 @@ body {
 
 /* Snapshot the answer/evidence panels; keep the surrounding application stationary. */
 ::view-transition-group(*) {
-  animation-duration: 240ms;
-  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  animation-duration: var(--motion-view-duration);
+  animation-timing-function: var(--motion-press-easing);
 }
-::view-transition-old(root) { display: none; }
-::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) { animation-duration: 0s; }
 }

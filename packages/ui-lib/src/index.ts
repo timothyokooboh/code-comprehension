@@ -10,3 +10,4 @@ export { default as BaseDialog } from './BaseDialog.vue';
 export { interruptViewTransition, startViewTransition } from './view-transition';
 export { default as BaseSelect } from './BaseSelect.vue';
 export { default as BaseSlider } from './BaseSlider.vue';
+export type { ChoiceTone } from './choice';

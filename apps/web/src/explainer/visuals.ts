@@ -1,15 +1,8 @@
 import { Circle, Rect, Txt } from '@motion-canvas/2d';
 import type { ExplainerScene } from '@code-comprehension/quiz-contract';
 
-export const palette = {
-  background: '#fafbf7',
-  paper: '#ffffff',
-  ink: '#242622',
-  muted: '#606556',
-  line: '#d8ddcf',
-  active: '#edf4dc',
-  accent: '#879c37',
-};
+import type { ExplainerTheme } from './theme';
+
 export const presentation = { width: 1280, height: 480, fps: 30 };
 export type SceneBeat = ExplainerScene['beats'][number];
 export type NodePlacement = { x: number; width: number; height: number };
@@ -31,11 +24,11 @@ export function placeNodes(scene: ExplainerScene): Map<string, NodePlacement> {
     placements.set(scene.demo.nodeId, { x: -330, width: 500, height: 250 });
   return placements;
 }
-export function createNode(label: string, placement: NodePlacement) {
+export function createNode(label: string, placement: NodePlacement, palette: ExplainerTheme) {
   const box = new Rect({
     ...placement,
     y: -20,
-    radius: 14,
+    radius: palette.nodeRadius,
     fill: palette.paper,
     stroke: palette.line,
     lineWidth: 2,
@@ -45,17 +38,17 @@ export function createNode(label: string, placement: NodePlacement) {
       text: label,
       width: placement.width - 24,
       textWrap: true,
-      fontSize: 23,
+      fontSize: palette.nodeSize,
       fill: palette.ink,
     }),
   );
   return box;
 }
-export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
+export function createDemo(scene: ExplainerScene, placement: NodePlacement, palette: ExplainerTheme) {
   const box = new Rect({
     ...placement,
     y: -20,
-    radius: 14,
+    radius: palette.nodeRadius,
     fill: palette.paper,
     stroke: palette.line,
     lineWidth: 2,
@@ -64,15 +57,15 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     text: scene.demo!.title,
     y: -68,
     width: 450,
-    fontSize: 22,
+    fontSize: palette.demoTitleSize,
     fill: palette.ink,
     textWrap: true,
   });
   const body = new Txt({
     y: 15,
     width: 430,
-    fontSize: 21,
-    lineHeight: 28,
+    fontSize: palette.demoBodySize,
+    lineHeight: palette.demoLineHeight,
     textWrap: true,
     fill: palette.muted,
   });
@@ -80,12 +73,12 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     y: 99,
     width: 450,
     height: 32,
-    radius: 6,
-    fill: '#273b2b',
+    radius: palette.actionRadius,
+    fill: palette.action,
   });
   const actionText = new Txt({
     width: 430,
-    fontSize: 17,
+    fontSize: palette.actionSize,
     fill: palette.paper,
     textWrap: true,
   });
@@ -94,7 +87,7 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     y: 15,
     width: 454,
     height: 114,
-    radius: 8,
+    radius: palette.inputRadius,
     stroke: palette.line,
     lineWidth: 1,
   });
@@ -103,7 +96,7 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     y: -109,
     x: 24,
     width: 390,
-    fontSize: 16,
+    fontSize: palette.windowLabelSize,
     fill: palette.muted,
   });
   const dots = [-225, -212, -199].map(
@@ -113,14 +106,14 @@ export function createDemo(scene: ExplainerScene, placement: NodePlacement) {
     y: 15,
     width: 454,
     height: 114,
-    radius: 8,
+    radius: palette.inputRadius,
     fill: palette.active,
     opacity: 0,
   });
   const resultText = new Txt({
     width: 425,
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: palette.demoTitleSize,
+    lineHeight: palette.demoLineHeight,
     textWrap: true,
     fill: palette.ink,
   });

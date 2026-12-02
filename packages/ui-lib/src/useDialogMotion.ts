@@ -21,6 +21,7 @@ export function useDialogMotion(update: (open: boolean) => Promise<void>) {
     try { await transition.finished; }
     finally { if (active === transition) active = undefined; }
   }
-  onScopeDispose(() => { revision++; active?.skipTransition(); });
+  function dispose() { revision++; active?.skipTransition(); }
+  onScopeDispose(dispose);
   return { change };
 }

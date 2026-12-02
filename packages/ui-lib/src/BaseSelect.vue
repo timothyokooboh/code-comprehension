@@ -21,13 +21,13 @@ function change(value: string | null) { if (value !== null) emit('update:modelVa
 </template>
 <style>
 @layer components {
-  .base-select-trigger { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-control-gap); min-width: 0; flex: 1; padding: var(--spacing-select); background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-control-soft); cursor: pointer; }
+  .base-select-trigger { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-control-gap); min-width: 0; flex: 1; padding: var(--spacing-select); background: var(--color-canvas); border: 1px solid var(--color-line); border-radius: var(--radius-control-soft); cursor: pointer; }
   .base-select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .base-select-trigger:disabled { cursor: not-allowed; opacity: var(--control-disabled-opacity); }
-  .base-select-trigger:focus-visible { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset); }
-  .base-select-content { min-width: var(--anchor-width); max-width: calc(100vw - 2rem); max-height: min(var(--select-max-height), var(--available-height, var(--select-max-height))); overflow: auto; padding: var(--spacing-control-y); background: var(--canvas); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow-dialog); }
+  .base-select-trigger:focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
+  .base-select-content { min-width: var(--anchor-width); max-width: calc(100vw - 2rem); max-height: min(var(--select-max-height), var(--available-height, var(--select-max-height))); overflow: auto; padding: var(--spacing-control-y); background: var(--color-canvas); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: var(--radius-panel); box-shadow: var(--shadow-dialog); }
   .base-select-option { padding: var(--spacing-control-y) var(--spacing-control-x); cursor: pointer; border-radius: var(--radius-control); overflow-wrap: anywhere; }
-  .base-select-option[data-highlighted] { background: var(--accent-soft); outline: 1px solid var(--ink); outline-offset: -1px; }
+  .base-select-option[data-highlighted] { background: var(--color-accent-soft); outline: 1px solid var(--color-ink); outline-offset: -1px; }
   .base-select-option[data-selected] { font-weight: var(--font-weight-control); }
 }
 </style>

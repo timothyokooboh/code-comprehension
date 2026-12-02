@@ -71,10 +71,10 @@ onBeforeUnmount(() => { speech.cancel(); emit('recording', false); });
 .answer-editor { position: relative; }
 .microphone-button { position: absolute; right: 1rem; bottom: 1rem; }
 .recording-surface { display: flex; flex-direction: column; padding: .5rem 0; gap: .75rem; }
-.recording-pill { display: flex; align-items: center; gap: 1rem; border-radius: 999px; padding: .5rem; background: #343434; color: #fff; }
+.recording-pill { display: flex; align-items: center; gap: 1rem; border-radius: var(--radius-pill); padding: .5rem; background: var(--color-recording-surface); color: var(--color-inverse); }
 .waveform { display: flex; flex: 1; min-width: 0; height: 2.5rem; align-items: center; justify-content: space-between; gap: 3px; overflow: hidden; }
-.wave-bar { flex: 1; max-width: 3px; min-width: 1px; height: 100%; border-radius: 999px; background: #aaa; }
-.recording-status { text-align: center; font-size: .75rem; color: var(--muted); }
+.wave-bar { flex: 1; max-width: 3px; min-width: 1px; height: 100%; border-radius: var(--radius-pill); background: var(--color-recording-wave); }
+.recording-status { text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
 @media (prefers-reduced-motion: reduce) {
   .wave-bar { transform: scaleY(.15) !important; }
 }
