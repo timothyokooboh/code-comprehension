@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BaseButton } from '@code-comprehension/ui-lib';
+import { BaseButton, BaseTextarea, BaseField } from '@code-comprehension/ui-lib';
 import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
 import { reviewLimits } from '@code-comprehension/quiz-contract';
 import { useDictation } from '../composables/useDictation';
@@ -20,14 +20,13 @@ function append(transcript: string) {
   limited.value = combined.length > reviewLimits.answerCharacters;
   emit('answer', [combined.slice(0, reviewLimits.answerCharacters)]);
 }
-function update(event: Event) { emit('answer', [(event.target as HTMLTextAreaElement).value]); }
+function update(value: string) { emit('answer', [value]); }
 function start() { limited.value = false; void speech.start(); }
 watch(active, async value => {
   emit('recording', value);
   await nextTick();
   if (!value && textarea.value) {
-    textarea.value.focus();
-    textarea.value.setSelectionRange(textarea.value.value.length, textarea.value.value.length);
+    textarea.value.focusEnd();
   }
   else cancelButton.value?.focus();
 }, { flush: 'sync' });
@@ -37,6 +36,7 @@ onBeforeUnmount(() => { speech.cancel(); emit('recording', false); });
 </script>
 
 <template>
+  <BaseField :label="messages.written.answer" :error="error || limited ? messages.speech.errors[limited ? speechErrors.limit : error!] : undefined" :help="!readonly ? (supported ? messages.speech.privacy : messages.speech.errors.unsupported) : undefined">
   <div class="answer-editor">
     <div v-if="active" class="recording-surface" @keydown.esc.prevent="speech.cancel">
       <div class="recording-pill" role="group" :aria-label="messages.speech.recording">
@@ -54,8 +54,8 @@ onBeforeUnmount(() => { speech.cancel(); emit('recording', false); });
       <p role="status" class="recording-status">{{ messages.speech.states[state] }}</p>
     </div>
     <template v-else>
-      <textarea :id="id" ref="textarea" :value="answer" :readonly="readonly" :maxlength="reviewLimits.answerCharacters" rows="3"
-        :placeholder="messages.written.placeholder" class="answer-input" @input="update" />
+      <BaseTextarea :id="id" ref="textarea" :model-value="answer" accessory :readonly="readonly" :maxlength="reviewLimits.answerCharacters" rows="3"
+        :placeholder="messages.written.placeholder" @update:model-value="update" />
       <BaseButton type="button" icon round press variant="surface" class="microphone-button" :disabled="readonly || !supported"
         :aria-label="messages.speech.start" :title="supported ? messages.speech.start : messages.speech.errors.unsupported" @click="start">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -64,18 +64,11 @@ onBeforeUnmount(() => { speech.cancel(); emit('recording', false); });
       </BaseButton>
     </template>
   </div>
-  <p v-if="error || limited" role="alert" class="mt-2 text-sm text-amber-900">{{ messages.speech.errors[limited ? speechErrors.limit : error!] }}</p>
-  <p v-else-if="!readonly" class="mt-2 text-xs text-zinc-500">{{ supported ? messages.speech.privacy : messages.speech.errors.unsupported }}</p>
+  </BaseField>
 </template>
 
 <style scoped>
 .answer-editor { position: relative; }
-.answer-input {
-  width: 100%; height: 10rem; border: 1px solid var(--line); border-radius: .875rem; background: #fff;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 4%), 0 8px 24px -12px rgb(0 0 0 / 16%);
-}
-.answer-input { display: block; resize: none; padding: 1rem 1rem 4.25rem; line-height: 1.75; }
-.answer-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .microphone-button { position: absolute; right: 1rem; bottom: 1rem; }
 .recording-surface { display: flex; flex-direction: column; padding: .5rem 0; gap: .75rem; }
 .recording-pill { display: flex; align-items: center; gap: 1rem; border-radius: 999px; padding: .5rem; background: #343434; color: #fff; }

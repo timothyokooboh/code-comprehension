@@ -40,3 +40,14 @@ UI SDK's Vue and core versions are pinned together. Before changing their usage,
 read the installed Vue package's `docs/llms.txt`, the relevant component page,
 `docs/rendering.md`, and relevant headings in `docs/core.md`. Import SDK components
 only here, so an SDK upgrade does not change application contracts.
+
+## Answer controls
+
+`BaseRadioGroup` owns the single-selection keyboard group and exposes a string
+`modelValue`; `BaseRadio` supplies each value. `BaseCheckbox` exposes a boolean
+`modelValue`. `BaseChoice` supplies the labelled option surface with neutral,
+selected, correct, or incorrect tone; the app decides which tone and feedback apply.
+`BaseField` connects a label, help, and error to its SDK control. `BaseTextarea`
+exposes a string model and `focusEnd()` for caret restoration, plus native attributes
+such as maxlength and placeholder. Its optional accessory space accommodates app
+controls without moving speech or recording state into the library.
