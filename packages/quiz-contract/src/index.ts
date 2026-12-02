@@ -19,3 +19,5 @@ export * from './written-review.ts';
 export * from './explainer.ts';
 
 export * from './code-evidence.ts';
+
+export * from './explainer-visual.ts';

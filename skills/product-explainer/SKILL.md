@@ -41,7 +41,9 @@ intent from inference and tests present from tests actually run; disclose unknow
 
 ## 3. Author one coherent explanation
 
-Read [presentation.md](references/presentation.md). Write one product presentation to
+Read [presentation.md](references/presentation.md), including its visual-selection guidance.
+Choose diagram, UI demo, code walkthrough, validation repair or collection sampling
+according to the behaviour being explained. Write one product presentation to
 the returned explainerPath, copying scope labels and snapshot exactly, with no PR
 comparison. For several modules, organize a connected flow and explain their actual
 interactions. If modules are independent, state that clearly and organize the tour

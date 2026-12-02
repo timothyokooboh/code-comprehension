@@ -17,18 +17,18 @@ export function createFlow(
       (node) =>
         node.x > Math.min(from.x, to.x) && node.x < Math.max(from.x, to.x),
     );
-    const routeY = 120 + index * 6;
+    const routeY = 90 + index * 4;
     const line = new Line({
       points: intervening
         ? [
-            [from.x, from.height / 2 - 20],
+            [from.x, from.height / 2 - 50],
             [from.x, routeY],
             [to.x, routeY],
-            [to.x, to.height / 2 - 20],
+            [to.x, to.height / 2 - 50],
           ]
         : [
-            [from.x + (direction * from.width) / 2, -20],
-            [to.x - (direction * to.width) / 2, -20],
+            [from.x + (direction * from.width) / 2, -50],
+            [to.x - (direction * to.width) / 2, -50],
           ],
       stroke: palette.line,
       lineWidth: 2,

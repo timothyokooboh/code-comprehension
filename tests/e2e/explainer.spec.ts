@@ -220,3 +220,89 @@ test('the renderer captures foundation colours at setup without changing its pal
     await expect.poll(pixel).toEqual([17, 34, 51, 255]);
   } finally { await app.stop(); }
 });
+
+test('Flow captions reveal on the seekable timeline and hold still with reduced motion', async ({ page }) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const canvas = page.locator('.frame canvas');
+    const position = page.getByLabel('Playback position');
+    const start = await canvas.screenshot();
+    await position.fill('1.5');
+    await expect.poll(async () => (await canvas.screenshot()).equals(start)).toBe(false);
+    const revealed = await canvas.screenshot();
+    await position.fill('2');
+    await expect.poll(async () => (await canvas.screenshot()).equals(revealed)).toBe(true);
+    await position.fill('0');
+    await expect.poll(async () => (await canvas.screenshot()).equals(start)).toBe(true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const reducedStart = await canvas.screenshot();
+    await position.fill('2');
+    await expect.poll(async () => (await canvas.screenshot()).equals(reducedStart)).toBe(true);
+  } finally { await app.stop(); }
+});
+
+test('scene library renders captured code, repairs and sampled items with reversible seeking', async ({ page }, testInfo) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/scene-library-explainer.json']);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(`${app.url}/explainer`);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const position = page.getByLabel('Playback position');
+    const canvas = page.locator('.frame canvas');
+    for (const [name, seconds] of [['code', '10'], ['repair', '21'], ['sampling', '35']] as const) {
+      await position.fill(seconds);
+      await expect(position).toHaveValue(seconds);
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+    }
+    const retake = await canvas.screenshot();
+    await position.fill('29');
+    await expect.poll(async () => (await canvas.screenshot()).equals(retake)).toBe(false);
+    await position.fill('35');
+    await expect.poll(async () => (await canvas.screenshot()).equals(retake)).toBe(true);
+    const transcript = page.locator('.sr-only');
+    await expect(transcript.getByText('Structure is not factual correctness', {exact: true})).toBeAttached();
+    await expect(transcript.locator('pre').first()).toContainText('captureSources(project.root, bank)');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    await position.fill('33');
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    expect(errors).toEqual([]);
+  } finally { await app.stop(); }
+});
+
+test('playback icons and slider thumb remain aligned at both ends and midpoint', async ({ page }) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    const play = page.getByRole('button', { name: 'Play', exact: true });
+    await expect(play).toBeEnabled();
+    await expect(play.locator('svg')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Replay', exact: true }).locator('svg')).toBeVisible();
+    await play.click();
+    const pause = page.getByRole('button', { name: 'Pause', exact: true });
+    await expect(pause.locator('svg')).toBeVisible();
+    await pause.click();
+    const slider = page.getByRole('slider', { name: 'Playback position' });
+    const maximum = Number(await slider.getAttribute('max'));
+    for (const fraction of [0, 0.5, 1]) {
+      await slider.fill(String(maximum * fraction));
+      await expect.poll(async () => {
+        const track = (await page.locator('.base-slider-track').boundingBox())!;
+        const thumb = (await page.locator('.base-slider-thumb').boundingBox())!;
+        return Math.max(
+          Math.abs(thumb.y + thumb.height / 2 - (track.y + track.height / 2)),
+          Math.abs(thumb.x + thumb.width / 2 - (track.x + track.width * fraction)),
+        );
+      }).toBeLessThan(1);
+    }
+    await expect(page.locator('.player')).toHaveCSS('background-color', 'rgb(244, 241, 255)');
+  } finally { await app.stop(); }
+});

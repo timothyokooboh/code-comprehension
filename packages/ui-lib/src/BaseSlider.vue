@@ -19,7 +19,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
   .base-slider-control { display: flex; align-items: center; height: var(--spacing-control-icon); cursor: pointer; touch-action: none; }
   .base-slider-track { position: relative; width: 100%; height: var(--slider-track-height); border-radius: var(--radius-panel); background: var(--color-line); }
   .base-slider-fill { position: absolute; height: 100%; border-radius: inherit; background: var(--color-ink); }
-  .base-slider-thumb { position: absolute; top: 50%; width: var(--slider-thumb-size); height: var(--slider-thumb-size); border-radius: 50%; background: var(--color-ink); transform: translate(-50%, -50%); }
+  .base-slider-thumb { position: absolute; top: 50%; width: var(--slider-thumb-size); height: var(--slider-thumb-size); border-radius: 50%; background: var(--color-ink); }
   .base-slider-thumb:has(:focus-visible) { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
   .base-slider[data-disabled] { opacity: var(--control-disabled-opacity); }
   .base-slider[data-disabled] .base-slider-control { cursor: not-allowed; }

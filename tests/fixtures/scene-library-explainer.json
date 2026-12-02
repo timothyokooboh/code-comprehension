@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "id": "scene-library-tour",
+  "type": "product",
+  "title": "From code to comprehension",
+  "scope": [
+    "General system architecture"
+  ],
+  "snapshot": {
+    "revision": "0123456789012345678901234567890123456789",
+    "capturedAt": "2026-11-26T12:00:00Z",
+    "includesUncommitted": false
+  },
+  "scenes": [
+    {
+      "id": "code",
+      "title": "Follow the implementation",
+      "nodes": [],
+      "edges": [],
+      "visual": {
+        "kind": "code",
+        "referenceIndex": 0
+      },
+      "beats": [
+        {
+          "text": "The agent reads the code that loads and validates a product bank.",
+          "durationSeconds": 4,
+          "activeNodes": [],
+          "visual": {
+            "kind": "code",
+            "line": 25,
+            "annotation": "Load the authored bank"
+          }
+        },
+        {
+          "text": "Source fingerprints come from the actual project files.",
+          "durationSeconds": 4,
+          "activeNodes": [],
+          "visual": {
+            "kind": "code",
+            "line": 26,
+            "annotation": "Capture source evidence"
+          }
+        },
+        {
+          "text": "The cached record pairs the questions with their source fingerprints.",
+          "durationSeconds": 4,
+          "activeNodes": [],
+          "visual": {
+            "kind": "code",
+            "line": 28,
+            "annotation": "Pair questions and evidence"
+          }
+        }
+      ],
+      "references": [
+        {
+          "path": "packages/cli/src/product/bank.ts",
+          "line": 25,
+          "endLine": 28
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "Repair a structural error",
+      "nodes": [],
+      "edges": [],
+      "visual": {
+        "kind": "repair",
+        "label": "Illustrative question excerpt",
+        "before": [
+          "{",
+          "  \"options\": [{\"id\": \"a\"}, {\"id\": \"b\"}],",
+          "  \"correctOptionIds\": [\"c\"]",
+          "}"
+        ],
+        "after": [
+          "{",
+          "  \"options\": [{\"id\": \"a\"}, {\"id\": \"b\"}],",
+          "  \"correctOptionIds\": [\"a\"]",
+          "}"
+        ],
+        "changedLine": 3,
+        "beforeLabel": "Unknown option ID",
+        "afterLabel": "Option ID exists"
+      },
+      "beats": [
+        {
+          "text": "An answer ID must reference an option in this question.",
+          "durationSeconds": 6,
+          "activeNodes": [],
+          "visual": {
+            "kind": "repair",
+            "state": "before",
+            "annotation": "Option c does not exist"
+          }
+        },
+        {
+          "text": "The agent repairs the reference, then checks whether the answer is actually true.",
+          "durationSeconds": 6,
+          "activeNodes": [],
+          "visual": {
+            "kind": "repair",
+            "state": "after",
+            "annotation": "Structure is not factual correctness"
+          }
+        }
+      ],
+      "references": [
+        {
+          "path": "packages/quiz-contract/src/quiz.ts",
+          "line": 45,
+          "endLine": 46
+        }
+      ]
+    },
+    {
+      "id": "sampling",
+      "title": "Draw a sitting and retake",
+      "nodes": [],
+      "edges": [],
+      "visual": {
+        "kind": "sampling",
+        "bankLabel": "Question bank",
+        "selectionLabel": "Current sitting",
+        "items": [
+          {
+            "id": "q1",
+            "label": "Q01"
+          },
+          {
+            "id": "q2",
+            "label": "Q02"
+          },
+          {
+            "id": "q3",
+            "label": "Q03"
+          },
+          {
+            "id": "q4",
+            "label": "Q04"
+          },
+          {
+            "id": "q5",
+            "label": "Q05"
+          },
+          {
+            "id": "q6",
+            "label": "Q06"
+          },
+          {
+            "id": "q7",
+            "label": "Q07"
+          },
+          {
+            "id": "q8",
+            "label": "Q08"
+          },
+          {
+            "id": "q9",
+            "label": "Q09"
+          },
+          {
+            "id": "q10",
+            "label": "Q10"
+          },
+          {
+            "id": "q11",
+            "label": "Q11"
+          },
+          {
+            "id": "q12",
+            "label": "Q12"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "A larger bank holds questions for future sittings.",
+          "durationSeconds": 4,
+          "activeNodes": [],
+          "visual": {
+            "kind": "sampling",
+            "selectedIds": [],
+            "annotation": "Twelve illustrative questions"
+          }
+        },
+        {
+          "text": "This engineer requested four questions. The bank stays intact.",
+          "durationSeconds": 4,
+          "activeNodes": [],
+          "visual": {
+            "kind": "sampling",
+            "selectedIds": [
+              "q1",
+              "q4",
+              "q7",
+              "q10"
+            ],
+            "annotation": "A four-question sitting"
+          }
+        },
+        {
+          "text": "Retake prioritises questions outside the previous draw.",
+          "durationSeconds": 4,
+          "activeNodes": [],
+          "visual": {
+            "kind": "sampling",
+            "selectedIds": [
+              "q2",
+              "q5",
+              "q8",
+              "q11"
+            ],
+            "annotation": "Fresh questions first"
+          }
+        }
+      ],
+      "references": [
+        {
+          "path": "packages/quiz-contract/src/selection.ts",
+          "line": 20,
+          "endLine": 27
+        }
+      ]
+    }
+  ],
+  "companion": {
+    "paragraphs": [
+      "The agent reads implementation and tests to ground the quiz. The runtime captures source fingerprints when saving a bank.",
+      "Validation rejects answer IDs that do not exist among the options. An agent repairs the data, but structural validity alone does not prove an answer is correct. The repair scene is an illustrative excerpt, not a complete valid question.",
+      "A product sitting draws from a larger bank. Retakes prioritise fresh questions where possible without deleting the bank. The twelve-item bank and four-question draw here are illustrative; selection in a real quiz is random and respects its scope and format requirements."
+    ],
+    "references": [
+      {
+        "path": "packages/cli/src/product/bank.ts",
+        "line": 25,
+        "endLine": 28
+      },
+      {
+        "path": "packages/quiz-contract/src/quiz.ts",
+        "line": 45,
+        "endLine": 46
+      },
+      {
+        "path": "packages/quiz-contract/src/selection.ts",
+        "line": 20,
+        "endLine": 27
+      }
+    ]
+  }
+}

@@ -7,14 +7,15 @@
   --text-body-small: .9375rem;
   --text-section-title: 1.6rem;
   --text-section-subtitle: 1.15rem;
-  --color-flow-background: #fafbf7;
+  --color-flow-background: #f4f1ff;
+  --color-flow-secondary: #fff0e7;
   --color-flow-paper: #ffffff;
-  --color-flow-ink: #242622;
-  --color-flow-muted: #606556;
-  --color-flow-line: #d8ddcf;
-  --color-flow-active: #edf4dc;
-  --color-flow-accent: #879c37;
-  --color-flow-action: #273b2b;
+  --color-flow-ink: #302747;
+  --color-flow-muted: #70638a;
+  --color-flow-line: #d5cbea;
+  --color-flow-active: #e5d9ff;
+  --color-flow-accent: #7450cd;
+  --color-flow-action: #7450cd;
   --color-code-description: #647062;
   --color-code-label: #63705e;
   --color-code-meta: #687260;
@@ -89,6 +90,13 @@
 
 
 :root {
+  --flow-editor-size: 14;
+  --flow-editor-line-height: 16;
+  --flow-status-size: 20;
+  --flow-sampling-size: 18;
+  --flow-card-radius: 9;
+  --flow-tray-radius: 16;
+  --flow-row-radius: 4;
   --editor-height: 10rem;
   --editor-line-height: 1.75;
   --editor-accessory-space: 4.25rem;
@@ -104,7 +112,8 @@
   --flow-action-radius: 6;
   --flow-input-radius: 8;
   --flow-title-size: 30;
-  --flow-caption-size: 25;
+  --flow-caption-size: 34;
+  --flow-caption-line-height: 44;
   --flow-node-size: 23;
   --flow-demo-title-size: 22;
   --flow-demo-body-size: 21;

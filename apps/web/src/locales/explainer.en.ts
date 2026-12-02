@@ -1,4 +1,7 @@
 export const explainerMessages = {
+  codeUnavailable: 'Source excerpt unavailable. Open the supporting reference below.',
+  lineLabel: (line: number) => `Line ${line}`,
+  selectionLabel: (label: string, count: number) => `${label} · ${count}`,
   loading: 'Loading the walkthrough…',
   failed:
     'Unable to load this walkthrough. Check that the CLI is running, then retry.',

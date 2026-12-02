@@ -27,7 +27,7 @@ export function placeNodes(scene: ExplainerScene): Map<string, NodePlacement> {
 export function createNode(label: string, placement: NodePlacement, palette: ExplainerTheme) {
   const box = new Rect({
     ...placement,
-    y: -20,
+    y: -50,
     radius: palette.nodeRadius,
     fill: palette.paper,
     stroke: palette.line,
@@ -37,7 +37,7 @@ export function createNode(label: string, placement: NodePlacement, palette: Exp
     new Txt({
       text: label,
       width: placement.width - 24,
-      textWrap: true,
+      textWrap: true, textAlign: 'center',
       fontSize: palette.nodeSize,
       fill: palette.ink,
     }),
@@ -47,7 +47,7 @@ export function createNode(label: string, placement: NodePlacement, palette: Exp
 export function createDemo(scene: ExplainerScene, placement: NodePlacement, palette: ExplainerTheme) {
   const box = new Rect({
     ...placement,
-    y: -20,
+    y: -50,
     radius: palette.nodeRadius,
     fill: palette.paper,
     stroke: palette.line,
