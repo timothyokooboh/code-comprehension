@@ -1,11 +1,18 @@
 const colorTokens = {
-  background: '--color-flow-background', paper: '--color-flow-paper', ink: '--color-flow-ink',
+  mono: '--font-mono', secondary: '--color-flow-secondary', background: '--color-flow-background', paper: '--color-flow-paper', ink: '--color-flow-ink',
   muted: '--color-flow-muted', line: '--color-flow-line', active: '--color-flow-active',
   accent: '--color-flow-accent', action: '--color-flow-action', font: '--font-flow',
 } as const;
 const numberTokens = {
+  editorSize: '--flow-editor-size',
+  editorLineHeight: '--flow-editor-line-height',
+  statusSize: '--flow-status-size',
+  samplingSize: '--flow-sampling-size',
+  cardRadius: '--flow-card-radius',
+  trayRadius: '--flow-tray-radius',
+  rowRadius: '--flow-row-radius',
   nodeRadius: '--flow-node-radius', actionRadius: '--flow-action-radius', inputRadius: '--flow-input-radius',
-  titleSize: '--flow-title-size', captionSize: '--flow-caption-size', nodeSize: '--flow-node-size',
+  titleSize: '--flow-title-size', captionSize: '--flow-caption-size', captionLineHeight: '--flow-caption-line-height', nodeSize: '--flow-node-size',
   demoTitleSize: '--flow-demo-title-size', demoBodySize: '--flow-demo-body-size',
   demoLineHeight: '--flow-demo-line-height', actionSize: '--flow-action-size', windowLabelSize: '--flow-window-label-size',
 } as const;

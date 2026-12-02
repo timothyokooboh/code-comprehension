@@ -40,9 +40,16 @@ function seekChapter(id: string) {
     </div>
     <div class="controls">
       <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="toggle">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path v-if="playing" d="M6 4h4v16H6zM14 4h4v16h-4z" />
+          <path v-else d="m7 4 14 8-14 8z" />
+        </svg>
         {{ playing ? copy.pause : copy.play }}
       </BaseButton>
       <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="replay">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
+        </svg>
         {{ copy.replay }}
       </BaseButton>
       <BaseSlider :label="copy.position" :min="0" :max="duration" :step="seekStepSeconds"

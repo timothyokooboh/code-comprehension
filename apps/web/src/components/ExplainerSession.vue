@@ -7,6 +7,7 @@ import CodeReferences from './CodeReferences.vue';
 import { explainerStates } from '../explainer/state';
 import { useExplainer } from '../explainer/useExplainer';
 import { explainerMessages as copy } from '../locales/explainer.en';
+import ExplainerVisualTranscript from './ExplainerVisualTranscript.vue';
 import ExplainerPlayer from './ExplainerPlayer.vue';
 import QuestionDiagram from './QuestionDiagram.vue';
 import PrComparison from './PrComparison.vue';
@@ -47,6 +48,7 @@ const references = computed(() => data.value ? [...new Map([
           <h2>{{ copy.transcript }}</h2>
           <section v-for="scene in data.scenes" :key="scene.id">
             <h3>{{ scene.title }}</h3>
+            <ExplainerVisualTranscript :scene="scene" :evidence="data.codeEvidence" />
             <ul>
               <li v-for="node in scene.nodes" :key="node.id">
                 {{ node.label }}
