@@ -34,6 +34,9 @@
   --spacing-control-icon: 2.5rem;
   --spacing-control-icon-compact: 2rem;
   --spacing-control-glyph: 1.25rem;
+  --radius-dialog: 1rem;
+  --color-backdrop: #0008;
+  --spacing-dialog: clamp(1rem, 3vw, 1.5rem);
   --radius-control: .25rem;
   --radius-control-soft: .375rem;
   --radius-panel: .5rem;

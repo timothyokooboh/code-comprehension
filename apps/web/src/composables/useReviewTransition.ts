@@ -1,4 +1,4 @@
-import { interruptViewTransition, startViewTransition } from '../motion/view-transition';
+import { interruptViewTransition, startViewTransition } from '@code-comprehension/ui-lib';
 import { nextTick, onScopeDispose } from 'vue';
 
 const reviewLayoutQuery = '(min-width: 1280px) and (prefers-reduced-motion: no-preference)';

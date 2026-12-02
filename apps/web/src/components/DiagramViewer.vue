@@ -1,51 +1,27 @@
 <script setup lang="ts">
-import { BaseButton, type ButtonHandle } from '@code-comprehension/ui-lib';
-import { useId, useTemplateRef } from 'vue';
+import { BaseButton, BaseDialog } from '@code-comprehension/ui-lib';
+import { ref, useId } from 'vue';
 import { messages } from '../locales/en';
-import { useDialogExpansion } from '../composables/useDialogExpansion';
-
 defineProps<{ url: string }>();
-const id = useId();
-const transitionName = `diagram-image-${id}`;
-const dialog = useTemplateRef<HTMLDialogElement>('dialog');
-const trigger = useTemplateRef<ButtonHandle>('trigger');
-const { expanded, expand, close } = useDialogExpansion(dialog, trigger);
+const expanded = ref(false);
+const transitionName = `diagram-image-${useId()}`;
 </script>
-
 <template>
-  <div class="diagram-preview mt-3">
-    <img :src="url" :alt="messages.diagram.title" class="diagram-image" :style="{ viewTransitionName: expanded ? 'none' : transitionName }" />
-    <BaseButton
-      ref="trigger" type="button" icon class="expand-button"
-      :aria-label="messages.diagram.expand" :title="messages.diagram.expand"
-      aria-haspopup="dialog" :aria-controls="id" :aria-expanded="expanded" @click="expand"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-        <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
-      </svg>
-    </BaseButton>
-  </div>
-  <Teleport to="body">
-    <dialog :id="id" ref="dialog" :aria-label="messages.diagram.title" class="diagram-dialog" @cancel.prevent="close()">
-      <div class="diagram-dialog-header">
-        <h2 class="font-semibold">{{ messages.diagram.title }}</h2>
-        <BaseButton type="button" autofocus icon :aria-label="messages.diagram.close" :title="messages.diagram.close" @click="close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
+  <BaseDialog v-model:open="expanded" :title="messages.diagram.title" :close-label="messages.diagram.close" wide>
+    <template #trigger="{ attributes }">
+      <div class="diagram-preview mt-3">
+        <img :src="url" :alt="messages.diagram.title" class="diagram-image" :style="{ viewTransitionName: expanded ? 'none' : transitionName }" />
+        <BaseButton v-bind="attributes" icon class="expand-button" :aria-label="messages.diagram.expand" :title="messages.diagram.expand">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
         </BaseButton>
       </div>
-      <img :src="url" :alt="messages.diagram.title" class="expanded-diagram" :style="{ viewTransitionName: expanded ? transitionName : 'none' }" />
-    </dialog>
-  </Teleport>
+    </template>
+    <img :src="url" :alt="messages.diagram.title" class="expanded-diagram" :style="{ viewTransitionName: expanded ? transitionName : 'none' }" />
+  </BaseDialog>
 </template>
-
 <style scoped>
 .diagram-preview { position: relative; padding-top: 2.75rem; }
 .diagram-image { display: block; max-width: 100%; }
 .expand-button { position: absolute; top: 0; right: 0; }
-.diagram-dialog { margin: auto; width: min(90vw, 80rem); max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .5rem; background: var(--canvas); color: var(--ink); box-shadow: 0 1.5rem 5rem #0003; }
-.diagram-dialog::backdrop { background: #0008; }
-.diagram-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .expanded-diagram { display: block; width: 100%; max-height: calc(100dvh - 10rem); object-fit: contain; }
 </style>
