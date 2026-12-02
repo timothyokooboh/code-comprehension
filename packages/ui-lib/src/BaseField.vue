@@ -14,7 +14,7 @@ defineProps<{ label: string; help?: string; error?: string }>();
 @layer components {
   .base-field-label { display: block; margin-bottom: var(--spacing-control-y); font-size: var(--text-control); font-weight: var(--font-weight-control); }
   .base-field-help, .base-field-error { margin-top: var(--spacing-control-y); font-size: var(--text-control); }
-  .base-field-help { color: var(--muted); }
+  .base-field-help { color: var(--color-muted); }
   .base-field-error { color: var(--color-warning); }
 }
 </style>

@@ -6,3 +6,8 @@ export { default as BaseRadioGroup } from './BaseRadioGroup.vue';
 export { default as BaseRadio } from './BaseRadio.vue';
 export { default as BaseCheckbox } from './BaseCheckbox.vue';
 export { default as BaseChoice } from './BaseChoice.vue';
+export { default as BaseDialog } from './BaseDialog.vue';
+export { interruptViewTransition, startViewTransition } from './view-transition';
+export { default as BaseSelect } from './BaseSelect.vue';
+export { default as BaseSlider } from './BaseSlider.vue';
+export type { ChoiceTone } from './choice';

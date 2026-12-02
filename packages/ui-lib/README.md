@@ -51,3 +51,23 @@ selected, correct, or incorrect tone; the app decides which tone and feedback ap
 exposes a string model and `focusEnd()` for caret restoration, plus native attributes
 such as maxlength and placeholder. Its optional accessory space accommodates app
 controls without moving speech or recording state into the library.
+
+## Dialogs
+
+`BaseDialog` takes controlled `open`, title/description and a catalog-backed close
+label. Its trigger slot supplies DOM accessibility attributes and a click handler;
+bind these to `BaseButton`. The SDK exclusively owns focus trapping/restoration,
+Escape, inertness and scroll locking. The library serialises pointer-triggered
+View Transitions, with immediate keyboard/reduced-motion paths and disposal
+cancellation. The content slot and optional title/eyebrow slots keep feature
+rendering outside the library. `wide` and `inset` support the two existing viewers.
+The exported transition coordinator also lets page transitions interrupt overlays
+without competing document snapshots.
+
+## Playback inputs
+
+`BaseSelect` exposes a string model, labelled options and disabled state. Its popup
+owns keyboard selection and focus; callers supply catalogue or generated labels.
+`BaseSlider` exposes a numeric model, explicit bounds/step, label and disabled state.
+The SDK's native range input remains its focus and screen-reader target. Neither
+control owns timeline or playback state; the player applies their value updates.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BaseButton } from '@code-comprehension/ui-lib';
+import { BaseButton, BaseSelect, BaseSlider } from '@code-comprehension/ui-lib';
 import { explainerStates } from '../explainer/state';
 import { computed, ref } from 'vue';
 import {
@@ -22,14 +22,11 @@ const currentChapter = computed(
     chapters.findLast((chapter) => seconds.value >= chapter.start)?.scene.id ??
     chapters[0]!.scene.id,
 );
-function seekChapter(event: Event) {
-  const chapter = chapters.find(
-    (chapter) => chapter.scene.id === (event.target as HTMLSelectElement).value,
-  );
+const chapterOptions = chapters.map(chapter => ({ value: chapter.scene.id, label: chapter.scene.title }));
+const seekStepSeconds = 0.1;
+function seekChapter(id: string) {
+  const chapter = chapters.find(chapter => chapter.scene.id === id);
   if (chapter) seek(chapter.start);
-}
-function seekFromInput(event: Event) {
-  seek(Number((event.target as HTMLInputElement).value));
 }
 </script>
 <template>
@@ -48,43 +45,22 @@ function seekFromInput(event: Event) {
       <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="replay">
         {{ copy.replay }}
       </BaseButton>
-      <input
-        :aria-label="copy.position"
-        type="range"
-        min="0"
-        :max="duration"
-        step="0.1"
-        :value="seconds"
-        :disabled="status !== explainerStates.ready"
-        @input="seekFromInput"
-      />
+      <BaseSlider :label="copy.position" :min="0" :max="duration" :step="seekStepSeconds"
+        :model-value="seconds" :disabled="status !== explainerStates.ready" @update:model-value="seek" />
       <output>{{ copy.time(seconds, duration) }}</output>
     </div>
-    <label class="chapters">
-      {{ copy.chapters }}
-      <select
-        :aria-label="copy.chapters"
-        :value="currentChapter"
-        :disabled="status !== explainerStates.ready"
-        @change="seekChapter"
-      >
-        <option
-          v-for="chapter in chapters"
-          :key="chapter.scene.id"
-          :value="chapter.scene.id"
-        >
-          {{ chapter.scene.title }}
-        </option>
-      </select>
-    </label>
+    <div class="chapters">
+      <BaseSelect :label="copy.chapters" :model-value="currentChapter" :options="chapterOptions"
+        :disabled="status !== explainerStates.ready" @update:model-value="seekChapter" />
+    </div>
   </section>
 </template>
 <style scoped>
 .player {
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-player);
   overflow: hidden;
-  background: #fafbf7;
+  background: var(--color-flow-background);
 }
 .frame {
   aspect-ratio: 8 / 3;
@@ -104,19 +80,6 @@ function seekFromInput(event: Event) {
   gap: 12px;
   padding: 12px 16px;
   flex-wrap: wrap;
-}
-.chapters select {
-  min-width: 0;
-  flex: 1;
-  padding: 6px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-.controls input {
-  flex: 1;
-  min-width: 90px;
-  accent-color: var(--ink);
 }
 output {
   font-variant-numeric: tabular-nums;

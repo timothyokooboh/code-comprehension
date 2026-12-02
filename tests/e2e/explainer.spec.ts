@@ -19,7 +19,8 @@ test('silent explainer supports playback, chapters and a readable companion', as
       page.getByRole('button', { name: 'Pause', exact: true }),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Pause', exact: true }).click();
-    await page.getByLabel('Chapters', { exact: true }).selectOption('review');
+    await page.getByRole('combobox', { name: 'Chapters' }).click();
+    await page.getByRole('option', { name: 'Reasoning stays with the agent', exact: true }).click();
     await expect(page.getByLabel('Playback position')).toHaveValue('6');
     await page.screenshot({ path: testInfo.outputPath('explainer.png') });
     const bounds = await page.getByLabel('Playback position').boundingBox();
@@ -125,10 +126,15 @@ test('maximum chapter navigation fits the laptop and generated markup stays text
       page.getByRole('heading', { name: '<img src=x onerror=alert(1)>' }),
     ).toBeVisible();
     expect(await page.locator('img[src="x"]').count()).toBe(0);
-    const chapters = page.getByLabel('Chapters', { exact: true });
+    const chapters = page.getByRole('combobox', { name: 'Chapters', exact: true });
     const bounds = await chapters.boundingBox();
     expect(bounds!.y + bounds!.height).toBeLessThan(768);
-    await chapters.selectOption('chapter-23');
+    await chapters.click();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await expect(chapters).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(page.getByRole('option').last()).toHaveAttribute('data-highlighted');
+    await page.keyboard.press('Enter');
     await expect(page.getByLabel('Playback position')).toHaveValue('46');
     await page.getByLabel('Playback position').focus();
     await page.keyboard.press('ArrowLeft');
@@ -192,4 +198,25 @@ test('visual demo playback changes frames, seeks deterministically, and stays si
   } finally {
     await app.stop();
   }
+});
+
+test('the renderer captures foundation colours at setup without changing its palette mid-playback', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.style.setProperty('--color-flow-background', '#112233');
+    });
+  });
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+    const canvas = page.locator('canvas');
+    const pixel = () => canvas.evaluate((element: HTMLCanvasElement) =>
+      Array.from(element.getContext('2d')!.getImageData(0, 0, 1, 1).data));
+    await expect.poll(pixel).toEqual([17, 34, 51, 255]);
+    await page.evaluate(() => document.documentElement.style.setProperty('--color-flow-background', '#abcdef'));
+    await page.getByLabel('Playback position').fill('5');
+    await expect(page.getByLabel('Playback position')).toHaveValue('5');
+    await expect.poll(pixel).toEqual([17, 34, 51, 255]);
+  } finally { await app.stop(); }
 });

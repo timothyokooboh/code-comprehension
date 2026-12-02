@@ -1,5 +1,44 @@
 /* Tokens only: the application imports Tailwind's reset once. */
 @theme static {
+  --text-empty-title: clamp(1.75rem, 4vw, 2.5rem);
+  --text-body-small: .9375rem;
+  --text-section-title: 1.6rem;
+  --text-section-subtitle: 1.15rem;
+  --color-flow-background: #fafbf7;
+  --color-flow-paper: #ffffff;
+  --color-flow-ink: #242622;
+  --color-flow-muted: #606556;
+  --color-flow-line: #d8ddcf;
+  --color-flow-active: #edf4dc;
+  --color-flow-accent: #879c37;
+  --color-flow-action: #273b2b;
+  --color-code-description: #647062;
+  --color-code-label: #63705e;
+  --color-code-meta: #687260;
+  --color-code-surface: #f5f6f0;
+  --color-code-highlight: #e9efce;
+  --color-code-marker: #819336;
+  --color-code-line-number: #8c9480;
+  --color-syntax-keyword: #77548a;
+  --color-syntax-string: #42734e;
+  --color-syntax-number: #9b6233;
+  --color-syntax-comment: #75806a;
+  --color-syntax-title: #386c91;
+  --color-recording-surface: #343434;
+  --color-recording-wave: #aaa;
+  --color-warning-soft: #fff8e6;
+  --color-warning-border: #9a6700;
+  --font-flow: system-ui, sans-serif;
+  --text-code: .8rem;
+  --text-caption: .6875rem;
+  --font-weight-heading: 550;
+  --radius-player: .75rem;
+  --radius-pill: 999px;
+  --shadow-brand: 3px 3px 0 var(--color-ink);
+  --shadow-index: 2px 2px 0 var(--color-ink);
+  --shadow-selected: inset 3px 0 0 var(--color-ink);
+  --shadow-code-highlight: inset 3px 0 var(--color-code-marker);
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --color-success: #047857;
@@ -34,6 +73,9 @@
   --spacing-control-icon: 2.5rem;
   --spacing-control-icon-compact: 2rem;
   --spacing-control-glyph: 1.25rem;
+  --radius-dialog: 1rem;
+  --color-backdrop: #0008;
+  --spacing-dialog: clamp(1rem, 3vw, 1.5rem);
   --radius-control: .25rem;
   --radius-control-soft: .375rem;
   --radius-panel: .5rem;
@@ -42,21 +84,30 @@
   --shadow-dialog: 0 1.5rem 5rem #0003;
 }
 
+
 :root {
-  /* Compatibility names for existing app styles during the incremental migration. */
-  --canvas: var(--color-canvas);
-  --surface: var(--color-surface);
-  --ink: var(--color-ink);
-  --line: var(--color-line);
-  --accent: var(--color-accent);
-  --accent-soft: var(--color-accent-soft);
-  --muted: var(--color-muted);
-  --action: var(--color-action);
-  --action-hover: var(--color-action-hover);
   --editor-height: 10rem;
   --editor-line-height: 1.75;
   --editor-accessory-space: 4.25rem;
   --choice-size: .875rem;
+  --spacing-select: .375rem;
+  --select-max-height: 20rem;
+  --slider-min-width: 90px;
+  --slider-track-height: .375rem;
+  --slider-thumb-size: 1rem;
+  --motion-view-duration: 240ms;
+  --motion-review-cycle-duration: 1s;
+  --flow-node-radius: 14;
+  --flow-action-radius: 6;
+  --flow-input-radius: 8;
+  --flow-title-size: 30;
+  --flow-caption-size: 25;
+  --flow-node-size: 23;
+  --flow-demo-title-size: 22;
+  --flow-demo-body-size: 21;
+  --flow-demo-line-height: 28;
+  --flow-action-size: 17;
+  --flow-window-label-size: 16;
   --focus-width: 2px;
   --focus-offset: 4px;
   --motion-control-duration: 150ms;

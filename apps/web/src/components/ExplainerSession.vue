@@ -99,13 +99,13 @@ header {
   margin-bottom: 20px;
 }
 h2 {
-  font-size: 1.6rem;
-  font-weight: 550;
+  font-size: var(--text-section-title);
+  font-weight: var(--font-weight-heading);
   margin-block: 8px 16px;
 }
 h3 {
-  font-size: 1.15rem;
-  font-weight: 550;
+  font-size: var(--text-section-subtitle);
+  font-weight: var(--font-weight-heading);
   margin-block: 24px 12px;
 }
 .reading {

@@ -43,7 +43,7 @@ async function restart() {
     <div class="sidebar-content">
       <p class="eyebrow">{{ result ? messages.workspace.reviewMode : messages.workspace.assessmentMode }}</p>
       <h2 ref="heading" tabindex="-1" class="mt-3 break-words text-3xl font-semibold leading-tight tracking-tight">{{ quiz.title }}</h2>
-      <p class="mt-3 text-sm text-slate-600">{{ messages.quiz.scope(quiz.scope) }}</p>
+      <p class="mt-3 text-sm text-muted">{{ messages.quiz.scope(quiz.scope) }}</p>
       <PrComparison v-if="quiz.comparison" :comparison="quiz.comparison" />
       <div v-if="!result" class="my-7">
         <div class="mb-2 flex justify-between gap-2 text-xs font-semibold">
@@ -59,13 +59,13 @@ async function restart() {
 </template>
 
 <style scoped>
-.workspace-sidebar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 2rem 1.5rem; }
-.quiz-progress { display: block; width: 100%; height: 4px; appearance: none; border: none; background: var(--line); color: var(--ink); }
-.quiz-progress::-webkit-progress-bar { background: var(--line); }
-.quiz-progress::-webkit-progress-value { background: var(--ink); }
-.quiz-progress::-moz-progress-bar { background: var(--ink); }
+.workspace-sidebar { background: var(--color-surface); border-bottom: 1px solid var(--color-line); padding: 2rem 1.5rem; }
+.quiz-progress { display: block; width: 100%; height: 4px; appearance: none; border: none; background: var(--color-line); color: var(--color-ink); }
+.quiz-progress::-webkit-progress-bar { background: var(--color-line); }
+.quiz-progress::-webkit-progress-value { background: var(--color-ink); }
+.quiz-progress::-moz-progress-bar { background: var(--color-ink); }
 @media (min-width: 1024px) {
-  .workspace-sidebar { border-bottom: 0; border-right: 1px solid var(--line); }
+  .workspace-sidebar { border-bottom: 0; border-right: 1px solid var(--color-line); }
   .sidebar-content { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; padding: .25rem; }
 }
 </style>

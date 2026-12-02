@@ -36,11 +36,11 @@ defineExpose<ButtonHandle>({ focus });
 @layer components {
   .base-button {
     gap: var(--spacing-control-gap);
-    border: 1px solid var(--line);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-control);
     padding: var(--spacing-control-y) var(--spacing-control-x);
-    background: var(--canvas);
-    color: var(--ink);
+    background: var(--color-canvas);
+    color: var(--color-ink);
     transition: background-color var(--motion-control-duration) ease, transform var(--motion-control-duration) var(--motion-press-easing);
   }
   .base-button:enabled {
@@ -51,13 +51,13 @@ defineExpose<ButtonHandle>({ focus });
     opacity: var(--control-disabled-opacity);
   }
   .base-button:focus-visible {
-    outline: var(--focus-width) solid var(--ink);
+    outline: var(--focus-width) solid var(--color-ink);
     outline-offset: var(--focus-offset);
   }
   .base-button[data-variant="primary"] {
-    border-color: var(--action);
-    background: var(--action);
-    color: var(--accent);
+    border-color: var(--color-action);
+    background: var(--color-action);
+    color: var(--color-accent);
     gap: var(--spacing-control-primary-gap);
     padding: var(--spacing-control-primary-y) var(--spacing-control-primary-x);
     font-size: var(--text-control);
@@ -83,7 +83,7 @@ defineExpose<ButtonHandle>({ focus });
   }
   .base-button[data-variant="muted"],
   .base-button[data-variant="surface"] {
-    background: var(--surface);
+    background: var(--color-surface);
   }
   .base-button[data-variant="inverse"] {
     border-color: transparent;
@@ -124,22 +124,22 @@ defineExpose<ButtonHandle>({ focus });
   }
   @media (hover: hover) and (pointer: fine) {
     .base-button:not([data-variant="bare"]):enabled:hover {
-      background: var(--surface);
+      background: var(--color-surface);
     }
     .base-button[data-variant="secondary"]:enabled:hover {
-      background: var(--accent);
+      background: var(--color-accent);
     }
     .base-button[data-variant="primary"]:enabled:hover {
-      background: var(--action-hover);
+      background: var(--color-action-hover);
     }
     .base-button[data-variant="surface"]:enabled:hover {
-      background: var(--accent-soft);
+      background: var(--color-accent-soft);
     }
     .base-button[data-variant="inverse"]:enabled:hover {
       background: var(--color-inverse-action-hover);
     }
     .base-button[data-variant="light"]:enabled:hover {
-      background: var(--accent);
+      background: var(--color-accent);
     }
   }
   @media (prefers-reduced-motion: reduce) {
