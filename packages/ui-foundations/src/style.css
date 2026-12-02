@@ -60,6 +60,11 @@
   --editor-line-height: 1.75;
   --editor-accessory-space: 4.25rem;
   --choice-size: .875rem;
+  --spacing-select: .375rem;
+  --select-max-height: 20rem;
+  --slider-min-width: 90px;
+  --slider-track-height: .375rem;
+  --slider-thumb-size: 1rem;
   --focus-width: 2px;
   --focus-offset: 4px;
   --motion-control-duration: 150ms;

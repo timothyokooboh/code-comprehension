@@ -19,7 +19,8 @@ test('silent explainer supports playback, chapters and a readable companion', as
       page.getByRole('button', { name: 'Pause', exact: true }),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Pause', exact: true }).click();
-    await page.getByLabel('Chapters', { exact: true }).selectOption('review');
+    await page.getByRole('combobox', { name: 'Chapters' }).click();
+    await page.getByRole('option', { name: 'Reasoning stays with the agent', exact: true }).click();
     await expect(page.getByLabel('Playback position')).toHaveValue('6');
     await page.screenshot({ path: testInfo.outputPath('explainer.png') });
     const bounds = await page.getByLabel('Playback position').boundingBox();
@@ -125,10 +126,13 @@ test('maximum chapter navigation fits the laptop and generated markup stays text
       page.getByRole('heading', { name: '<img src=x onerror=alert(1)>' }),
     ).toBeVisible();
     expect(await page.locator('img[src="x"]').count()).toBe(0);
-    const chapters = page.getByLabel('Chapters', { exact: true });
+    const chapters = page.getByRole('combobox', { name: 'Chapters', exact: true });
     const bounds = await chapters.boundingBox();
     expect(bounds!.y + bounds!.height).toBeLessThan(768);
-    await chapters.selectOption('chapter-23');
+    await chapters.click();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
     await expect(page.getByLabel('Playback position')).toHaveValue('46');
     await page.getByLabel('Playback position').focus();
     await page.keyboard.press('ArrowLeft');
