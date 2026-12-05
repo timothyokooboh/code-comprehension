@@ -7,7 +7,7 @@ Write one JSON object, with no extra fields or executable code:
 ```json
 {
   "schemaVersion": 1,
-  "id": "pr-walkthrough",
+  "id": "change-walkthrough",
   "type": "product",
   "title": "A brief description of the actual change",
   "scope": ["Affected module"],
@@ -30,8 +30,8 @@ Write one JSON object, with no extra fields or executable code:
 
 The example is a shape, not content to copy. Replace placeholders and copy the
 complete `snapshot` from preparation. Product scope labels also come from preparation;
-PR scope labels describe the actual affected areas. For a change explainer use
-`type: "pr"` and add the complete prepared `comparison` object. Product explainers
+Change scope labels describe the actual affected areas. For a change explainer use
+`type: "change"` and add the complete prepared `comparison` object. Product explainers
 use `type: "product"` and omit comparison. Preserve prepared booleans and timestamps.
 Choose real, repository-relative references. Never represent an inferred intent or
 unexecuted test as a verified fact.

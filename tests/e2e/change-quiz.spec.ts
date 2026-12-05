@@ -6,16 +6,16 @@ import { launchCli, runCli } from '../support/cli.js';
 test('change quiz displays its actual comparison and survives reload without a persistent bank', async ({ page }) => {
   const repo = createRepository();
   repo.write('payment.ts', 'export const retries = 3;\n');
-  const prepared = runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main', '--baseline', repo.baseline]);
+  const prepared = runCli(['--prepare-change', '--repo', repo.path, '--target', 'main', '--baseline', repo.baseline]);
   expect(prepared.status, prepared.stderr).toBe(0);
   const session = JSON.parse(prepared.stdout);
   const quiz = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
-  quiz.type = 'pr';
+  quiz.type = 'change';
   writeFileSync(session.quizPath, JSON.stringify(quiz));
-  const app = await launchCli(['--pr-session', session.directory]);
+  const app = await launchCli(['--change-session', session.directory]);
   try {
     await page.goto(app.url);
-    const scope = page.getByRole('region', { name: 'PR comparison' });
+    const scope = page.getByRole('region', { name: 'Change comparison' });
     await expect(scope).toContainText(repo.baseline);
     await expect(scope).toContainText('main');
     await expect(scope).toContainText('Included');

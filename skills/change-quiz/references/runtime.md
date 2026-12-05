@@ -1,7 +1,7 @@
 # Runtime commands
 
 `RUNTIME` below means an already located executable, not a literal command.
-Use `code-comprehension` if installed and its `--help` lists the PR options.
+Use `code-comprehension` if installed and its `--help` lists the change options.
 For this pre-release repository, build the runtime in the code-comprehension checkout
 with `pnpm install` and `pnpm build`, then invoke
 `node /absolute/path/to/code-comprehension/packages/cli/dist/index.js`.
@@ -10,15 +10,15 @@ If the built runtime is unavailable, ask for its location or explain that the np
 bootstrap/distribution is still tracked in ticket #11. Skill installation alone does
 not supply a runtime in this milestone.
 
-- `--prepare-pr --repo PATH --target REF [--baseline REF]`: outputs JSON with
+- `--prepare-change --repo PATH --target REF [--baseline REF]`: outputs JSON with
   `status: "prepared"`, `directory`, `diffPath`, `quizPath`, `explainerPath`, `snapshot`, and `comparison`, or
   `status: "no_changes"` and `comparison`. Requires an existing Git commit and refs.
-- `--validate-pr DIRECTORY`: validates generated `quiz.json` and confirms scope has
+- `--validate-change DIRECTORY`: validates generated `quiz.json` and confirms scope has
   not changed. Outputs `{"status":"valid"}` on success; nonzero exit and actionable
   diagnostics on failure. Does not start a server or delete repairable data.
-- `--pr-session DIRECTORY [--no-open] [--port NUMBER]`: revalidates, serves the quiz
+- `--change-session DIRECTORY [--no-open] [--port NUMBER]`: revalidates, serves the quiz
   on loopback, and removes the temporary directory after graceful shutdown.
-- `--discard-pr DIRECTORY`: removes an abandoned, valid managed session directory.
+- `--discard-change DIRECTORY`: removes an abandoned, valid managed session directory.
 
 Use one action at a time. Comparison flags only apply to preparation. The runtime
 assigns the session quiz ID and comparison metadata; the agent supplies question data.
@@ -36,7 +36,7 @@ working-tree changes are made. Resolve merge conflicts before preparing a quiz.
   against the current revision/display token and workflow. On success, tell the
   engineer to reload to start a new attempt; invalid/stale proposals leave it usable.
 
-Use the shared PR skill's `references/revisions.md` for receipt shape, grounding,
+Use the shared change skill's `references/revisions.md` for receipt shape, grounding,
 per-workflow preparation, and temporary-file cleanup. URLs must be the running
 `http://127.0.0.1:PORT` origin, without paths, credentials, queries, or fragments.
 

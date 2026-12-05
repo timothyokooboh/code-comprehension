@@ -18,10 +18,10 @@ test('quiz code references expand with highlighted lines, escape code, and resto
     repo.git('add', '.');
     repo.git('commit', '-m', 'source');
     const session = JSON.parse(
-      runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main']).stdout,
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']).stdout,
     );
     const quiz = structuredClone(fixture);
-    quiz.type = 'pr';
+    quiz.type = 'change';
     quiz.questions[0].references = [
       {
         path: 'source.ts',
@@ -31,7 +31,7 @@ test('quiz code references expand with highlighted lines, escape code, and resto
       },
     ];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
-    const app = await launchCli(['--pr-session', session.directory]);
+    const app = await launchCli(['--change-session', session.directory]);
     try {
       await page.goto(app.url);
       await page
@@ -118,7 +118,7 @@ test('written feedback uses the question snapshot even when the reviewer omits t
     repo.git('add', '.');
     repo.git('commit', '-m', 'review source');
     const session = JSON.parse(
-      runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main']).stdout,
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']).stdout,
     );
     const quiz = JSON.parse(
       readFileSync(
@@ -126,13 +126,13 @@ test('written feedback uses the question snapshot even when the reviewer omits t
         'utf8',
       ),
     );
-    quiz.type = 'pr';
+    quiz.type = 'change';
     quiz.questions = quiz.questions.filter(
       (question: { type: string }) => question.type === 'written',
     );
     quiz.questions[0].references = [{ path: 'review.ts', line: 1, endLine: 2 }];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
-    const app = await launchCli(['--pr-session', session.directory]);
+    const app = await launchCli(['--change-session', session.directory]);
     try {
       await page.goto(app.url);
       await page

@@ -1,6 +1,6 @@
 ---
 name: product-quiz
-description: Generate and launch a code-grounded quiz about one or more product modules or general system architecture. Use for product knowledge practice, scope refinement, reconnecting a written review, or changing product bank tracking preferences; not for assessing a PR diff.
+description: Generate and launch a code-grounded quiz about one or more product modules or general system architecture. Use for product knowledge practice, scope refinement, reconnecting a written review, or changing product bank tracking preferences; not for assessing a change diff.
 ---
 
 # Product comprehension quiz
@@ -134,7 +134,7 @@ Before saving, confirm the inputs you read have not changed during generation; i
 they have, read them again and regenerate affected content. Fingerprints are captured
 at save time, not as a lock around agent generation. Then run `RUNTIME --save-product INPUT --repo PROJECT`, inspect reported conflicts,
 and remove the temporary input after successful saving. Retain no answers, scores,
-or attempt history in banks. Do not save PR comparison metadata.
+or attempt history in banks. Do not save change comparison metadata.
 
 ## 5. Launch and retain the assessment
 

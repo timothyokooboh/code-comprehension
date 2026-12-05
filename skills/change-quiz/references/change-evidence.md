@@ -1,4 +1,6 @@
-# PR comparison and evidence
+<!-- Generated from docs/agents/change-evidence.md by scripts/sync-skill-references.mjs. -->
+
+# Change comparison and evidence
 
 Resolve the consuming repository from the engineer's workspace or explicit path,
 independently of where this skill is installed. Identify the intended target from
@@ -6,7 +8,7 @@ the request, existing PR metadata, or repository conventions. A remote default i
 candidate, not proof. Ask when the target is ambiguous. Fetch missing/stale refs when
 authorized; preserve the branch, index, and working files.
 
-Prepare with `RUNTIME --prepare-pr --repo REPOSITORY --target TARGET`, quoting paths
+Prepare with `RUNTIME --prepare-change --repo REPOSITORY --target TARGET`, quoting paths
 and refs. Read the returned diff: it combines feature commits since the merge base,
 staged/unstaged edits as one final working-tree state, and non-ignored untracked
 files. A clean working tree can still contain a complete PR. If preparation requests

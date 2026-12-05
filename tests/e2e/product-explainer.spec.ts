@@ -65,7 +65,7 @@ test('architecture explainer opens independently of quiz setup with its canonica
       ).toBeVisible();
       await expect(page.getByText('payment.ts').first()).toBeVisible();
       await expect(
-        page.getByText('PR comparison', { exact: true }),
+        page.getByText('Change comparison', { exact: true }),
       ).toHaveCount(0);
     } finally {
       await app.stop();

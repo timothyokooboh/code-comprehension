@@ -23,7 +23,7 @@ Retain the returned revision and display token with the proposed correction.
 
 ## 2. Inspect evidence and propose the right change
 
-Read the cited code, surrounding implementation, relevant tests, and—in a PR
+Read the cited code, surrounding implementation, relevant tests, and—in a change
 session—the prepared diff. Establish whether the challenge is valid before editing.
 If the original answer is correct, explain the relevant context; a challenge does
 not automatically require changing an answer. For “make it harder” or “focus on
@@ -35,14 +35,14 @@ Prepare a complete replacement assessment; keep stable IDs for unchanged questio
 Remove `runtimeRevision`, `attemptRevision`, and runtime selection metadata from authored quiz/bank data.
 Preserve the workflow reported in `source`:
 
-- **PR (`pr`):** write proposed quiz JSON to a separate file inside `source.directory`,
-  such as `proposed-quiz.json`. Keep `type: "pr"`; scope refinement must remain within
+- **Change (`change`):** write proposed quiz JSON to a separate file inside `source.directory`,
+  such as `proposed-quiz.json`. Keep `type: "change"`; scope refinement must remain within
   the existing comparison. Use `input: {"quizPath": "/absolute/session/proposed-quiz.json"}`.
   The runtime validates the proposal and rechecks the original comparison fingerprint;
   it supplies comparison metadata itself. A changed comparison requires a fresh
   prepared session and newly grounded questions, rather than bypassing the check.
   Leave the current session usable until that replacement session is ready; then stop
-  it gracefully and launch the new one. Never write a product cache for PR questions.
+  it gracefully and launch the new one. Never write a product cache for change questions.
 - **Product (`product`):** use `source.repo` and `source.bankIds` to find the active
   independent banks. Resolve refined scopes using the product skill; reuse valid
   banks and generate/review only affected ones. Validate proposed banks before saving
@@ -69,7 +69,7 @@ Write a temporary receipt with exactly:
 }
 ```
 
-Use `bankIds` instead of `quizPath` for product sessions. For PR sessions keep the
+Use `bankIds` instead of `quizPath` for product sessions. For change sessions keep the
 receipt inside the managed session; for product/direct-file use the OS temp directory.
 Run `RUNTIME --revise-assessment RECEIPT --runtime LOCAL_URL`.
 
@@ -88,7 +88,7 @@ preserve the new attempt normally. The mapping is empty until that new page repo
 its draw. A successful tool call is not proof the engineer has reloaded.
 
 Remove temporary product/direct-file proposals and receipts when no longer needed.
-PR proposal files stay within the original managed session and are removed with it
+Change proposal files stay within the original managed session and are removed with it
 on graceful shutdown. Runtime revision/mapping and current written-review state are private session recovery
 data; banks never store answers, scores, or attempt history. Replacement invalidates
 prior attempt jobs and reviewer leases, even for identical question text. Keep the

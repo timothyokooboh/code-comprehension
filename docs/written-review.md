@@ -86,7 +86,7 @@ retake acknowledgement reconciles on reload without drawing a second subset. Onl
 the current attempt is retained, and reusable product banks remain unchanged.
 
 Product retakes preserve format/count/scopes and prioritise fresh questions where
-available; PR retakes keep their session questions. Written navigator outcomes use
+available; change retakes keep their session questions. Written navigator outcomes use
 qualitative verdicts, while the score counts MCQs only. Pending review is not overall
 success. An explicit replacement creates a new revision and attempt, including for
 identical question text, but the open form remains unchanged until explicit reload.

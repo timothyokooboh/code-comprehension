@@ -3,12 +3,12 @@ import { mkdtemp, writeFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename, resolve } from 'node:path';
 import { z } from 'zod';
-import { prComparisonSchema, prSessionStatuses } from '@code-comprehension/quiz-contract';
+import { changeComparisonSchema, changeSessionStatuses } from '@code-comprehension/quiz-contract';
 import { captureComparison } from './comparison.js';
 import { CliError, cliErrorCodes } from '../errors.js';
 
 const sessionVersion = 1;
-const sessionPrefix = 'code-comprehension-pr-';
+const sessionPrefix = 'code-comprehension-change-';
 const manifestName = 'session.json';
 const diffName = 'changes.diff';
 const quizName = 'quiz.json';
@@ -16,12 +16,12 @@ const explainerName = 'explainer.json';
 const manifestSchema = z.strictObject({
   capturedAt: z.iso.datetime().optional(),
   version: z.literal(sessionVersion), repo: z.string().min(1), baselineOverride: z.string().optional(),
-  comparison: prComparisonSchema, fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+  comparison: changeComparisonSchema, fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
 });
 
-export async function preparePr(repo: string, target: string, baseline?: string) {
+export async function prepareChange(repo: string, target: string, baseline?: string) {
   const snapshot = await captureComparison(repo, target, baseline);
-  if (!snapshot.diff) return { status: prSessionStatuses.noChanges, comparison: snapshot.comparison };
+  if (!snapshot.diff) return { status: changeSessionStatuses.noChanges, comparison: snapshot.comparison };
   const capturedAt = new Date().toISOString();
   const sourceSnapshot = { revision: snapshot.comparison.head, capturedAt, includesUncommitted: snapshot.comparison.includesUncommitted };
   let directory: string | undefined;
@@ -32,7 +32,7 @@ export async function preparePr(repo: string, target: string, baseline?: string)
       comparison: snapshot.comparison, fingerprint: snapshot.fingerprint,
     }), { mode: 0o600 });
     await writeFile(join(directory, diffName), snapshot.diff, { mode: 0o600 });
-    return { status: prSessionStatuses.prepared, directory, diffPath: join(directory, diffName), quizPath: join(directory, quizName), explainerPath: join(directory, explainerName), snapshot: sourceSnapshot, comparison: snapshot.comparison };
+    return { status: changeSessionStatuses.prepared, directory, diffPath: join(directory, diffName), quizPath: join(directory, quizName), explainerPath: join(directory, explainerName), snapshot: sourceSnapshot, comparison: snapshot.comparison };
   } catch (cause) {
     if (directory) {
       try { await rm(directory, { recursive: true, force: true }); }
@@ -54,7 +54,7 @@ function readSessionSync(path: string) {
   } catch (cause) { throw new CliError(cliErrorCodes.sessionInvalid, { cause }); }
 }
 
-export async function discardPr(path: string) {
+export async function discardChange(path: string) {
   const { directory } = await readSession(path);
   try { await rm(directory, { recursive: true, force: true }); }
   catch (cause) { throw new CliError(cliErrorCodes.sessionCleanupFailed, { cause }); }
@@ -62,7 +62,7 @@ export async function discardPr(path: string) {
 
 export async function readSession(path: string) { return readSessionSync(path); }
 
-export function discardPrSync(path: string) {
+export function discardChangeSync(path: string) {
   if (!existsSync(path)) return;
   const { directory } = readSessionSync(path);
   try { rmSync(directory, { recursive: true, force: true }); }

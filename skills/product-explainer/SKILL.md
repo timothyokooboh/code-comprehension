@@ -1,6 +1,6 @@
 ---
 name: product-explainer
-description: Explain current product modules or general system architecture through a silent browser walkthrough and concise illustrated text. Use for product learning, independently of quizzes; not for explaining a PR diff.
+description: Explain current product modules or general system architecture through a silent browser walkthrough and concise illustrated text. Use for product learning, independently of quizzes; not for explaining a change diff.
 ---
 
 # Product explainer
@@ -44,7 +44,7 @@ intent from inference and tests present from tests actually run; disclose unknow
 Read [presentation.md](references/presentation.md), including its visual-selection guidance.
 Choose diagram, UI demo, code walkthrough, validation repair or collection sampling
 according to the behaviour being explained. Write one product presentation to
-the returned explainerPath, copying scope labels and snapshot exactly, with no PR
+the returned explainerPath, copying scope labels and snapshot exactly, with no change
 comparison. For several modules, organize a connected flow and explain their actual
 interactions. If modules are independent, state that clearly and organize the tour
 around their roles without inventing a connection. Do not concatenate padded tours.

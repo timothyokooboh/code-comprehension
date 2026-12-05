@@ -2,7 +2,7 @@ import { sceneVisualSchema, beatVisualSchema, visualIssues, sceneVisualIssue } f
 import { z } from 'zod';
 import { sourceReferenceSchema, evidenceListSchema } from './code-evidence.ts';
 import { assessmentTypes } from './quiz.ts';
-import { prComparisonSchema } from './pr.ts';
+import { changeComparisonSchema } from './change.ts';
 
 export const explainerPath = '/api/explainer';
 export const explainerRoute = '/explainer';
@@ -76,7 +76,7 @@ export const explainerSchema = z
       capturedAt: z.iso.datetime({ offset: true }),
       includesUncommitted: z.boolean(),
     }),
-    comparison: prComparisonSchema.optional(),
+    comparison: changeComparisonSchema.optional(),
     scenes: z.array(sceneSchema).min(1).max(explainerLimits.scenes),
     companion: z.strictObject({
       paragraphs: z.array(text.max(6000)).min(1).max(12),
@@ -101,7 +101,7 @@ export const explainerSchema = z
     if (words > explainerLimits.companionWords)
       issue(['companion', 'paragraphs'], explainerIssueCodes.words);
     if (
-      (value.type === assessmentTypes.pr) !== Boolean(value.comparison) ||
+      (value.type === assessmentTypes.change) !== Boolean(value.comparison) ||
       (value.comparison &&
         (value.comparison.head !== value.snapshot.revision ||
           value.comparison.includesUncommitted !==

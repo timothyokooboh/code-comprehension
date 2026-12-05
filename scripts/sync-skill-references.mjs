@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const references = [
-  { source: 'pr-evidence', name: 'pr-evidence', skills: ['change-quiz', 'change-explainer'] },
+  { source: 'change-evidence', name: 'change-evidence', skills: ['change-quiz', 'change-explainer'] },
   { source: 'product-scopes', name: 'product-scopes', skills: ['product-quiz', 'product-explainer'] },
   { source: 'architecture-evidence', name: 'architecture-evidence', skills: ['product-quiz', 'product-explainer'] },
   { source: 'explainer-presentation', name: 'presentation', skills: ['change-explainer', 'product-explainer'] },

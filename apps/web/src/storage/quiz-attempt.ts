@@ -31,7 +31,7 @@ export function createAttemptStorage(quiz: Quiz) {
   const { runtimeRevision: _runtimeRevision, ...persistentQuiz } = assessment;
   const written = quiz.questions.some(question => question.type === questionTypes.written);
   const identity = JSON.stringify(written ? assessment : persistentQuiz);
-  const storage = () => written || quiz.type === assessmentTypes.pr ? sessionStorage : localStorage;
+  const storage = () => written || quiz.type === assessmentTypes.change ? sessionStorage : localStorage;
 
   function read(): Attempt | null {
     try {

@@ -53,9 +53,9 @@ test('invalid counts are rejected and product overrides cannot silently apply to
     expect(invalid.status).toBe(1);
     expect(invalid.stderr).toContain('positive whole number');
   }
-  const pr = runCli(['--prepare-pr', '--target', 'main', '--questions', '5']);
-  expect(pr.status).toBe(1);
-  expect(pr.stderr).toContain('--product-bank');
+  const change = runCli(['--prepare-change', '--target', 'main', '--questions', '5']);
+  expect(change.status).toBe(1);
+  expect(change.stderr).toContain('--product-bank');
   const repo = createRepository();
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);

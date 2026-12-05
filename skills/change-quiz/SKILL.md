@@ -34,7 +34,7 @@ Read [runtime.md](references/runtime.md) for the runtime commands and pre-releas
 availability. Resolve the executable before creating any session. Do not install
 frontend dependencies into the consuming project or invent a published npm version.
 
-Read and follow [pr-evidence.md](references/pr-evidence.md) for consuming-repository
+Read and follow [change-evidence.md](references/change-evidence.md) for consuming-repository
 resolution, target/baseline clarification, preparation, and evidence grounding.
 Retain the returned session directory and quiz output path for validation and cleanup.
 
@@ -51,10 +51,10 @@ architecture/algorithms where relevant, tests present versus actually run, docum
 assumptions, testing gaps, and known follow-up work. Do not force every category.
 Explicit invocation permits small quizzes: a one-question assessment is valid.
 For trivial copy/formatting changes with no meaningful reasoning question, explain
-why no assessment is useful, run `RUNTIME --discard-pr SESSION`, and stop without
+why no assessment is useful, run `RUNTIME --discard-change SESSION`, and stop without
 fabricating questions or reporting a perfect score.
 
-Write valid quiz JSON only to the returned quiz output path, with `type: "pr"`.
+Write valid quiz JSON only to the returned quiz output path, with `type: "change"`.
 Keep question/option IDs stable during repairs. Do not write a product cache or ask
 product setup questions. Inspect each answer key and explanation against its cited
 code before proceeding. The concise and detailed explanations must teach different
@@ -62,7 +62,7 @@ levels of context, not repeat the same sentence.
 
 ## 3. Validate and repair
 
-Run `RUNTIME --validate-pr SESSION`. Field-specific errors are primarily for the agent:
+Run `RUNTIME --validate-change SESSION`. Field-specific errors are primarily for the agent:
 repair the generated data and validate again, with at most **two repair attempts**
 after the first validation failure. Never launch invalid data. If still invalid,
 briefly tell the engineer what remains unresolved and discard the session.
@@ -73,7 +73,7 @@ that a stable comparison is needed rather than repeatedly regenerating.
 
 ## 4. Launch and retain the session
 
-Run `RUNTIME --pr-session SESSION`. This validates again and checks for stale code
+Run `RUNTIME --change-session SESSION`. This validates again and checks for stale code
 before opening the browser. Keep the server process alive while the engineer answers
 and retakes. Provide the local URL if automatic opening fails or use `--no-open` when
 the environment cannot open a browser. The browser shows the runtime-derived baseline,
@@ -85,8 +85,8 @@ unresolved errors plainly. A failed launch does not mean the quiz was completed.
 On normal completion, stop the process gracefully with Ctrl+C/SIGINT/SIGTERM; the
 runtime removes its temporary session. If preparation is abandoned or launch fails,
 discard the session explicitly. Forced termination or a crash can leave temporary
-files; use the recorded session directory with `--discard-pr` to remove them.
-Questions are retained for retakes, not as a persistent PR bank. Reload state uses
+files; use the recorded session directory with `--discard-change` to remove them.
+Questions are retained for retakes, not as a persistent change bank. Reload state uses
 tab-session storage; close the quiz tab when finished. A new invocation prepares a
 new session from current code. Do not claim the code remains unchanged after launch.
 

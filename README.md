@@ -179,5 +179,5 @@ beyond any credentials already needed by the repository's Git remote.
 Use `/change-quiz` and `/change-explainer` to understand changes against a base,
 including committed and uncommitted work. An open pull request is not required.
 Existing installations should reinstall these skills to pick up the renamed commands.
-The runtime retains its `--prepare-pr`, `--pr-session`, and `--pr-explainer` flags
-and `pr` data identifiers for compatibility.
+Runtime flags and data identifiers also use `change`. This pre-release rename has
+no legacy aliases: regenerate older change assessments and prepared sessions.

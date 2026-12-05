@@ -60,9 +60,9 @@ and its documented local runtime resolution; no API key or new account is requir
    again. Verify the same URL/attempt and pending answers or completed feedback.
    Normal SIGINT/SIGTERM intentionally closes and deletes the session, so it is
    unsuitable for this interruption check.
-9. Run a change quiz with mixed questions. Retake and confirm it retains the PR's session
+9. Run a change quiz with mixed questions. Retake and confirm it retains the change's session
    questions. Close the quiz normally; verify the runtime exits and private recovery
-   and PR temporary files are removed. Product banks must remain available.
+   and change temporary files are removed. Product banks must remain available.
 
 Record observed results and any host-specific inability to keep a command/turn active
 in #11. Do not claim support solely because Claude can read the skill instructions.

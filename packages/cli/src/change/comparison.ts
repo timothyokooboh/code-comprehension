@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import type { PrComparison } from '@code-comprehension/quiz-contract';
+import type { ChangeComparison } from '@code-comprehension/quiz-contract';
 import { CliError, cliErrorCodes } from '../errors.js';
 
 const execute = promisify(execFile);
@@ -53,7 +53,7 @@ export async function captureComparison(repo: string, target: string, explicitBa
   for (const path of untracked) {
     diff += await git(root, ['diff', '--no-ext-diff', '--no-textconv', '--binary', '--no-index', '--', '/dev/null', path], 1);
   }
-  const comparison: PrComparison = {
+  const comparison: ChangeComparison = {
     target, baseline, head,
     includesUncommitted: (await git(root, ['status', '--porcelain', '-z', '--untracked-files=all'])).length > 0,
     files: [...tracked, ...untracked],

@@ -6,13 +6,13 @@ import { requestReview } from './written-review/client.js';
 import { resolve } from 'node:path';
 import { projectRoot } from './product/project.js';
 import { readActiveAssessment, reviseAssessment } from './assessment/client.js';
-import { questionFormats, type QuestionFormat, assessmentSourceKinds, prSessionStatuses } from '@code-comprehension/quiz-contract';
+import { questionFormats, type QuestionFormat, assessmentSourceKinds, changeSessionStatuses } from '@code-comprehension/quiz-contract';
 import { loadExplainer } from './explainer/load.js';
 import { messages } from './locales/en.js';
 import { launchExplainer, launch, launchAssessment } from './launch.js';
-import { preparePr, discardPr } from './pr/session.js';
-import { loadPrExplainer } from './pr/explainer.js';
-import { loadPrAssessment } from './pr/assessment.js';
+import { prepareChange, discardChange } from './change/session.js';
+import { loadChangeExplainer } from './change/explainer.js';
+import { loadChangeAssessment } from './change/assessment.js';
 import { CliError, cliErrorCodes } from './errors.js';
 import { loadProductBank, saveProductBank, productAssessment } from './product/bank.js';
 import { reconcileProductSetup, configureProduct } from './product/config.js';
@@ -22,7 +22,7 @@ import { productStatuses } from './product/contract.js';
 
 type CommandOptions = {
   prepareProductExplainer?: string; validateProductExplainer?: string; productExplainer?: string; discardProductExplainer?: string;
-  prExplainer?: string; validatePrExplainer?: string;
+  changeExplainer?: string; validateChangeExplainer?: string;
   explainer?: string; validateExplainer?: string;
   resumeReview?: string; closeReview?: string; waitReview?: string; reviewFeedback?: string; reviewFailure?: string; reviewSession?: string;
   format?: QuestionFormat; writtenQuestions?: number;
@@ -30,8 +30,8 @@ type CommandOptions = {
   activeAssessment?: string; reviseAssessment?: string; runtime?: string;
   retainProduct?: string; checkProduct?: string; refresh?: boolean; productStatus?: boolean; configureProduct?: string;
   validateProduct?: string; saveProduct?: string; productBank?: string[];
-  preparePr?: boolean; target?: string; baseline?: string; repo?: string;
-  discardPr?: string; validatePr?: string; prSession?: string;
+  prepareChange?: boolean; target?: string; baseline?: string; repo?: string;
+  discardChange?: string; validateChange?: string; changeSession?: string;
 };
 
 function validateOptions(options: CommandOptions) {
@@ -40,19 +40,19 @@ function validateOptions(options: CommandOptions) {
   if (options.questions !== undefined && !options.productBank) throw new CliError(cliErrorCodes.questionCountInvalid);
   const modes = [
     options.prepareProductExplainer, options.validateProductExplainer, options.productExplainer, options.discardProductExplainer,
-    options.prExplainer, options.validatePrExplainer, options.explainer, options.validateExplainer,
-    options.resumeReview, options.closeReview, options.waitReview, options.reviewFeedback, options.reviewFailure, options.activeAssessment, options.reviseAssessment, options.preparePr, options.discardPr, options.validatePr, options.prSession, options.quiz,
+    options.changeExplainer, options.validateChangeExplainer, options.explainer, options.validateExplainer,
+    options.resumeReview, options.closeReview, options.waitReview, options.reviewFeedback, options.reviewFailure, options.activeAssessment, options.reviseAssessment, options.prepareChange, options.discardChange, options.validateChange, options.changeSession, options.quiz,
     options.retainProduct, options.checkProduct, options.productStatus, options.configureProduct, options.validateProduct, options.saveProduct, options.productBank,
   ].filter((value) => value !== undefined && value !== false);
   const hasComparisonOptions = options.target !== undefined || options.baseline !== undefined;
-  if (options.devUi && modes.length && !options.explainer && !options.productExplainer && !options.prExplainer && !options.quiz && !options.productBank && !options.prSession && !options.resumeReview) {
-    throw new CliError(cliErrorCodes.prOptionsInvalid);
+  if (options.devUi && modes.length && !options.explainer && !options.productExplainer && !options.changeExplainer && !options.quiz && !options.productBank && !options.changeSession && !options.resumeReview) {
+    throw new CliError(cliErrorCodes.changeOptionsInvalid);
   }
-  const acceptsRepo = options.prepareProductExplainer || options.retainProduct || options.checkProduct || options.preparePr || options.productStatus || options.configureProduct || options.saveProduct || options.productBank;
-  if (Boolean(options.reviewFeedback || options.reviewFailure) !== Boolean(options.reviewSession)) throw new CliError(cliErrorCodes.prOptionsInvalid);
-  if ((Boolean(options.runtime) !== Boolean(options.reviseAssessment)) || (options.refresh && !options.checkProduct) || modes.length > 1 || (hasComparisonOptions && !options.preparePr) ||
-    (options.preparePr && !options.target) || (options.repo !== undefined && !acceptsRepo)) {
-    throw new CliError(cliErrorCodes.prOptionsInvalid);
+  const acceptsRepo = options.prepareProductExplainer || options.retainProduct || options.checkProduct || options.prepareChange || options.productStatus || options.configureProduct || options.saveProduct || options.productBank;
+  if (Boolean(options.reviewFeedback || options.reviewFailure) !== Boolean(options.reviewSession)) throw new CliError(cliErrorCodes.changeOptionsInvalid);
+  if ((Boolean(options.runtime) !== Boolean(options.reviseAssessment)) || (options.refresh && !options.checkProduct) || modes.length > 1 || (hasComparisonOptions && !options.prepareChange) ||
+    (options.prepareChange && !options.target) || (options.repo !== undefined && !acceptsRepo)) {
+    throw new CliError(cliErrorCodes.changeOptionsInvalid);
   }
 }
 
@@ -68,12 +68,12 @@ export async function runCommand(options: CommandOptions) {
   } else if (options.productExplainer) {
     const directory = resolve(options.productExplainer);
     await launchExplainer(options, await loadProductExplainer(directory), () => discardProductExplainer(directory));
-  } else if (options.validatePrExplainer) {
-    await loadPrExplainer(options.validatePrExplainer);
+  } else if (options.validateChangeExplainer) {
+    await loadChangeExplainer(options.validateChangeExplainer);
     console.log(messages.explainer.valid);
-  } else if (options.prExplainer) {
-    const directory = resolve(options.prExplainer);
-    await launchExplainer(options, await loadPrExplainer(directory), () => discardPr(directory));
+  } else if (options.changeExplainer) {
+    const directory = resolve(options.changeExplainer);
+    await launchExplainer(options, await loadChangeExplainer(directory), () => discardChange(directory));
   } else if (options.validateExplainer) {
     await loadExplainer(options.validateExplainer);
     console.log(messages.explainer.valid);
@@ -113,16 +113,16 @@ export async function runCommand(options: CommandOptions) {
     console.log(JSON.stringify(await reconcileProductSetup(options.repo ?? process.cwd())));
   } else if (options.configureProduct) {
     console.log(JSON.stringify(await configureProduct(options.repo ?? process.cwd(), options.configureProduct)));
-  } else if (options.preparePr && options.target) {
-    console.log(JSON.stringify(await preparePr(options.repo ?? process.cwd(), options.target, options.baseline)));
-  } else if (options.discardPr) {
-    await discardPr(options.discardPr);
-  } else if (options.validatePr) {
-    await loadPrAssessment(options.validatePr);
-    console.log(JSON.stringify({ status: prSessionStatuses.valid }));
-  } else if (options.prSession) {
-    const directory = resolve(options.prSession);
-    const quiz = await loadPrAssessment(directory);
-    await launchAssessment(options, quiz, undefined, { kind: assessmentSourceKinds.pr, directory });
+  } else if (options.prepareChange && options.target) {
+    console.log(JSON.stringify(await prepareChange(options.repo ?? process.cwd(), options.target, options.baseline)));
+  } else if (options.discardChange) {
+    await discardChange(options.discardChange);
+  } else if (options.validateChange) {
+    await loadChangeAssessment(options.validateChange);
+    console.log(JSON.stringify({ status: changeSessionStatuses.valid }));
+  } else if (options.changeSession) {
+    const directory = resolve(options.changeSession);
+    const quiz = await loadChangeAssessment(directory);
+    await launchAssessment(options, quiz, undefined, { kind: assessmentSourceKinds.change, directory });
   } else await launch(options);
 }
