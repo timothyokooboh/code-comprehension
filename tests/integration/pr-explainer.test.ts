@@ -7,7 +7,7 @@ const example = JSON.parse(
   readFileSync(new URL('../fixtures/explainer.json', import.meta.url), 'utf8'),
 );
 
-test('a PR explainer repairs invalid content, launches committed evidence, and cleans up without product setup', async () => {
+test('a change explainer repairs invalid content, launches committed evidence, and cleans up without product setup', async () => {
   const repo = createRepository();
   let directory: string | undefined;
   try {

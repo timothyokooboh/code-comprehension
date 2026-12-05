@@ -1,6 +1,6 @@
 # Shared question-generation guidance
 
-This guidance applies to PR and product assessment content. A PR quiz asks what
+This guidance applies to PR and product assessment content. A change quiz asks what
 changed; a product quiz asks how the current system works. Ground both in current
 code and attach repository-relative source paths, with line numbers when useful.
 

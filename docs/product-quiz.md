@@ -16,7 +16,7 @@ requests to resume, retake, or refine an existing quiz continue that assessment.
 On the first product invocation, the agent asks whether banks should be committed
 or kept local. Configuration lives in `.comprehension/config.json`; generated banks
 live in `.comprehension/cache/`. These paths belong to the consuming Git project,
-regardless of local/global skill installation. PR quizzes do not trigger setup.
+regardless of local/global skill installation. change quizzes do not trigger setup.
 
 Configuration version 1 uses `bankTracking: "git"` or `"local"`. Ask the agent to
 change it, or edit the configuration; the next product command reconciles the
@@ -71,7 +71,7 @@ An engineer can challenge a displayed question or request a scope/difficulty cha
 in their existing agent chat. The runtime exposes the current question pool and
 browser-reported numbering through `--active-assessment URL`, without selections
 or scores. The agent checks code evidence and follows the
-[revision workflow](../skills/pr-quiz/references/revisions.md).
+[revision workflow](../skills/change-quiz/references/revisions.md).
 
 `--revise-assessment RECEIPT --runtime URL` validates the replacement and rejects
 stale revisions or display mappings. The open form stays unchanged; after success,
@@ -91,7 +91,7 @@ A request such as “quiz me on caching with 5 questions” uses `--questions 5`
 retain it; a product revision may explicitly set `input.questionsPerSession` to change
 it for the revised session. Neither override updates project configuration. The count
 is capped by available questions, with no padding, and takes priority over covering
-every selected module. PR quizzes remain proportional to the changes.
+every selected module. change quizzes remain proportional to the changes.
 
 ## General system architecture
 

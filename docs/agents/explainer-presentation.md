@@ -28,7 +28,7 @@ Write one JSON object, with no extra fields or executable code:
 
 The example is a shape, not content to copy. Replace placeholders and copy the
 complete `snapshot` from preparation. Product scope labels also come from preparation;
-PR scope labels describe the actual affected areas. For a PR explainer use
+PR scope labels describe the actual affected areas. For a change explainer use
 `type: "pr"` and add the complete prepared `comparison` object. Product explainers
 use `type: "product"` and omit comparison. Preserve prepared booleans and timestamps.
 Choose real, repository-relative references. Never represent an inferred intent or

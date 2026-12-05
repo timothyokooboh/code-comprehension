@@ -1,9 +1,9 @@
 ---
-name: pr-quiz
-description: Generate and launch a code-grounded assessment of proposed PR changes, including committed and uncommitted work. Use when an engineer requests a PR comprehension quiz or challenges/refines/reconnects an active one; not for general product knowledge or opening a PR.
+name: change-quiz
+description: Generate and launch a code-grounded assessment of committed and uncommitted branch changes against a base; no open PR required. Use when an engineer requests a change comprehension quiz or challenges/refines/reconnects an active one; not for general product knowledge or opening a PR.
 ---
 
-# PR comprehension quiz
+# Change comprehension quiz
 
 Use the engineer's existing agent to generate questions. The runtime validates and
 presents them; it never calls a model. Do not open a PR, impose a merge gate, or

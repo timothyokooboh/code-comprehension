@@ -132,7 +132,7 @@ export const messages = {
   assessment: {
     label: 'Quiz session',
     emptyTitle: 'No assessment loaded',
-    emptyDescription: 'Ask your agent to launch a PR quiz or product quiz. Your assessment will open in this workspace.',
+    emptyDescription: 'Ask your agent to launch a change quiz or product quiz. Your assessment will open in this workspace.',
     recovery: {
       eyebrow: 'Back to understanding',
       title: 'Let’s reconnect your quiz.',

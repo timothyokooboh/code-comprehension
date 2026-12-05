@@ -1,9 +1,9 @@
 ---
-name: pr-explainer
-description: Generate and launch a silent, code-grounded walkthrough of proposed PR changes, including committed and uncommitted work. Use when an engineer requests an explanation of a PR; independent of PR quizzes and PR creation.
+name: change-explainer
+description: Generate and launch a silent, code-grounded walkthrough of committed and uncommitted branch changes against a base; no open PR required. Use when an engineer requests an explanation of branch changes or a PR; independent of change quizzes and PR creation.
 ---
 
-# PR explainer
+# Change explainer
 
 Use the existing agent to author a silent walkthrough and concise illustrated text.
 The local runtime validates and presents declarative data; it does not call a model.
@@ -59,4 +59,4 @@ an open explanation. Graceful stop removes the temporary PR content. If preparat
 is abandoned or launch fails, run `RUNTIME --discard-pr SESSION`. After a crash or
 forced termination, use the recorded directory with the same discard command.
 Keep explanations out of the repository and product cache; no PR bank or history.
-The engineer may separately request `/pr-quiz`; do not launch one automatically.
+The engineer may separately request `/change-quiz`; do not launch one automatically.

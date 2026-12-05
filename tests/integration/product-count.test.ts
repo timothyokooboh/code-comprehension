@@ -47,7 +47,7 @@ test('product defaults, project settings, and session overrides retain their sep
   } finally { repo.dispose(); }
 });
 
-test('invalid counts are rejected and product overrides cannot silently apply to PR quizzes', () => {
+test('invalid counts are rejected and product overrides cannot silently apply to change quizzes', () => {
   for (const value of ['0', '-1', '2.5', 'no', 'Infinity', '9007199254740992']) {
     const invalid = runCli(['--product-bank', 'overview', '--questions', value]);
     expect(invalid.status).toBe(1);

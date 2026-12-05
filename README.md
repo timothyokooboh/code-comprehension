@@ -26,7 +26,7 @@ The fixture illustrates the [versioned quiz contract](packages/quiz-contract/src
 Its payment scenario and source references are examples, not descriptions of this repository.
 Invalid files produce field-specific errors before the server starts. Submit to see
 correct answers and an exact-match score, or retake with cleared selections. The current attempt survives reloads using browser storage; retaking clears it.
-Product quizzes use local storage; PR quizzes use tab-session storage.
+Product quizzes use local storage; change quizzes use tab-session storage.
 Only one current attempt is retained, with no score history. Changed quiz content starts
 a fresh attempt. Storage belongs to the local URL (including its port), so restarting
 the CLI on another port starts fresh. If browser storage is unavailable, the quiz
@@ -36,8 +36,8 @@ paths, with line numbers when supplied, for opening in your editor.
 Optional Mermaid diagrams render locally on demand; invalid diagrams show recovery copy
 and inspectable source without blocking the explanation. Retaking resets explanation
 controls to concise mode.
-The [PR quiz skill and runtime workflow](docs/pr-quiz.md) now support agent-generated
-PR assessments. The [product quiz workflow](docs/product-quiz.md) supports first-run
+The [change quiz skill and runtime workflow](docs/change-quiz.md) now support agent-generated
+change assessments. The [product quiz workflow](docs/product-quiz.md) supports first-run
 setup and single-module, combined-module, or general system architecture assessments. Content-based cache reuse and varied product retakes are supported. Changed sources require agent review before retention or regeneration. Published runtime bootstrapping remains in a subsequent ticket.
 
 See the [UI SDK evaluation](docs/ui-sdk-evaluation.md) for the native-control decision.
@@ -109,7 +109,7 @@ published name and release process.
 Active quizzes support question challenges and scope/difficulty refinements through
 the existing agent chat. The agent can inspect displayed question IDs and validate a
 replacement; the engineer reloads to start the revised attempt. See the
-[revision workflow](skills/pr-quiz/references/revisions.md).
+[revision workflow](skills/change-quiz/references/revisions.md).
 
 ## Voice input
 
@@ -144,10 +144,10 @@ new UI demonstrations require freshly generated explainer content. Demos illustr
 behaviour without executing the consuming application. Reduced-motion playback uses
 static flow highlights instead of moving markers.
 
-## PR explainers
+## Change explainers
 
-Use `/pr-explainer` for a silent, code-grounded walkthrough before or independently
-of `/pr-quiz`. See the [PR explainer workflow](docs/pr-explainer.md) for runtime
+Use `/change-explainer` for a silent, code-grounded walkthrough before or independently
+of `/change-quiz`. See the [change explainer workflow](docs/change-explainer.md) for runtime
 availability, preparation, validation, and temporary-session cleanup.
 
 Use `/product-explainer` to learn one or more modules or **General system architecture**
@@ -173,3 +173,11 @@ state instead of a guessed excerpt.
 captured file matches its committed contents. Network failure and unpublished or
 modified files leave the local snippet usable. No GitHub login or API key is required
 beyond any credentials already needed by the repository's Git remote.
+
+### Change skill names
+
+Use `/change-quiz` and `/change-explainer` to understand changes against a base,
+including committed and uncommitted work. An open pull request is not required.
+Existing installations should reinstall these skills to pick up the renamed commands.
+The runtime retains its `--prepare-pr`, `--pr-session`, and `--pr-explainer` flags
+and `pr` data identifiers for compatibility.

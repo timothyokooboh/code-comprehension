@@ -4,7 +4,7 @@ Required top-level fields:
 
 - `schemaVersion`: `1` for MCQ-only; `2` when any question is written.
 - `id`: nonempty letters/numbers/underscores/hyphens; the runtime replaces this with
-  a unique session ID when serving a PR quiz.
+  a unique session ID when serving a change quiz.
 - `type`: `"pr"` for this skill.
 - `title`: short assessment title.
 - `scope`: nonempty array of scope descriptions.

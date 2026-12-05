@@ -1,6 +1,6 @@
-# PR quiz workflow
+# Change quiz workflow
 
-The `pr-quiz` skill lives in `skills/pr-quiz`. It directs the existing coding agent to
+The `change-quiz` skill lives in `skills/change-quiz`. It directs the existing coding agent to
 prepare a comparison, generate code-grounded questions, validate them, and launch the
 local browser. It does not open a PR or enforce a merge gate. Product setup and caches
 are not involved.
@@ -13,7 +13,7 @@ node /path/to/code-comprehension/packages/cli/dist/index.js --prepare-pr --repo 
 ```
 
 The JSON response gives `directory`, `diffPath`, and `quizPath`. Read the diff and
-surrounding implementation, then write a PR quiz to `quizPath` using the generation
+surrounding implementation, then write a change quiz to `quizPath` using the generation
 and format references linked from the skill. The runtime's diff includes committed,
 staged, unstaged, and non-ignored untracked changes as the final working-tree state.
 It does not stage or modify project files. Resolve conflicts before preparing.
@@ -60,7 +60,7 @@ An engineer can challenge a displayed question or request a scope/difficulty cha
 in their existing agent chat. The runtime exposes the current question pool and
 browser-reported numbering through `--active-assessment URL`, without selections
 or scores. The agent checks code evidence and follows the
-[revision workflow](../skills/pr-quiz/references/revisions.md).
+[revision workflow](../skills/change-quiz/references/revisions.md).
 
 `--revise-assessment RECEIPT --runtime URL` validates the replacement and rejects
 stale revisions or display mappings. The open form stays unchanged; after success,

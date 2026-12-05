@@ -1,7 +1,7 @@
-# PR explainer workflow
+# Change explainer workflow
 
-Install `pr-explainer` from this repository with the skills installer, then invoke
-`/pr-explainer` in the consuming project. It works independently of `pr-quiz` and
+Install `change-explainer` from this repository with the skills installer, then invoke
+`/change-explainer` in the consuming project. It works independently of `change-quiz` and
 never starts an assessment or opens a PR automatically. During the pre-release
 phase, use a built runtime from this checkout; see the skill's local runtime guide.
 
@@ -26,7 +26,7 @@ Runtime expiry also cleans up the PR content. No product configuration or cache 
 
 ## Manual evidence review
 
-For this implementation, the real branch walkthrough focuses on the new PR explainer
+For this implementation, the real branch walkthrough focuses on the new change explainer
 workflow. Check each generated claim against these source operations before launch:
 
 - `packages/cli/src/pr/session.ts`: prepared output paths and captured source metadata.

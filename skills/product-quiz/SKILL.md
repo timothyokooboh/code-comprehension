@@ -10,8 +10,8 @@ stores, and presents them without calling a model. Keep scope selection and feed
 in this chat; the browser is for answering and reviewing the assessment.
 
 For any mixed/written or reconnect request, read the shared
-[written review workflow](../pr-quiz/references/written-review.md); if that sibling
-is absent, read skills/pr-quiz/references/written-review.md from the runtime checkout.
+[written review workflow](../change-quiz/references/written-review.md); if that sibling
+is absent, read skills/change-quiz/references/written-review.md from the runtime checkout.
 Reconnect resumes the existing session before scope selection.
 
 For every fresh request, resolve the format from that request. If unspecified, ask
@@ -27,8 +27,8 @@ unless the engineer requests a change. After selecting mixed or written, read th
 shared written review workflow above before proceeding.
 
 For a challenge or scope/difficulty refinement of an active quiz, read the shared
-[revision workflow](../pr-quiz/references/revisions.md). If that sibling is not installed,
-read `skills/pr-quiz/references/revisions.md` from the runtime checkout resolved below.
+[revision workflow](../change-quiz/references/revisions.md). If that sibling is not installed,
+read `skills/change-quiz/references/revisions.md` from the runtime checkout resolved below.
 Follow it before creating a new assessment: it resolves displayed numbers against the
 actual current draw and validates replacements while preserving the working attempt.
 
@@ -42,7 +42,7 @@ Only when status is `setup_required`, ask whether generated product banks should
 committed to Git or kept local. Wait for the answer, then run
 `RUNTIME --configure-product git|local --repo PROJECT` with the chosen value.
 Do not choose a default on the engineer's behalf. A saved preference skips this
-question on later invocations. PR quizzes never run this setup.
+question on later invocations. Change quizzes never run this setup.
 
 Explain any reported tracking conflicts, including the responsible rule. Do not
 silently alter unrelated ignore rules or untrack files. Configuration should remain
@@ -89,7 +89,7 @@ Respect the resolved count even when fewer than the selected modules. Explain th
 some areas may be absent from that sitting; sampling spreads coverage where possible
 and retakes prioritise questions outside the previous draw. If the bank has fewer
 questions, serve those available without padding or duplicates. Counts do not change
-PR quiz sizing, which remains proportional to the changes.
+change quiz sizing, which remains proportional to the changes.
 
 ## 3. Check each selected bank
 
@@ -112,8 +112,8 @@ conflicts. Explicit refresh bypasses retention even if a prior review token exis
 ## 4. Generate and validate a bank
 
 Read [bank-format.md](references/bank-format.md) and the shared
-[generation guidance](../pr-quiz/references/generation.md). If the sibling skill is not
-installed, read `skills/pr-quiz/references/generation.md` from the runtime checkout
+[generation guidance](../change-quiz/references/generation.md). If the sibling skill is not
+installed, read `skills/change-quiz/references/generation.md` from the runtime checkout
 located in step 1. Do not proceed without that guidance.
 
 Generate a bank of distinct behaviour-focused questions in the resolved format from current code, larger than one
