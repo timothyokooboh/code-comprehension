@@ -42,7 +42,7 @@ bank identity. These are runtime fields; generate ordinary independent banks wit
 authored selection groups. Identical prompt/options/answers are presented once.
 No machine-specific paths or timestamps are used in saved cache identity.
 
-Written question fields and evaluation criteria follow the shared PR skill's
+Written question fields and evaluation criteria follow the shared change skill's
 references/written-review.md (from the runtime checkout if the sibling is absent).
 Use schemaVersion 2 and omit MCQ options/answer IDs for written questions.
 The outer input bank version remains 1 and managed cache version remains 2.

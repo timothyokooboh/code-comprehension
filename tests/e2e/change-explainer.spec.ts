@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { createRepository } from '../support/repository.js';
 import { runCli, launchCli } from '../support/cli.js';
 
-test('a small PR opens a grounded explainer with the actual baseline and uncommitted status', async ({
+test('a small change opens a grounded explainer with the actual baseline and uncommitted status', async ({
   page,
 }) => {
   const repo = createRepository();
@@ -11,7 +11,7 @@ test('a small PR opens a grounded explainer with the actual baseline and uncommi
   try {
     repo.write('payment.ts', 'export const retries = 1;\n');
     const prepared = runCli([
-      '--prepare-pr',
+      '--prepare-change',
       '--repo',
       repo.path,
       '--target',
@@ -27,7 +27,7 @@ test('a small PR opens a grounded explainer with the actual baseline and uncommi
         'utf8',
       ),
     );
-    data.type = 'pr';
+    data.type = 'change';
     data.comparison = session.comparison;
     data.snapshot = session.snapshot;
     data.title = 'One payment retry';
@@ -54,7 +54,7 @@ test('a small PR opens a grounded explainer with the actual baseline and uncommi
       references: [{ path: 'payment.ts', line: 1 }],
     };
     writeFileSync(session.explainerPath, JSON.stringify(data));
-    const app = await launchCli(['--pr-explainer', directory!]);
+    const app = await launchCli(['--change-explainer', directory!]);
     try {
       await page.goto(`${app.url}/explainer`);
       await expect(
@@ -75,7 +75,7 @@ test('a small PR opens a grounded explainer with the actual baseline and uncommi
     }
     expect(existsSync(directory!)).toBe(false);
   } finally {
-    if (directory && existsSync(directory)) runCli(['--discard-pr', directory]);
+    if (directory && existsSync(directory)) runCli(['--discard-change', directory]);
     repo.dispose();
   }
 });

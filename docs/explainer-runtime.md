@@ -7,7 +7,7 @@ accepts prepared content; generation through the explainer skills is separate wo
 
 The shared `explainerSchema` is the source of truth. See
 `tests/fixtures/explainer.json` for a complete example. Supply scope, a dated source
-snapshot, ordered scenes, and companion prose with code references. PR presentations
+snapshot, ordered scenes, and companion prose with code references. Change presentations
 also require the comparison context, matching the snapshot revision and dirty state.
 
 Each scene contains up to four labelled nodes, six directed edges, and three text

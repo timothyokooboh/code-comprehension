@@ -114,7 +114,7 @@ a delayed reviewer cannot change work claimed under a newer lease. Reconnection 
 retrieving interrupted work. Connection/lease observations cannot establish that a
 host quit or a turn ended. The browser retries unacknowledged submissions idempotently;
 accepted answers need no resubmission. Retakes create a new attempt, clear previous answers/feedback, and invalidate old
-reviewer leases. PR retakes retain their session questions; product retakes preserve
+reviewer leases. Change retakes retain their session questions; product retakes preserve
 format/count/scopes and sample fresh questions when the bank supports it. An explicit
 replacement also creates a new attempt and revision, but its form takes effect only
 after the engineer reloads. Keep waiting across retakes/replacements: only current

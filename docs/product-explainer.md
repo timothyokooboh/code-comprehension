@@ -78,7 +78,7 @@ the prepared workflow, and visually inspected at 1366×768:
 - Product explainer lifecycle: two scenes, 24 seconds. Claims checked against the
   preparation, evidence, loader, and server cleanup implementations.
 - General system architecture: three scenes, 36 seconds. Claims checked against skill
-  orchestration, command dispatch, PR/product evidence, the shared contract, and Vue
+  orchestration, command dispatch, change/product evidence, the shared contract, and Vue
   loading/rendering boundaries. The walkthrough describes responsibilities and flows,
   not a random collection of module facts.
 

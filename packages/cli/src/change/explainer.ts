@@ -4,10 +4,10 @@ import {
   explainerIssueCodes,
 } from '@code-comprehension/quiz-contract';
 import { loadExplainer, ExplainerValidationError } from '../explainer/load.js';
-import { readCurrentPrEvidence } from './evidence.js';
+import { readCurrentChangeEvidence } from './evidence.js';
 
-export async function loadPrExplainer(directory: string) {
-  const session = await readCurrentPrEvidence(directory);
+export async function loadChangeExplainer(directory: string) {
+  const session = await readCurrentChangeEvidence(directory);
   const data = await loadExplainer(session.explainerPath);
   const comparison = session.manifest.comparison;
   const expectedSnapshot = {
@@ -17,7 +17,7 @@ export async function loadPrExplainer(directory: string) {
   };
   const issues = [];
   if (
-    data.type !== assessmentTypes.pr ||
+    data.type !== assessmentTypes.change ||
     JSON.stringify(data.comparison) !== JSON.stringify(comparison)
   ) {
     issues.push({
@@ -41,6 +41,6 @@ export async function loadPrExplainer(directory: string) {
   }
   if (issues.length) throw new ExplainerValidationError(issues);
   const captured = await captureExplainerEvidence(data, session.manifest.repo);
-  await readCurrentPrEvidence(directory);
+  await readCurrentChangeEvidence(directory);
   return captured;
 }

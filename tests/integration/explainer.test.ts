@@ -83,7 +83,7 @@ test('validation rejects aggregate limits and broken diagram relationships with 
   }
 });
 
-test('the exact aggregate ceilings are accepted, oversized data and inconsistent PR snapshots are rejected', () => {
+test('the exact aggregate ceilings are accepted, oversized data and inconsistent change snapshots are rejected', () => {
   const directory = mkdtempSync(join(tmpdir(), 'explainer-boundaries-'));
   const input = join(directory, 'input.json');
   function validate(value: unknown) {
@@ -102,8 +102,8 @@ test('the exact aggregate ceilings are accepted, oversized data and inconsistent
     }));
     boundary.companion.paragraphs = ['word '.repeat(250), 'word '.repeat(250)];
     expect(validate(boundary).status).toBe(0);
-    const pr = { ...fixture, type: 'pr' };
-    expect(validate(pr).stderr).toContain('comparison');
+    const change = { ...fixture, type: 'change' };
+    expect(validate(change).stderr).toContain('comparison');
     expect(
       validate({ ...fixture, title: '<script>alert(1)</script>' }).status,
     ).toBe(0);

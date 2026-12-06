@@ -28,12 +28,12 @@
       "subtitle": "Code \u2192 questions, explanations, references",
       "active": 0,
       "references": [
-        "skills/pr-quiz/references/generation.md",
+        "skills/change-quiz/references/generation.md",
         "packages/cli/src/product/sources.ts",
         "skills/product-quiz/references/source-review.md"
       ],
       "lines": [
-        "PR quiz: reason about what changed.",
+        "change quiz: reason about what changed.",
         "Product quiz: reason about current behaviour.",
         "Changed source fingerprints trigger a bank review."
       ],
@@ -61,7 +61,7 @@
       "subtitle": "MCQs score locally. Written answers need a reviewer.",
       "active": 2,
       "references": [
-        "skills/pr-quiz/references/written-review.md",
+        "skills/change-quiz/references/written-review.md",
         "packages/cli/src/written-review/state.ts"
       ],
       "lines": [
@@ -78,7 +78,7 @@
       "active": 1,
       "references": [
         "packages/cli/src/written-review/state.ts",
-        "skills/pr-quiz/references/written-review.md"
+        "skills/change-quiz/references/written-review.md"
       ],
       "lines": [
         "Each sitting has its own attempt identity.",
@@ -94,7 +94,7 @@
       "active": 2,
       "references": [
         "packages/cli/src/server.ts",
-        "skills/pr-quiz/references/written-review.md"
+        "skills/change-quiz/references/written-review.md"
       ],
       "lines": [
         "Agent: code-grounded reasoning.",

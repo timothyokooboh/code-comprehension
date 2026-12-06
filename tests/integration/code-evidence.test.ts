@@ -16,7 +16,7 @@ const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
 );
 
-test('PR code evidence is bounded, safe, immutable, and restored with the session', async () => {
+test('change code evidence is bounded, safe, immutable, and restored with the session', async () => {
   const repo = createRepository();
   let app: Awaited<ReturnType<typeof launchCli>> | undefined;
   let recovery: string | undefined;
@@ -34,7 +34,7 @@ test('PR code evidence is bounded, safe, immutable, and restored with the sessio
     repo.write('ignored.ts', 'secret ignored text');
     symlinkSync('/etc/passwd', join(repo.path, 'outside.ts'));
     const prepared = runCli([
-      '--prepare-pr',
+      '--prepare-change',
       '--repo',
       repo.path,
       '--target',
@@ -43,7 +43,7 @@ test('PR code evidence is bounded, safe, immutable, and restored with the sessio
     expect(prepared.status, prepared.stderr).toBe(0);
     const session = JSON.parse(prepared.stdout);
     const quiz = structuredClone(fixture);
-    quiz.type = 'pr';
+    quiz.type = 'change';
     quiz.questions[0].references = [
       {
         path: 'example.ts',
@@ -67,7 +67,7 @@ test('PR code evidence is bounded, safe, immutable, and restored with the sessio
       },
     ];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
-    app = await launchCli(['--pr-session', session.directory]);
+    app = await launchCli(['--change-session', session.directory]);
     recovery = app.reviewSession!;
     const served = await (await fetch(`${app.url}/api/quiz`)).json();
     expect(served.codeEvidence[0]).toMatchObject({
@@ -125,17 +125,17 @@ test('GitHub links require an advertised commit and identical committed file con
       EVIDENCE_REMOTE_COMMIT: commit,
     };
     const session = JSON.parse(
-      runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main'], env)
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main'], env)
         .stdout,
     );
     const quiz = structuredClone(fixture);
-    quiz.type = 'pr';
+    quiz.type = 'change';
     quiz.questions[0].references = [
       { path: 'clean.ts', line: 1 },
       { path: 'dirty.ts', line: 1 },
     ];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
-    const app = await launchCli(['--pr-session', session.directory], env);
+    const app = await launchCli(['--change-session', session.directory], env);
     try {
       const data = await (await fetch(`${app.url}/api/quiz`)).json();
       expect(data.codeEvidence[0].githubUrl).toBe(
@@ -146,11 +146,11 @@ test('GitHub links require an advertised commit and identical committed file con
       await app.stop();
     }
     const next = JSON.parse(
-      runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main'], env)
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main'], env)
         .stdout,
     );
     writeFileSync(next.quizPath, JSON.stringify(quiz));
-    const local = await launchCli(['--pr-session', next.directory], {
+    const local = await launchCli(['--change-session', next.directory], {
       ...env,
       EVIDENCE_REMOTE_COMMIT: '0'.repeat(40),
     });

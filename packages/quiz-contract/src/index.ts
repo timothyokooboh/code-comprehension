@@ -11,7 +11,7 @@ export interface RuntimeStatus {
 export * from './quiz.ts';
 export * from './scoring.ts';
 
-export * from './pr.ts';
+export * from './change.ts';
 
 export * from './selection.ts';
 export * from './assessment.ts';

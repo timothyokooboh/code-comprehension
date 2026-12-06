@@ -7,7 +7,7 @@ const example = JSON.parse(
   readFileSync(new URL('../fixtures/explainer.json', import.meta.url), 'utf8'),
 );
 
-test('a PR explainer repairs invalid content, launches committed evidence, and cleans up without product setup', async () => {
+test('a change explainer repairs invalid content, launches committed evidence, and cleans up without product setup', async () => {
   const repo = createRepository();
   let directory: string | undefined;
   try {
@@ -15,7 +15,7 @@ test('a PR explainer repairs invalid content, launches committed evidence, and c
     repo.git('add', '.');
     repo.git('commit', '-m', 'retry payments');
     const prepared = runCli([
-      '--prepare-pr',
+      '--prepare-change',
       '--repo',
       repo.path,
       '--target',
@@ -26,20 +26,20 @@ test('a PR explainer repairs invalid content, launches committed evidence, and c
     directory = session.directory;
     expect(session.explainerPath).toEqual(expect.any(String));
     writeFileSync(session.explainerPath, '{}');
-    const invalid = runCli(['--validate-pr-explainer', directory!]);
+    const invalid = runCli(['--validate-change-explainer', directory!]);
     expect(invalid.status).toBe(1);
     expect(invalid.stderr).toContain('scenes');
     expect(existsSync(directory!)).toBe(true);
     const content = {
       ...example,
-      type: 'pr',
+      type: 'change',
       comparison: session.comparison,
       snapshot: session.snapshot,
     };
     writeFileSync(session.explainerPath, JSON.stringify(content));
-    const valid = runCli(['--validate-pr-explainer', directory!]);
+    const valid = runCli(['--validate-change-explainer', directory!]);
     expect(valid.status, valid.stderr).toBe(0);
-    const app = await launchCli(['--pr-explainer', directory!]);
+    const app = await launchCli(['--change-explainer', directory!]);
     try {
       const served = await (await fetch(`${app.url}/api/explainer`)).json();
       expect(served.comparison).toMatchObject({
@@ -54,7 +54,7 @@ test('a PR explainer repairs invalid content, launches committed evidence, and c
     expect(existsSync(directory!)).toBe(false);
     expect(existsSync(`${repo.path}/.comprehension`)).toBe(false);
   } finally {
-    if (directory && existsSync(directory)) runCli(['--discard-pr', directory]);
+    if (directory && existsSync(directory)) runCli(['--discard-change', directory]);
     repo.dispose();
   }
 });
@@ -71,7 +71,7 @@ test('mixed final-state evidence rejects forged metadata and stale code before l
     repo.write('payment.ts', 'export const retries = 3;\n');
     const index = repo.git('diff', '--cached');
     const prepared = JSON.parse(
-      runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main']).stdout,
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']).stdout,
     );
     directory = prepared.directory;
     expect(readFileSync(prepared.diffPath, 'utf8')).toContain(
@@ -79,7 +79,7 @@ test('mixed final-state evidence rejects forged metadata and stale code before l
     );
     const content = {
       ...example,
-      type: 'pr',
+      type: 'change',
       comparison: prepared.comparison,
       snapshot: prepared.snapshot,
     };
@@ -90,19 +90,19 @@ test('mixed final-state evidence rejects forged metadata and stale code before l
         comparison: { ...content.comparison, target: 'pretend-target' },
       }),
     );
-    expect(runCli(['--validate-pr-explainer', directory!]).stderr).toContain(
+    expect(runCli(['--validate-change-explainer', directory!]).stderr).toContain(
       'comparison',
     );
     writeFileSync(prepared.explainerPath, JSON.stringify(content));
-    expect(runCli(['--validate-pr-explainer', directory!]).status).toBe(0);
+    expect(runCli(['--validate-change-explainer', directory!]).status).toBe(0);
     repo.write('payment.ts', 'export const retries = 4;\n');
-    const stale = runCli(['--pr-explainer', directory!, '--no-open']);
+    const stale = runCli(['--change-explainer', directory!, '--no-open']);
     expect(stale.status).toBe(1);
     expect(stale.stderr).toContain('changed since preparation');
     expect(stale.stdout).not.toContain('http://');
     expect(repo.git('diff', '--cached')).toBe(index);
   } finally {
-    if (directory) runCli(['--discard-pr', directory]);
+    if (directory) runCli(['--discard-change', directory]);
     repo.dispose();
   }
 });

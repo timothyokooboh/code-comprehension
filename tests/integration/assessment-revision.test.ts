@@ -38,16 +38,16 @@ test('reports displayed question numbers and validates replacements without losi
   } finally { await app.stop(); repo.dispose(); }
 });
 
-test('PR revisions verify the original comparison and keep temporary session cleanup', async () => {
+test('change revisions verify the original comparison and keep temporary session cleanup', async () => {
   const repo = createRepository();
   repo.write('payment.ts', 'export const retries = 3;');
-  const prepared = JSON.parse(runCli(['--prepare-pr', '--repo', repo.path, '--target', 'main', '--baseline', repo.baseline]).stdout);
-  writeFileSync(prepared.quizPath, JSON.stringify({ ...fixture, type: 'pr' }));
-  const app = await launchCli(['--pr-session', prepared.directory]);
+  const prepared = JSON.parse(runCli(['--prepare-change', '--repo', repo.path, '--target', 'main', '--baseline', repo.baseline]).stdout);
+  writeFileSync(prepared.quizPath, JSON.stringify({ ...fixture, type: 'change' }));
+  const app = await launchCli(['--change-session', prepared.directory]);
   try {
     const initial = JSON.parse(runCli(['--active-assessment', app.url]).stdout);
     const replacementPath = join(prepared.directory, 'replacement.json');
-    writeFileSync(replacementPath, JSON.stringify({ ...fixture, type: 'pr', title: 'Focused retry behaviour' }));
+    writeFileSync(replacementPath, JSON.stringify({ ...fixture, type: 'change', title: 'Focused retry behaviour' }));
     const receiptPath = join(prepared.directory, 'receipt.json');
     const receipt = (active: typeof initial) => writeFileSync(receiptPath, JSON.stringify({ revision: active.revision, displayToken: active.displayToken, input: { quizPath: replacementPath } }));
     receipt(initial);

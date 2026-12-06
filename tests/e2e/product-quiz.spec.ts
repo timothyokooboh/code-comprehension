@@ -23,7 +23,7 @@ for (const kind of ['module', 'general'] as const) {
         await page.goto(app.url);
         await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
         await expect(page.getByText(`Scope: ${kind === 'general' ? 'General system architecture' : name}`, { exact: true })).toBeVisible();
-        await expect(page.getByRole('region', { name: 'PR comparison' })).toHaveCount(0);
+        await expect(page.getByRole('region', { name: 'Change comparison' })).toHaveCount(0);
         await page.getByRole('radio').first().check();
         await page.getByRole('checkbox', { name: 'Reuse the idempotency key' }).check();
         await page.getByRole('checkbox', { name: 'Record the provider response' }).check();

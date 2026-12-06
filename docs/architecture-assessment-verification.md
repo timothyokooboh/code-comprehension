@@ -26,7 +26,7 @@ agent-generated explanations correct.
    - Correct: C. Runtime coordination and validation do not replace the reasoning
      supplied by the active agent.
    - Evidence: [review lifecycle](../packages/cli/src/written-review/state.ts),
-     [review workflow](../skills/pr-quiz/references/written-review.md).
+     [review workflow](../skills/change-quiz/references/written-review.md).
 
 3. **Why must a late written review be rejected after a retake, even if the new
    sitting includes the same questions?** (Written response.)

@@ -31,7 +31,7 @@ Claude Code compatibility is **not yet verified**. Use the release candidate che
 and its documented local runtime resolution; no API key or new account is required.
 
 1. Build with `pnpm build`, then open this repository in Claude Code with the
-   `product-quiz` and `pr-quiz` skills available. Record the Claude Code version,
+   `product-quiz` and `change-quiz` skills available. Record the Claude Code version,
    operating system, and candidate commit in #11.
 2. Ask: “Use product-quiz for a general system architecture with four questions, mixed: two MCQs
    and two written responses.” For fresh-draw verification, ask for a grounded bank
@@ -60,9 +60,9 @@ and its documented local runtime resolution; no API key or new account is requir
    again. Verify the same URL/attempt and pending answers or completed feedback.
    Normal SIGINT/SIGTERM intentionally closes and deletes the session, so it is
    unsuitable for this interruption check.
-9. Run a PR quiz with mixed questions. Retake and confirm it retains the PR's session
+9. Run a change quiz with mixed questions. Retake and confirm it retains the change's session
    questions. Close the quiz normally; verify the runtime exits and private recovery
-   and PR temporary files are removed. Product banks must remain available.
+   and change temporary files are removed. Product banks must remain available.
 
 Record observed results and any host-specific inability to keep a command/turn active
 in #11. Do not claim support solely because Claude can read the skill instructions.

@@ -1,9 +1,9 @@
 ---
-name: pr-explainer
-description: Generate and launch a silent, code-grounded walkthrough of proposed PR changes, including committed and uncommitted work. Use when an engineer requests an explanation of a PR; independent of PR quizzes and PR creation.
+name: change-explainer
+description: Generate and launch a silent, code-grounded walkthrough of committed and uncommitted branch changes against a base; no open PR required. Use when an engineer requests an explanation of branch changes or a PR; independent of change quizzes and PR creation.
 ---
 
-# PR explainer
+# Change explainer
 
 Use the existing agent to author a silent walkthrough and concise illustrated text.
 The local runtime validates and presents declarative data; it does not call a model.
@@ -12,7 +12,7 @@ This request authorizes explanation, not code edits, an assessment, or a PR gate
 ## 1. Prepare current evidence
 
 Read [runtime.md](references/runtime.md) and resolve a compatible executable before
-preparing a session. Read and follow [pr-evidence.md](references/pr-evidence.md) for
+preparing a session. Read and follow [change-evidence.md](references/change-evidence.md) for
 repository/target selection, ambiguous baselines, combined diffs, empty comparisons,
 and claim grounding. Complete preparation and inspect the code before drafting.
 Keep the returned session directory, `explainerPath`, `comparison`, and `snapshot`.
@@ -39,7 +39,7 @@ must stand alone and complement the silent walkthrough.
 
 ## 3. Validate and repair
 
-Run `RUNTIME --validate-pr-explainer SESSION`. Repair field-specific data errors in
+Run `RUNTIME --validate-change-explainer SESSION`. Repair field-specific data errors in
 the output file, with at most two repair attempts after the first failure. Keep
 comparison/snapshot values tied to preparation. If code changed, discard the old
 session and prepare/regenerate once from current evidence. If it changes again,
@@ -48,15 +48,15 @@ If repair remains unsuccessful, explain what needs attention and discard the ses
 
 ## 4. Launch and clean up
 
-Run `RUNTIME --pr-explainer SESSION`. It checks current evidence again and opens the
+Run `RUNTIME --change-explainer SESSION`. It checks current evidence again and opens the
 production browser viewer. Keep the process running while the engineer watches.
 Provide the local URL if opening fails; use `--no-open` where appropriate. The viewer
 shows the baseline and inclusion of uncommitted work. Evidence is a snapshot, not a
 promise that code remains unchanged while the viewer is open.
 
 A fresh invocation prepares new evidence and a new session; it never silently replaces
-an open explanation. Graceful stop removes the temporary PR content. If preparation
-is abandoned or launch fails, run `RUNTIME --discard-pr SESSION`. After a crash or
+an open explanation. Graceful stop removes the temporary change content. If preparation
+is abandoned or launch fails, run `RUNTIME --discard-change SESSION`. After a crash or
 forced termination, use the recorded directory with the same discard command.
-Keep explanations out of the repository and product cache; no PR bank or history.
-The engineer may separately request `/pr-quiz`; do not launch one automatically.
+Keep explanations out of the repository and product cache; no change bank or history.
+The engineer may separately request `/change-quiz`; do not launch one automatically.

@@ -10,7 +10,7 @@ import { explainerMessages as copy } from '../locales/explainer.en';
 import ExplainerVisualTranscript from './ExplainerVisualTranscript.vue';
 import ExplainerPlayer from './ExplainerPlayer.vue';
 import QuestionDiagram from './QuestionDiagram.vue';
-import PrComparison from './PrComparison.vue';
+import ChangeComparison from './ChangeComparison.vue';
 const { data, status, load } = useExplainer();
 provideCodeEvidence(() => data.value?.codeEvidence);
 const references = computed(() => data.value ? [...new Map([
@@ -43,7 +43,7 @@ const references = computed(() => data.value ? [...new Map([
           :source="data.companion.diagram.source"
         />
         <CodeReferences :references="references" />
-        <PrComparison v-if="data.comparison" :comparison="data.comparison" />
+        <ChangeComparison v-if="data.comparison" :comparison="data.comparison" />
         <div class="sr-only">
           <h2>{{ copy.transcript }}</h2>
           <section v-for="scene in data.scenes" :key="scene.id">

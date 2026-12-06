@@ -1,4 +1,4 @@
-import { discardPrSync } from '../pr/session.js';
+import { discardChangeSync } from '../change/session.js';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, readdirSync, lstatSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -89,8 +89,8 @@ function removeSession(directory: string) {
   try {
     const parsed = recoverySchema.safeParse(JSON.parse(readFileSync(join(directory, sessionName), 'utf8')));
     if (parsed.success) source = parsed.data.assessment.source;
-  } catch { /* Corrupt records cannot safely identify external PR artifacts. */ }
-  try { if (source?.kind === assessmentSourceKinds.pr) discardPrSync(source.directory); }
+  } catch { /* Corrupt records cannot safely identify external change artifacts. */ }
+  try { if (source?.kind === assessmentSourceKinds.change) discardChangeSync(source.directory); }
   finally { rmSync(directory, { recursive: true, force: true }); }
 }
 function sweepExpired() {

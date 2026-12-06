@@ -43,7 +43,7 @@ Quote paths and identifiers. Use one action per invocation:
   `questionsPerSession`, otherwise 10. It is a positive whole number and caps the
   draw even when not every bank can be represented. Smaller pools serve what is
   available. The browser redraws on product retakes and preserves the current draw
-  and answers on reload. PR retakes retain their questions.
+  and answers on reload. Change retakes retain their questions.
 
 `--repo` resolves to the Git project root, including from subdirectories. Both local
 and global skill installations use that project's data. No setup command is required
@@ -75,7 +75,7 @@ This is scoped file validation, not a transitive dependency graph.
   against the current revision/display token and workflow. On success, tell the
   engineer to reload to start a new attempt; invalid/stale proposals leave it usable.
 
-Use the shared PR skill's `references/revisions.md` for receipt shape, grounding,
+Use the shared change skill's `references/revisions.md` for receipt shape, grounding,
 per-workflow preparation, and temporary-file cleanup. URLs must be the running
 `http://127.0.0.1:PORT` origin, without paths, credentials, queries, or fragments.
 

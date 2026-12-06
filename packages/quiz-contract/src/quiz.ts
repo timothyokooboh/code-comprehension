@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { sourceReferenceSchema, evidenceListSchema } from './code-evidence.ts';
 export { sourceReferenceSchema } from './code-evidence.ts';
-import { prComparisonSchema } from './pr.ts';
+import { changeComparisonSchema } from './change.ts';
 
 export const questionCountSchema = z.number().int().positive();
 export const quizSchemaVersion = 1;
@@ -11,7 +11,7 @@ export const questionTypes = { single: 'single', multiple: 'multiple', written: 
 export const questionFormats = { mcq: 'mcq', written: 'written', mixed: 'mixed' } as const;
 export const questionFormatSchema = z.enum(questionFormats);
 export type QuestionFormat = z.infer<typeof questionFormatSchema>;
-export const assessmentTypes = { pr: 'pr', product: 'product' } as const;
+export const assessmentTypes = { change: 'change', product: 'product' } as const;
 export const quizIssueCodes = {
   duplicateId: 'duplicate_id',
   unknownAnswer: 'unknown_answer',
@@ -71,7 +71,7 @@ export const quizSchema = z.strictObject({
   type: z.enum(assessmentTypes),
   title: text,
   scope: z.array(text).min(1),
-  comparison: prComparisonSchema.optional(),
+  comparison: changeComparisonSchema.optional(),
   selectionGroups: z.array(z.array(identifier).min(1)).min(1).optional(),
   selectionSize: questionCountSchema.optional(),
   selectionFormat: questionFormatSchema.optional(),

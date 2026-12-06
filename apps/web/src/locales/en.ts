@@ -89,8 +89,8 @@ export const messages = {
       [quizLoadErrorCodes.invalidResponse]: 'The assessment data is invalid. Ask your agent to validate it and restart the quiz.',
     } satisfies Record<QuizLoadErrorCode, string>,
   },
-  prComparison: {
-    label: 'PR comparison', target: 'Target', baseline: 'Baseline commit',
+  changeComparison: {
+    label: 'Change comparison', target: 'Target', baseline: 'Baseline commit',
     uncommitted: 'Uncommitted changes',
     included: 'Included (staged, unstaged, and untracked files)',
     none: 'None at preparation',
@@ -132,7 +132,7 @@ export const messages = {
   assessment: {
     label: 'Quiz session',
     emptyTitle: 'No assessment loaded',
-    emptyDescription: 'Ask your agent to launch a PR quiz or product quiz. Your assessment will open in this workspace.',
+    emptyDescription: 'Ask your agent to launch a change quiz or product quiz. Your assessment will open in this workspace.',
     recovery: {
       eyebrow: 'Back to understanding',
       title: 'Let’s reconnect your quiz.',

@@ -4,8 +4,8 @@ Required top-level fields:
 
 - `schemaVersion`: `1` for MCQ-only; `2` when any question is written.
 - `id`: nonempty letters/numbers/underscores/hyphens; the runtime replaces this with
-  a unique session ID when serving a PR quiz.
-- `type`: `"pr"` for this skill.
+  a unique session ID when serving a change quiz.
+- `type`: `"change"` for this skill.
 - `title`: short assessment title.
 - `scope`: nonempty array of scope descriptions.
 - `questions`: nonempty array. MCQs have:
@@ -23,7 +23,7 @@ Required top-level fields:
 
 Objects reject unknown fields. Do not author `comparison`: the runtime supplies
 verified target, baseline, HEAD, changed-file inventory, and working-tree inclusion.
-Keep answer data out of the prompt text. Use `--validate-pr` as the authoritative
+Keep answer data out of the prompt text. Use `--validate-change` as the authoritative
 structural check, then inspect reported paths such as `questions.0.correctOptionIds`.
 
 For written question fields and evaluation criteria, read
