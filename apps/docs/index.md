@@ -48,6 +48,6 @@ See how a product quiz gets from code to your browser.
 
 [Try the two-question quiz →](/guide/quizzes#try-a-quiz)
 
-## Working on a branch?
+## Understand your changes before review
 
 Use [change-explainer](/skills/change-explainer) to walk through the changes, or [change-quiz](/skills/change-quiz) to check your understanding before review. Committed and uncommitted work can both be included. You do not need an open pull request.
