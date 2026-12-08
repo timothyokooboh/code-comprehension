@@ -24,14 +24,6 @@ features:
     link: /guide/how-it-works
 ---
 
-## Watch it, then try it
-
-See how a product quiz gets from code to your browser.
-
-<ProductDemo kind="explainer" />
-
-[Try the two-question quiz →](/guide/quizzes#try-a-quiz)
-
 ## Start with a question about your code
 
 Install from the project you want to understand:
@@ -47,6 +39,14 @@ Use product-explainer to explain how authentication works in this project.
 ```
 
 Your agent reads the implementation, prepares the explanation, and opens it in your browser. [See the requirements and first-run steps →](/guide/quick-start)
+
+## Watch it, then try it
+
+See how a product quiz gets from code to your browser.
+
+<ProductDemo kind="explainer" />
+
+[Try the two-question quiz →](/guide/quizzes#try-a-quiz)
 
 ## Working on a branch?
 
