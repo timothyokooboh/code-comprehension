@@ -10,8 +10,7 @@ stores, and presents them without calling a model. Keep scope selection and feed
 in this chat; the browser is for answering and reviewing the assessment.
 
 For any mixed/written or reconnect request, read the shared
-[written review workflow](../change-quiz/references/written-review.md); if that sibling
-is absent, read skills/change-quiz/references/written-review.md from the runtime checkout.
+[written review workflow](references/written-review.md).
 Reconnect resumes the existing session before scope selection.
 
 For every fresh request, resolve the format from that request. If unspecified, ask
@@ -27,8 +26,7 @@ unless the engineer requests a change. After selecting mixed or written, read th
 shared written review workflow above before proceeding.
 
 For a challenge or scope/difficulty refinement of an active quiz, read the shared
-[revision workflow](../change-quiz/references/revisions.md). If that sibling is not installed,
-read `skills/change-quiz/references/revisions.md` from the runtime checkout resolved below.
+[revision workflow](references/revisions.md).
 Follow it before creating a new assessment: it resolves displayed numbers against the
 actual current draw and validates replacements while preserving the working attempt.
 
@@ -112,9 +110,7 @@ conflicts. Explicit refresh bypasses retention even if a prior review token exis
 ## 4. Generate and validate a bank
 
 Read [bank-format.md](references/bank-format.md) and the shared
-[generation guidance](../change-quiz/references/generation.md). If the sibling skill is not
-installed, read `skills/change-quiz/references/generation.md` from the runtime checkout
-located in step 1. Do not proceed without that guidance.
+[generation guidance](references/generation.md). Read both before authoring questions.
 
 Generate a bank of distinct behaviour-focused questions in the resolved format from current code, larger than one
 sitting when meaningful coverage supports it. The browser selects the configured or requested count

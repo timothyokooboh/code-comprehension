@@ -1,0 +1,37 @@
+<!-- Generated from docs/agents/runtime-bootstrap.md by scripts/sync-skill-references.mjs. -->
+
+# Resolve the runtime
+
+These skills target `@inspiretim_24/code-comprehension@0.1.0`.
+`RUNTIME` in the workflow means the following command prefix, not a literal executable:
+
+```sh
+npx --yes --package=@inspiretim_24/code-comprehension@0.1.0 code-comprehension
+```
+
+First check `node --version` and `npm --version`. Node must be at least 24.13.0.
+Git must be available for repository evidence. If prerequisites are missing or too
+old, explain what needs installing; do not modify the engineer's toolchain automatically.
+Run the prefix with `--help` and verify the workflow's required commands before
+preparing data. Use the same pinned version for launch, validation, review, and cleanup.
+
+npm obtains the runtime through its execution cache. Do not run npm install in the
+consuming project, add runtime dependencies to its manifest, or install Vue, Tailwind,
+UI SDK, or Motion Canvas there. The package contains the prebuilt browser UI.
+No npm login or API key is required to consume this public package.
+
+Run from the consuming project and pass its absolute path to commands accepting
+`--repo`. Resolve skill references relative to this installed skill, independently
+of that project. Quote paths and retain the full runtime prefix for later commands.
+Keep the launched process alive while the browser is in use; written reviews still
+require the agent's active waiting loop as described in written-review.md.
+
+If npm reports an unavailable package/version, stop and report the error: this may
+mean publication is pending. Do not claim the runtime is installed, substitute an
+unverified version, or clone/build the repository automatically. For network or
+permission failures, report the actionable cause and retry only after it is resolved.
+Respect host approval requirements for command execution.
+
+For maintainer testing only, when the engineer explicitly supplies a local executable
+or archive-installed runtime, use that executable after checking its help. Do not
+silently prefer a globally installed command of unknown version over the pinned package.

@@ -1,14 +1,7 @@
 # Runtime commands
 
-`RUNTIME` below means an already located executable, not a literal command.
-Use `code-comprehension` if installed and its `--help` lists the change options.
-For this pre-release repository, build the runtime in the code-comprehension checkout
-with `pnpm install` and `pnpm build`, then invoke
-`node /absolute/path/to/code-comprehension/packages/cli/dist/index.js`.
-Run the quiz against the consuming repository using `--repo`; do not build inside it.
-If the built runtime is unavailable, ask for its location or explain that the npm
-bootstrap/distribution is still tracked in ticket #11. Skill installation alone does
-not supply a runtime in this milestone.
+Read [runtime-bootstrap.md](runtime-bootstrap.md) to resolve the pinned npm runtime
+and verify prerequisites before using these commands.
 
 - `--prepare-change --repo PATH --target REF [--baseline REF]`: outputs JSON with
   `status: "prepared"`, `directory`, `diffPath`, `quizPath`, `explainerPath`, `snapshot`, and `comparison`, or

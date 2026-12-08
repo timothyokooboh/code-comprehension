@@ -1,11 +1,7 @@
 # Product explainer runtime
 
-Resolve an installed `code-comprehension` whose help lists `--product-explainer`.
-For this pre-release checkout, build the code-comprehension runtime with `pnpm install`
-and `pnpm build`, then use Node with its absolute `packages/cli/dist/index.js` path.
-Do this in the runtime checkout, not the consuming project. If unavailable, ask for
-its location; npm bootstrap remains #11. Do not invent a published version or install
-Vue/Motion Canvas into the project being explained.
+Read [runtime-bootstrap.md](runtime-bootstrap.md) to resolve the pinned npm runtime
+and verify prerequisites before using these commands.
 
 Write a temporary scope-plan JSON file:
 

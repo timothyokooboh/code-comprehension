@@ -30,8 +30,7 @@ current attempt if generation or validation fails.
 
 ## 1. Locate the runtime and comparison
 
-Read [runtime.md](references/runtime.md) for the runtime commands and pre-release
-availability. Resolve the executable before creating any session. Do not install
+Read [runtime.md](references/runtime.md) for runtime commands and npm bootstrap instructions. Resolve the executable before creating any session. Do not install
 frontend dependencies into the consuming project or invent a published npm version.
 
 Read and follow [change-evidence.md](references/change-evidence.md) for consuming-repository

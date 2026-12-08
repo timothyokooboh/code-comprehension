@@ -1,3 +1,5 @@
+<!-- Generated from docs/agents/quiz-revisions.md by scripts/sync-skill-references.mjs. -->
+
 # Revise an active assessment through chat
 
 Use this workflow when the engineer challenges a question, asks for more useful
