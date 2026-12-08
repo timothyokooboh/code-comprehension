@@ -7,8 +7,8 @@ import { useDialogMotion } from './useDialogMotion';
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
   open: boolean; title: string; closeLabel: string; description?: string;
-  wide?: boolean; inset?: boolean; transitionName?: string;
-}>(), { inset: true });
+  wide?: boolean; inset?: boolean; transitionName?: string; animated?: boolean;
+}>(), { inset: true, animated: true });
 const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 const id = useId();
 const closeId = `${id}-close`;
@@ -20,12 +20,12 @@ async function updateOpen(value: boolean) {
 const { change } = useDialogMotion(updateOpen);
 function openDialog(event: MouseEvent) {
   trigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
-  void change(true, event);
+  void change(true, props.animated ? event : undefined);
 }
-function closeDialog(event?: MouseEvent) { void change(false, event); }
+function closeDialog(event?: MouseEvent) { void change(false, props.animated ? event : undefined); }
 function requested(next: boolean, details: { cancel(): void; event?: Event }) {
   details.cancel();
-  void change(next, details.event);
+  void change(next, props.animated ? details.event : undefined);
 }
 const triggerAttributes = computed(() => ({
   'aria-haspopup': 'dialog' as const, 'aria-controls': id, 'aria-expanded': props.open,

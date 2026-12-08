@@ -66,6 +66,9 @@ test('quiz code references expand with highlighted lines, escape code, and resto
       await expect(trigger).toBeFocused();
       repo.write('source.ts', 'changed source');
       await page.reload();
+      await page.evaluate(() => {
+        document.startViewTransition = () => { throw new Error('Code dialogs must not start a View Transition'); };
+      });
       await trigger.click();
       await expect(dialog).toContainText('export const retries = 3;');
       await page.getByRole('button', { name: 'Close code reference' }).click();
