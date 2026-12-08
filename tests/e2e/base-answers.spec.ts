@@ -20,3 +20,25 @@ test('shared fields connect labels, help and errors while preserving textarea li
     await expect(answer).not.toBeEditable();
   } finally { await app.stop(); }
 });
+
+test('checkbox marks stay centered before and after submission', async ({ page }) => {
+  const app = await launchCli(['--quiz', resolve('tests/fixtures/quiz.json')]);
+  try {
+    await page.goto(app.url);
+    await page.getByRole('radio').first().check();
+    const checkbox = page.getByRole('checkbox').first();
+    await checkbox.check();
+    for (const submitted of [false, true]) {
+      if (submitted) await page.getByRole('button', { name: 'Submit answers' }).click();
+      const mark = checkbox.locator('svg');
+      await expect(mark).toBeVisible();
+      const box = await checkbox.boundingBox();
+      const icon = await mark.boundingBox();
+      expect(box).not.toBeNull();
+      expect(icon).not.toBeNull();
+      expect(Math.abs(icon!.x + icon!.width / 2 - box!.x - box!.width / 2)).toBeLessThan(0.5);
+      expect(Math.abs(icon!.y + icon!.height / 2 - box!.y - box!.height / 2)).toBeLessThan(0.5);
+      if (submitted) await expect(checkbox).toBeDisabled();
+    }
+  } finally { await app.stop(); }
+});
