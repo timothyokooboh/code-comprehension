@@ -1,3 +1,5 @@
+<!-- Generated from docs/agents/quiz-written-review.md by scripts/sync-skill-references.mjs. -->
+
 # Automatic written review
 
 Read before launching any mixed or written-only quiz, or reconnecting to a written

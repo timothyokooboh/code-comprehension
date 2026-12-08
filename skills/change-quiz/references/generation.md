@@ -1,3 +1,5 @@
+<!-- Generated from docs/agents/quiz-generation.md by scripts/sync-skill-references.mjs. -->
+
 # Shared question-generation guidance
 
 This guidance applies to change and product assessment content. A change quiz asks what

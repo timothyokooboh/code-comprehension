@@ -1,6 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const references = [
+  { source: 'runtime-bootstrap', name: 'runtime-bootstrap', skills: ['change-quiz', 'change-explainer', 'product-quiz', 'product-explainer'] },
+  ...['generation', 'revisions', 'written-review'].map(name => ({ source: `quiz-${name}`, name, skills: ['change-quiz', 'product-quiz'] })),
   { source: 'change-evidence', name: 'change-evidence', skills: ['change-quiz', 'change-explainer'] },
   { source: 'product-scopes', name: 'product-scopes', skills: ['product-quiz', 'product-explainer'] },
   { source: 'architecture-evidence', name: 'architecture-evidence', skills: ['product-quiz', 'product-explainer'] },

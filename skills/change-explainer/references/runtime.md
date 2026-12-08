@@ -1,13 +1,7 @@
 # Runtime
 
-`RUNTIME` means a resolved executable. Use an installed `code-comprehension` only
-when its `--help` lists `--change-explainer` and `--validate-change-explainer`.
-For this pre-release source checkout, build in the code-comprehension repository with
-`pnpm install` and `pnpm build`, then invoke its absolute `packages/cli/dist/index.js`
-with Node. Use `--repo` to target the consuming project; install no Vue, Motion Canvas,
-or other dependencies there. A global skill location is not the consuming project.
-If no compatible runtime is available, request its location or explain the remaining
-npm distribution work (#11); never invent a published version.
+Read [runtime-bootstrap.md](runtime-bootstrap.md) to resolve the pinned npm runtime
+and verify prerequisites before using these commands.
 
 - `--prepare-change --repo PATH --target REF [--baseline REF]`: returns `prepared` with
   `directory`, `diffPath`, `explainerPath`, `comparison`, `snapshot`, or `no_changes`.

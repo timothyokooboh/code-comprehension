@@ -180,3 +180,20 @@ Use `/change-quiz` and `/change-explainer` to understand changes against a base,
 including committed and uncommitted work. An open pull request is not required.
 Runtime flags and data identifiers also use `change`. This pre-release rename has
 no legacy aliases: regenerate older change assessments and prepared sessions.
+
+## Runtime for installed skills
+
+The skills resolve `@inspiretim_24/code-comprehension@0.1.0` through npm:
+
+```sh
+npx --yes --package=@inspiretim_24/code-comprehension@0.1.0 code-comprehension --help
+```
+
+This command becomes available after version 0.1.0 is published. Node 24.13.0+
+and npm are required; Git is needed for source evidence. The runtime includes the
+compiled browser UI and is executed from npm’s cache rather than installed into the
+consuming project. Each skill bundles its own required guidance.
+
+The canonical bootstrap instructions live in `docs/agents/runtime-bootstrap.md`.
+After updating a pinned release or shared quiz guidance, run
+`pnpm sync:skill-references` to refresh the installed-skill copies.

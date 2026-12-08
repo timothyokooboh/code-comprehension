@@ -1,11 +1,7 @@
 # Product runtime
 
-This pre-release workflow requires the built runtime from a code-comprehension
-checkout. Build there with `pnpm install` and `pnpm build`, then use
-`node /absolute/path/to/code-comprehension/packages/cli/dist/index.js` as RUNTIME.
-An installed `code-comprehension` executable is also usable if its help lists the
-product commands. Do not invent an npm release or install UI dependencies into the
-consuming project. Published bootstrap is tracked in #11.
+Read [runtime-bootstrap.md](runtime-bootstrap.md) to resolve the pinned npm runtime
+and verify prerequisites before using these commands.
 
 Quote paths and identifiers. Use one action per invocation:
 
