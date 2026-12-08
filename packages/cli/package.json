@@ -1,9 +1,21 @@
 {
-  "name": "@code-comprehension/cli",
+  "name": "@inspiretim_24/code-comprehension",
   "version": "0.1.0",
-  "private": true,
-  "description": "Local code comprehension quiz runtime",
+  "license": "MIT",
+  "description": "Local runtime for code-grounded quizzes and visual explainers",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/timothyokooboh/code-comprehension.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/timothyokooboh/code-comprehension#readme",
+  "bugs": {
+    "url": "https://github.com/timothyokooboh/code-comprehension/issues"
+  },
   "bin": {
     "code-comprehension": "dist/index.js"
   },
