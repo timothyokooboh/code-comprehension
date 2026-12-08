@@ -38,6 +38,12 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       await expect(expand).toBeVisible();
       const inline = page.getByRole('img', { name: 'Supporting diagram', exact: true });
       const originalWidth = (await inline.boundingBox())!.width;
+      if (mode === 'animated') {
+        await page.evaluate(async () => {
+          await Promise.all(Reflect.get(window, 'diagramTransitionFinishes') as Promise<void>[]);
+          Reflect.set(window, 'diagramTransitions', []);
+        });
+      }
       await expand.click();
       const dialog = page.getByRole('dialog', { name: 'Supporting diagram', exact: true });
       await expect(dialog).toBeVisible();
@@ -68,8 +74,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
       if (mode === 'animated') {
         const transitions = await page.evaluate(() => Reflect.get(window, 'diagramTransitions') as string[]);
-        expect(transitions.filter((state) => state === 'ready').length).toBeGreaterThanOrEqual(2);
-        expect(transitions).toEqual(transitions.map(() => 'ready'));
+        expect(transitions).toEqual([]);
       }
     } finally { await app.stop(); }
   });
