@@ -6,6 +6,10 @@ Learn how the current system works through a silent animated walkthrough and a s
 Use product-explainer to explain how checkout and payment processing work together.
 ```
 
+## See a walkthrough
+
+<ProductDemo kind="explainer" />
+
 ## Choose what to learn
 
 Name one module, several modules, or **general system architecture**. Without a scope, the agent asks you to choose. Each fresh request gets its own scope; it does not inherit your last selection.

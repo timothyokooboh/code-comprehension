@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-product-demo-v1",
+  "type": "product",
+  "title": "Try Code Comprehension",
+  "scope": [
+    "Product quiz behaviour"
+  ],
+  "questions": [
+    {
+      "id": "runtime",
+      "type": "single",
+      "prompt": "The runtime accepts a generated quiz. What does that tell you about its answers?",
+      "options": [
+        {
+          "id": "structure",
+          "text": "The data fits the contract. The answers still need to be checked against the code."
+        },
+        {
+          "id": "tests",
+          "text": "The referenced tests have run and confirmed the answers."
+        },
+        {
+          "id": "review",
+          "text": "The runtime has asked a second model to verify the answers."
+        }
+      ],
+      "correctOptionIds": [
+        "structure"
+      ],
+      "explanation": {
+        "concise": "Structural validation checks the data, not whether its claims are true.",
+        "detailed": "The agent checks answers against source evidence. The runtime can reject a malformed question, but a well-formed question can still contain a factual mistake. Open its code references when a claim seems wrong."
+      },
+      "references": [
+        {
+          "path": "skills/product-quiz/SKILL.md",
+          "line": 112,
+          "endLine": 124
+        },
+        {
+          "path": "packages/quiz-contract/src/quiz.ts",
+          "line": 38,
+          "endLine": 53
+        }
+      ]
+    },
+    {
+      "id": "retake",
+      "type": "multiple",
+      "prompt": "You finish a product quiz and click Retake. Which behaviours should you expect?",
+      "options": [
+        {
+          "id": "fresh",
+          "text": "The next draw prioritises questions outside the previous draw, when available."
+        },
+        {
+          "id": "bank",
+          "text": "The saved question bank stays available for reuse."
+        },
+        {
+          "id": "agent",
+          "text": "The agent must generate a completely new bank before the retake opens."
+        }
+      ],
+      "correctOptionIds": [
+        "fresh",
+        "bank"
+      ],
+      "explanation": {
+        "concise": "Retakes draw from the existing bank and prefer questions you did not just see.",
+        "detailed": "A retake starts a new attempt without deleting the reusable bank. A small bank can repeat questions. Asking the agent to refresh the bank is a separate action."
+      },
+      "references": [
+        {
+          "path": "skills/product-quiz/SKILL.md",
+          "line": 147,
+          "endLine": 165
+        },
+        {
+          "path": "packages/quiz-contract/src/selection.ts",
+          "line": 20,
+          "endLine": 26
+        }
+      ]
+    }
+  ],
+  "codeEvidence": [
+    {
+      "key": "[\"skills/product-quiz/SKILL.md\",112,124]",
+      "status": "available",
+      "capturedAt": "2026-12-08T20:47:55.770916Z",
+      "commit": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+      "startLine": 112,
+      "lines": [
+        "Read [bank-format.md](references/bank-format.md) and the shared",
+        "[generation guidance](references/generation.md). Read both before authoring questions.",
+        "",
+        "Generate a bank of distinct behaviour-focused questions in the resolved format from current code, larger than one",
+        "sitting when meaningful coverage supports it. The browser selects the configured or requested count",
+        "per sitting (10 by default); for a broad architecture scope aim for roughly 16\u201324 useful questions.",
+        "Smaller scopes may warrant fewer. Do not pad the bank with repetitive questions,",
+        "filename recall, or unsupported scenarios merely to meet a count. Write the",
+        "bank JSON to an OS temporary file, not directly into the managed cache. Attach code",
+        "references and inspect each answer key against its evidence. Concise explanations",
+        "state the answer and key reason; detailed explanations add useful causal context,",
+        "usually 2\u20134 sentences. Review representative pairs for added context and brevity;",
+        "validation cannot prove their truth or quality."
+      ],
+      "githubUrl": "https://github.com/timothyokooboh/code-comprehension/blob/7e6042dbad86b7fcd63fd07d04566836720dfba7/skills/product-quiz/SKILL.md#L112-L124"
+    },
+    {
+      "key": "[\"packages/quiz-contract/src/quiz.ts\",38,53]",
+      "status": "available",
+      "capturedAt": "2026-12-08T20:47:55.770916Z",
+      "commit": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+      "startLine": 38,
+      "lines": [
+        "  const optionIds = question.options.map((option) => option.id);",
+        "  if (new Set(optionIds).size !== optionIds.length) {",
+        "    context.addIssue({ code: 'custom', path: ['options'], params: { reason: quizIssueCodes.duplicateId } });",
+        "  }",
+        "  if (new Set(question.correctOptionIds).size !== question.correctOptionIds.length) {",
+        "    context.addIssue({ code: 'custom', path: ['correctOptionIds'], params: { reason: quizIssueCodes.duplicateId } });",
+        "  }",
+        "  if (question.correctOptionIds.some((id) => !optionIds.includes(id))) {",
+        "    context.addIssue({ code: 'custom', path: ['correctOptionIds'], params: { reason: quizIssueCodes.unknownAnswer } });",
+        "  }",
+        "  const validCount = question.type === questionTypes.single",
+        "    ? question.correctOptionIds.length === 1",
+        "    : question.correctOptionIds.length >= minimumMultipleAnswers;",
+        "  if (!validCount) {",
+        "    context.addIssue({ code: 'custom', path: ['correctOptionIds'], params: { reason: quizIssueCodes.answerCount } });",
+        "  }"
+      ],
+      "githubUrl": "https://github.com/timothyokooboh/code-comprehension/blob/7e6042dbad86b7fcd63fd07d04566836720dfba7/packages/quiz-contract/src/quiz.ts#L38-L53"
+    },
+    {
+      "key": "[\"skills/product-quiz/SKILL.md\",147,165]",
+      "status": "available",
+      "capturedAt": "2026-12-08T20:47:55.770916Z",
+      "commit": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+      "startLine": 147,
+      "lines": [
+        "Once launched, the session uses its captured bank; it does not watch code or mutate",
+        "questions underneath the engineer. Retakes select and shuffle a fresh subset, prioritising",
+        "questions outside the previous subset. The resolved count is a strict upper bound:",
+        "module coverage never increases it. Retakes keep that count, and small banks repeat",
+        "their available questions.",
+        "Reload restores the active subset and answers, not a new draw. No topic history is kept. Browser",
+        "reload persistence uses the existing local-storage attempt mechanism, not bank data.",
+        "",
+        "Use the shared revision workflow above for feedback on an active assessment. A perfect",
+        "score is practice feedback, not proof of production readiness.",
+        "",
+        "For a sitting with written questions, immediately follow the shared automatic review",
+        "workflow: capture the private session path, wait in the active turn, inspect code,",
+        "deliver validated feedback, and continue waiting. The engineer submits once in the",
+        "browser; chat is only the reconnect escape hatch. Written feedback is qualitative.",
+        "Mixed and written retakes create a new attempt while preserving the requested format,",
+        "count, and scopes. Keep waiting after each delivered review so the next submission",
+        "arrives automatically. Retakes prioritise fresh questions where available; small",
+        "banks repeat questions. A retake does not regenerate or delete reusable banks."
+      ],
+      "githubUrl": "https://github.com/timothyokooboh/code-comprehension/blob/7e6042dbad86b7fcd63fd07d04566836720dfba7/skills/product-quiz/SKILL.md#L147-L165"
+    },
+    {
+      "key": "[\"packages/quiz-contract/src/selection.ts\",20,26]",
+      "status": "available",
+      "capturedAt": "2026-12-08T20:47:55.770916Z",
+      "commit": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+      "startLine": 20,
+      "lines": [
+        "export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = []): Question[] {",
+        "  if (quiz.type !== assessmentTypes.product || quiz.selectionSize === undefined) return [...quiz.questions];",
+        "  const count = assessmentQuestionCount(quiz);",
+        "  const previous = new Set(previousIds);",
+        "  const fresh = shuffle(quiz.questions.filter(({ id }) => !previous.has(id)));",
+        "  const repeated = shuffle(quiz.questions.filter(({ id }) => previous.has(id)));",
+        "  const priority = [...fresh, ...repeated];"
+      ],
+      "githubUrl": "https://github.com/timothyokooboh/code-comprehension/blob/7e6042dbad86b7fcd63fd07d04566836720dfba7/packages/quiz-contract/src/selection.ts#L20-L26"
+    }
+  ]
+}

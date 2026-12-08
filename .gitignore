@@ -11,3 +11,6 @@ test-results/
 
 # VitePress development cache
 apps/docs/.vitepress/cache/
+
+# Built documentation demos
+apps/docs/public/demos/

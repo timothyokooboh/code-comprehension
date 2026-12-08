@@ -8,6 +8,12 @@ Choose the format that suits what you want to practise.
 | Written | Explain your reasoning in your own words. | Your active agent reviews it against the code. |
 | Mixed | Answer both kinds in one sitting. | MCQs are scored while written review runs. |
 
+## Try a quiz
+
+These questions are about Code Comprehension itself. Choose an answer for each, then submit to see why it is correct or incorrect.
+
+<ProductDemo kind="quiz" />
+
 ## Answer in your own words
 
 Written answers are about your reasoning. A short, accurate explanation is useful; polished grammar is not required. In supported browsers, the microphone lets you dictate, then edit the transcript before submitting.

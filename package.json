@@ -18,7 +18,8 @@
     "sync:skill-references": "node scripts/sync-skill-references.mjs",
     "docs:dev": "pnpm --filter @code-comprehension/docs dev",
     "docs:build": "pnpm --filter @code-comprehension/docs build",
-    "docs:preview": "pnpm --filter @code-comprehension/docs preview"
+    "docs:preview": "pnpm --filter @code-comprehension/docs preview",
+    "docs:test": "pnpm docs:build && playwright test --config playwright.docs.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

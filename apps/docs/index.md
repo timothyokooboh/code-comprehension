@@ -24,6 +24,14 @@ features:
     link: /guide/how-it-works
 ---
 
+## Watch it, then try it
+
+See how a product quiz gets from code to your browser.
+
+<ProductDemo kind="explainer" />
+
+[Try the two-question quiz →](/guide/quizzes#try-a-quiz)
+
 ## Start with a question about your code
 
 Install from the project you want to understand:

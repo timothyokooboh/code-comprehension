@@ -6,6 +6,7 @@ Run from the repository root:
 pnpm docs:dev
 pnpm docs:build
 pnpm docs:preview
+pnpm docs:test
 ```
 
 The static site builds into `apps/docs/.vitepress/dist`. It is separate from the
@@ -15,7 +16,11 @@ subpath deployment, set `DOCS_BASE=/code-comprehension/` when building.
 Public pages live in `guide/`, `skills/`, and `index.md`. Shared navigation and
 site metadata live in `.vitepress/copy.ts`; Markdown owns page content and diagram
 labels. The default VitePress theme owns standard controls, search, and light/dark
-switching. There are no custom interactive controls.
+switching. Demo embeds load a separate static build of the production quiz and explainer
+components from `apps/web/demos`. The docs dev/build commands rebuild those assets.
+Demo copy lives in `.vitepress/demo-copy.ts`; sample content lives in the demo JSON
+files. Update captured snippets and commit links when changing that content.
+The fixed MCQ demo makes no runtime API calls; it does not offer written review.
 
 When editing copy, apply `docs/agents/editorial-pass.md` and check claims against
 the relevant skill and implementation. Keep prompts executable, preserve limits

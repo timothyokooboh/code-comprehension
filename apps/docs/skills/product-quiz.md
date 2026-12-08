@@ -6,6 +6,10 @@ Practise explaining how your codebase behaves: what happens next, why a failure 
 Use product-quiz to quiz me on payments and checkout with 5 mixed questions.
 ```
 
+## Try it first
+
+<ProductDemo kind="quiz" />
+
 ## Pick a scope and format
 
 Choose one or more modules, or **general system architecture** on its own. Architecture questions focus on how the system fits together.

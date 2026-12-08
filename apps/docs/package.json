@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
+    "dev": "pnpm --filter @code-comprehension/web build:demos && vitepress dev",
+    "build": "pnpm --filter @code-comprehension/web build:demos && vitepress build",
     "preview": "vitepress preview"
   },
   "devDependencies": {
