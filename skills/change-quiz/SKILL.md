@@ -59,6 +59,11 @@ product setup questions. Inspect each answer key and explanation against its cit
 code before proceeding. The concise and detailed explanations must teach different
 levels of context, not repeat the same sentence.
 
+Before final validation, read and apply the [editorial pass](references/editorial-pass.md)
+to newly generated or revised content. Recheck meaning against the code evidence
+and preserve assessment correctness and presentation limits. Reapply it to prose
+changed during repairs; output only the final structured content.
+
 ## 3. Validate and repair
 
 Run `RUNTIME --validate-change SESSION`. Field-specific errors are primarily for the agent:

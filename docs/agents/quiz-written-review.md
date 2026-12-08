@@ -1,5 +1,9 @@
 # Automatic written review
 
+Before submitting newly authored revisions or review feedback, apply the
+[editorial pass](editorial-pass.md). Preserve evidence, answer correctness, review
+verdicts, and submission identity; then run the existing validation/delivery command.
+
 Read before launching any mixed or written-only quiz, or reconnecting to a written
 quiz. Use the located runtime from the invoking skill. No model SDK, API key, new
 account or MCP installation is needed. The existing agent performs review.
