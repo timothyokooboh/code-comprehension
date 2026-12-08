@@ -43,8 +43,9 @@ Use change-explainer to explain this branch's changes against origin/main.
 Use change-quiz to test my understanding of this branch's changes against origin/main.
 ```
 
-Replace `origin/main` with your intended base. Change workflows need a nonempty
-comparison; an open pull request is not required. You can use explainers and quizzes
+If your branch targets a different base, such as `origin/develop`, use that instead
+of `origin/main`. Change workflows need a nonempty comparison; an open pull request
+is not required. You can use explainers and quizzes
 independently, in whichever order helps you.
 
 ## Requirements
@@ -54,8 +55,6 @@ independently, in whichever order helps you.
 - A coding agent that can read skills, inspect files, and run local commands.
 - A browser and internet access for the initial package downloads.
 
-The workflows have been manually tested with Codex and Claude Code across projects
-and laptops. Other agents need the same file and command-execution capabilities.
 No additional model API key is required by this runtime; your coding agent keeps
 its own account and usage requirements.
 
