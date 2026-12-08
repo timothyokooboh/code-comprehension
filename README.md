@@ -197,3 +197,9 @@ consuming project. Each skill bundles its own required guidance.
 The canonical bootstrap instructions live in `docs/agents/runtime-bootstrap.md`.
 After updating a pinned release or shared quiz guidance, run
 `pnpm sync:skill-references` to refresh the installed-skill copies.
+
+## Documentation site
+
+The VitePress site lives in [`apps/docs`](apps/docs/README.md). Run `pnpm docs:dev`
+for a local preview or `pnpm docs:build` to generate the static site. The docs build
+is separate from the runtime archive.

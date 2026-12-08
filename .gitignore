@@ -8,3 +8,6 @@ test-results/
 # code-comprehension managed cache
 /.comprehension/cache/
 # end code-comprehension managed cache
+
+# VitePress development cache
+apps/docs/.vitepress/cache/
