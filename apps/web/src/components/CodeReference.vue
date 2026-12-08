@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BaseButton, BaseDialog } from '@code-comprehension/ui-lib';
-import { computed, useId, ref } from 'vue';
+import { computed, ref } from 'vue';
 import {
   evidenceKey,
   evidenceStates,
@@ -27,7 +27,6 @@ const location = computed(() =>
     props.reference.endLine,
   ),
 );
-const id = useId();
 const expanded = ref(false);
 const highlighted = useHighlightedCode(
   () => props.reference.path,
@@ -53,7 +52,7 @@ const lines = computed(() =>
 );
 </script>
 <template>
-  <BaseDialog v-model:open="expanded" :title="location" :close-label="copy.close" :inset="false" :transition-name="`code-reference-${id}`">
+  <BaseDialog v-model:open="expanded" :title="location" :close-label="copy.close" :inset="false" :animated="false">
     <template #eyebrow><p class="eyebrow">{{ copy.title }}</p></template>
     <template #title><code>{{ location }}</code></template>
     <template #trigger="{ attributes }">
