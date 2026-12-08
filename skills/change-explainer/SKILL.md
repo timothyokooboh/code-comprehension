@@ -37,6 +37,11 @@ observed behaviour, documented intent, inference, tests present, and tests actua
 run. Mention gaps, assumptions, or follow-ups only when supported. The text companion
 must stand alone and complement the silent walkthrough.
 
+Before final validation, read and apply the [editorial pass](references/editorial-pass.md)
+to newly generated or revised content. Recheck meaning against the code evidence
+and preserve assessment correctness and presentation limits. Reapply it to prose
+changed during repairs; output only the final structured content.
+
 ## 3. Validate and repair
 
 Run `RUNTIME --validate-change-explainer SESSION`. Repair field-specific data errors in

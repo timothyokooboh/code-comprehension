@@ -1,5 +1,9 @@
 # Revise an active assessment through chat
 
+Before submitting newly authored revisions or review feedback, apply the
+[editorial pass](editorial-pass.md). Preserve evidence, answer correctness, review
+verdicts, and submission identity; then run the existing validation/delivery command.
+
 Use this workflow when the engineer challenges a question, asks for more useful
 explanations, or refines scope/difficulty in an already running quiz. Resolve RUNTIME
 using the invoking skill's runtime reference. Keep the existing server running.

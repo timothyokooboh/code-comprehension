@@ -123,6 +123,11 @@ state the answer and key reason; detailed explanations add useful causal context
 usually 2–4 sentences. Review representative pairs for added context and brevity;
 validation cannot prove their truth or quality.
 
+Before final validation, read and apply the [editorial pass](references/editorial-pass.md)
+to newly generated or revised content. Recheck meaning against the code evidence
+and preserve assessment correctness and presentation limits. Reapply it to prose
+changed during repairs; output only the final structured content.
+
 Run `RUNTIME --validate-product INPUT`. Repair field-specific errors internally and
 retry at most twice after the first failure. On unresolved errors, explain the problem,
 remove the temporary input, and stop without replacing an existing bank or launching.

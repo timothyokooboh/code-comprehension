@@ -56,6 +56,11 @@ must stand alone; add diagrams where they clarify supported relationships. Cite 
 files in the prepared inventory and check every explanation against them. Schema
 validation cannot prove truth, architecture quality, or completeness.
 
+Before final validation, read and apply the [editorial pass](references/editorial-pass.md)
+to newly generated or revised content. Recheck meaning against the code evidence
+and preserve assessment correctness and presentation limits. Reapply it to prose
+changed during repairs; output only the final structured content.
+
 ## 4. Validate, repair, and launch
 
 Run `RUNTIME --validate-product-explainer SESSION`. Repair field-specific content
