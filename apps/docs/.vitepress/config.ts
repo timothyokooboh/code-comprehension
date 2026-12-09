@@ -24,6 +24,7 @@ export default defineConfig({
       { text: copy.use, items: [
         { text: copy.quizzes, link: '/guide/quizzes' },
         { text: copy.config, link: '/guide/configuration' },
+        { text: copy.updates, link: '/guide/updating' },
         { text: copy.help, link: '/guide/troubleshooting' },
       ] },
     ],
