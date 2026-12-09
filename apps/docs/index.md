@@ -49,7 +49,7 @@ $change-explainer
 ```
 :::
 
-Ask naturally
+Or ask naturally
 
 ```sh
 Use the change-explainer skill to explain this branch against origin/main.
@@ -74,7 +74,7 @@ $change-quiz
 ```
 :::
 
-Ask naturally
+Or ask naturally
 
 ```sh
 Use the change-quiz skill to quiz me on this branch against origin/main.
@@ -99,7 +99,7 @@ $product-explainer
 ```
 :::
 
-Ask naturally
+Or ask naturally
 
 ```sh
 Use the product-explainer skill to teach me about the product.
@@ -124,7 +124,7 @@ $product-quiz
 ```
 :::
 
-Ask naturally
+Or ask naturally
 
 ```sh
 Use the product-quiz skill to test my understanding of the product.
