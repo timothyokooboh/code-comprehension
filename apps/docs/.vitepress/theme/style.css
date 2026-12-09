@@ -34,3 +34,34 @@
   .learning-flow { flex-direction: column; }
   .flow-arrow { transform: rotate(90deg); }
 }
+
+/* Homepage accents share the docs brand and adapt to both theme modes. */
+.vp-doc .skill-name {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent);
+  border-radius: 8px;
+  padding: .15em .4em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.quiz-guidance {
+  margin: 32px 0;
+  padding: 24px 28px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 30%, var(--vp-c-divider));
+  border-left: 4px solid var(--vp-c-brand-1);
+  border-radius: 14px;
+  background: linear-gradient(115deg, var(--vp-c-brand-soft), color-mix(in srgb, var(--vp-c-brand-soft) 35%, var(--vp-c-bg-soft)));
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
+}
+.quiz-guidance-label {
+  display: inline-block;
+  color: var(--vp-c-brand-1);
+  font-size: 16px;
+  font-weight: 650;
+}
+.vp-doc .quiz-guidance p { margin: 10px 0 0; color: var(--vp-c-text-1); }
+.vp-doc .quiz-guidance a { white-space: nowrap; font-weight: 650; }
+@media (max-width: 640px) {
+  .quiz-guidance { padding: 20px; }
+}

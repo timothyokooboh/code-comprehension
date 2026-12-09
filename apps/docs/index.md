@@ -34,7 +34,7 @@ npx skills add timothyokooboh/code-comprehension
 
 4 code comprehension skills
 
-### change-explainer skill
+### <span class="skill-name">change-explainer</span> skill
 
 Understand your changes before a PR, including committed and uncommitted work. [More →](/skills/change-explainer)
 
@@ -59,7 +59,7 @@ Use the change-explainer skill to explain this branch against origin/main.
 Walk me through what changed on this branch compared with origin/main.
 ```
 
-### change-quiz skill
+### <span class="skill-name">change-quiz</span> skill
 
 Check your understanding of a change before opening a PR. [More →](/skills/change-quiz)
 
@@ -84,7 +84,7 @@ Use the change-quiz skill to quiz me on this branch against origin/main.
 Test my understanding of the changes I made before I open a PR.
 ```
 
-### product-explainer skill
+### <span class="skill-name">product-explainer</span> skill
 
 Learn how a module or the whole system works. [More →](/skills/product-explainer)
 
@@ -109,7 +109,7 @@ Use the product-explainer skill to teach me about the product.
 Explain how the auth module works.
 ```
 
-### product-quiz skill
+### <span class="skill-name">product-quiz</span> skill
 
 Test your understanding of one or more modules, or the system architecture. [More →](/skills/product-quiz)
 
@@ -134,9 +134,13 @@ Use the product-quiz skill to test my understanding of the product.
 Quiz me on authentication and payments with 5 mixed questions.
 ```
 
-::: info Taking a quiz
+<div class="quiz-guidance">
+
+<span class="quiz-guidance-label">Taking a quiz</span>
+
 Quizzes support multiple-choice questions, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
-:::
+
+</div>
 
 ## Watch it, then try it
 
