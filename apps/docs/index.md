@@ -30,7 +30,9 @@ features:
 npx skills add timothyokooboh/code-comprehension
 ```
 
-## 4 code comprehension skills
+## Usage
+
+4 code comprehension skills
 
 ### product-explainer skill
 
