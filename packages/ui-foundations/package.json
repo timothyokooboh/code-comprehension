@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./style.css": "./src/style.css"
+    "./style.css": "./src/style.css",
+    "./primitives.css": "./src/primitives.css"
   },
   "sideEffects": [
     "**/*.css"
