@@ -6,7 +6,11 @@ Open the project you want to understand in your coding agent.
 
 You need Node.js **24.13.0 or newer**.
 
-The first package downloads need internet access. Code Comprehension needs no additional model API key; your agent's account and usage requirements still apply.
+<div class="quiz-guidance">
+
+Code Comprehension needs no additional model API key; your agent's account and usage requirements still apply.
+
+</div>
 
 ## 2. Install the skills
 
