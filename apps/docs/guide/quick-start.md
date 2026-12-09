@@ -22,17 +22,50 @@ npx skills add timothyokooboh/code-comprehension
 
 ## 3. Ask for an explanation
 
-```text
-Use product-explainer to explain the general system architecture.
+Direct skill invocation
+
+::: code-group
+```sh [Codex]
+$product-explainer
+```
+```sh [Claude Code]
+/product-explainer
+```
+:::
+
+Or ask naturally
+
+```sh
+Use the product-explainer skill to explain the general system architecture.
+```
+
+```sh
+Explain how the system fits together.
 ```
 
 The agent reads your code and opens a browser walkthrough. Press Play, jump between chapters, or read **The essentials** alongside it. Click a code reference to inspect the supporting snippet.
 
 ## 4. Try a quiz
 
-```text
-Use product-quiz to test my understanding of the general system architecture
-with 5 multiple-choice questions.
+Direct skill invocation
+
+::: code-group
+```sh [Codex]
+$product-quiz
+```
+```sh [Claude Code]
+/product-quiz
+```
+:::
+
+Or ask naturally
+
+```sh
+Use the product-quiz skill to test my understanding of the general system architecture with 5 MCQs.
+```
+
+```sh
+Quiz me on how the system fits together with 5 MCQs.
 ```
 
 On your first product quiz, the agent asks whether generated question banks should be eligible for Git commits or kept local. Choose whichever fits your project.
