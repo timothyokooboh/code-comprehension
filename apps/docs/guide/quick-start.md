@@ -22,8 +22,6 @@ npx skills add timothyokooboh/code-comprehension
 
 Select your coding agent and all four skills. You can install them for this project or globally. Either way, they work with the project you ask the agent to inspect.
 
-The agent launches the npm runtime for you. You do not need to add it to your project's dependencies.
-
 ## 3. Ask for an explanation
 
 ```text
