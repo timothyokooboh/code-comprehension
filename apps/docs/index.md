@@ -141,11 +141,3 @@ Quiz me on authentication and payments with 5 mixed questions.
 Quizzes support multiple-choice questions, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
 
 </div>
-
-## Watch it, then try it
-
-See how a product quiz gets from code to your browser.
-
-<ProductDemo kind="explainer" />
-
-[Try the two-question quiz →](/guide/quizzes#try-a-quiz)

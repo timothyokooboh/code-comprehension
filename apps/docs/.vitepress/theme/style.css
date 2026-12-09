@@ -65,3 +65,16 @@
 @media (max-width: 640px) {
   .quiz-guidance { padding: 20px; }
 }
+
+/* The live walkthrough occupies the hero's media slot, after its copy on phones. */
+.VPHero.has-image .container { gap: 32px; }
+.VPHero.has-image .main { order: 1; width: 100%; }
+.VPHero.has-image .image { order: 2; margin: 0; width: 100%; }
+.VPHero.has-image .image-container { width: 100%; height: auto; transform: none; display: block; }
+.VPHero .image-bg { display: none; }
+@media (min-width: 960px) {
+  .VPHero.has-image .container { align-items: center; }
+  .VPHero.has-image .main { width: 44%; flex: 0 0 44%; }
+  .VPHero.has-image .image { flex: 1; min-width: 0; }
+  .VPHero.has-image .name, .VPHero.has-image .text { font-size: 44px; line-height: 1.15; }
+}
