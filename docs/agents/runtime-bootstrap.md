@@ -1,10 +1,10 @@
 # Resolve the runtime
 
-These skills target `@inspiretim_24/code-comprehension@0.1.0`.
+These skills target `@inspiretim_24/code-comprehension@0.1.2`.
 `RUNTIME` in the workflow means the following command prefix, not a literal executable:
 
 ```sh
-npx --yes --package=@inspiretim_24/code-comprehension@0.1.0 code-comprehension
+npx --yes --package=@inspiretim_24/code-comprehension@0.1.2 code-comprehension
 ```
 
 First check `node --version` and `npm --version`. Node must be at least 24.13.0.
