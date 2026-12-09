@@ -45,7 +45,8 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.quiz-guidance {
+.docs-banner,
+.vp-doc .custom-block {
   margin: 32px 0;
   padding: 24px 28px;
   border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 30%, var(--vp-c-divider));
@@ -54,16 +55,18 @@
   background: linear-gradient(115deg, var(--vp-c-brand-soft), color-mix(in srgb, var(--vp-c-brand-soft) 35%, var(--vp-c-bg-soft)));
   box-shadow: 0 6px 24px color-mix(in srgb, var(--vp-c-brand-1) 7%, transparent);
 }
-.quiz-guidance-label {
+.docs-banner-label,
+.vp-doc .custom-block-title {
   display: inline-block;
   color: var(--vp-c-brand-1);
   font-size: 16px;
   font-weight: 650;
 }
-.vp-doc .quiz-guidance p { margin: 10px 0 0; color: var(--vp-c-text-1); }
-.vp-doc .quiz-guidance a { white-space: nowrap; font-weight: 650; }
+.vp-doc .docs-banner p, .vp-doc .custom-block p:not(.custom-block-title) { margin: 10px 0 0; color: var(--vp-c-text-1); }
+.vp-doc .docs-banner a, .vp-doc .custom-block a { white-space: nowrap; font-weight: 650; }
 @media (max-width: 640px) {
-  .quiz-guidance { padding: 20px; }
+  .docs-banner,
+.vp-doc .custom-block { padding: 20px; }
 }
 
 /* The live walkthrough occupies the hero's media slot, after its copy on phones. */

@@ -134,9 +134,9 @@ Use the product-quiz skill to test my understanding of the product.
 Quiz me on authentication and payments with 5 mixed questions.
 ```
 
-<div class="quiz-guidance">
+<div class="docs-banner">
 
-<span class="quiz-guidance-label">Taking a quiz</span>
+<span class="docs-banner-label">Taking a quiz</span>
 
 Quizzes support MCQs, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
 

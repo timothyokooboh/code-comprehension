@@ -6,7 +6,7 @@ Open the project you want to understand in your coding agent.
 
 You need Node.js **24.13.0 or newer**.
 
-<div class="quiz-guidance">
+<div class="docs-banner">
 
 Code Comprehension needs no additional model API key; your agent's account and usage requirements still apply.
 
@@ -68,7 +68,7 @@ Use the product-quiz skill to test my understanding of the general system archit
 Quiz me on how the system fits together with 5 MCQs.
 ```
 
-On your first product quiz, the agent asks whether generated question banks should be eligible for Git commits or kept local. Choose whichever fits your project.
+On your first product quiz, the agent asks where to keep the generated questions: save them in Git so you can reuse them across machines and share them with your team, or keep them on this machine by adding the question folder to `.gitignore`. Nothing is committed automatically.
 
 For written responses, keep the agent actively waiting while you answer. [Learn how written review works →](/guide/quizzes)
 

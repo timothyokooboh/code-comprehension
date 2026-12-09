@@ -20,7 +20,7 @@ The agent updates `questionsPerSession` in `.comprehension/config.json`. You can
 
 ## Keep banks local or share them through Git
 
-On the first product quiz, choose whether generated banks should be eligible for Git commits or kept local. The preference applies to `.comprehension/cache/`. Configuration stays trackable. Nothing is committed automatically.
+On your first product quiz, choose whether to track the saved questions in Git or add their folder, `.comprehension/cache/`, to `.gitignore`. Tracking lets you share questions with your team and reuse them on another machine. Ignoring keeps them local. Configuration stays trackable, and nothing is committed automatically.
 
 A tracked bank can travel with your checkout to another machine or agent. Its source checks still apply. Different engineers can also generate different banks for the same codebase.
 
