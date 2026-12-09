@@ -7,7 +7,7 @@ defineProps<{ kind: 'quiz' | 'explainer'; hero?: boolean }>();
   <figure class="product-demo" :class="{ 'hero-demo': hero }">
     <iframe :src="withBase(`/demos/index.html?kind=${kind}`)" :title="demoCopy[kind].title"
       :class="kind" :loading="hero ? 'eager' : 'lazy'" allow="fullscreen" />
-    <figcaption>{{ demoCopy[kind].caption }} <a :href="withBase(`/demos/index.html?kind=${kind}`)" target="_blank" rel="noopener">{{ demoCopy.open }}</a></figcaption>
+    <figcaption>{{ demoCopy[kind].caption }} <a v-if="kind === 'quiz'" :href="withBase(`/demos/index.html?kind=${kind}`)" target="_blank" rel="noopener">{{ demoCopy.open }}</a></figcaption>
     <a v-if="hero" class="try-quiz" :href="withBase('/guide/quizzes#try-a-quiz')">{{ demoCopy.tryQuiz }}</a>
   </figure>
 </template>
