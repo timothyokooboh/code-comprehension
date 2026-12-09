@@ -77,11 +77,11 @@ async function submitReview() {
 </template>
 
 <style scoped>
-.quiz-workspace { display: grid; grid-template-columns: minmax(0, 1fr); }
-.workspace-content { width: 100%; max-width: 60rem; min-width: 0; margin-inline: auto; padding: 1.5rem; }
+.quiz-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 0 1.5rem 2rem; border-top: 1px solid var(--color-line); }
+.workspace-content { width: 100%; max-width: 60rem; min-width: 0; margin-inline: auto; padding-block: 1.5rem; }
 .workspace-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-line); }
 @media (min-width: 1024px) {
-  .quiz-workspace { grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 89px); }
-  .workspace-content { padding: 2rem clamp(1.5rem, 3vw, 4rem); }
+  .quiz-workspace { grid-template-columns: minmax(0, 1fr) 290px; gap: 2.5rem; margin-inline: 2.5rem; }
+  .workspace-content { grid-column: 1; grid-row: 1; }
 }
 </style>

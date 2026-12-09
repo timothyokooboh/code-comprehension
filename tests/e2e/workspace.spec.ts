@@ -38,6 +38,12 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
         await page.addInitScript(() => { Object.defineProperty(document, 'startViewTransition', { value: undefined }); });
       }
       await page.goto(app.url);
+      const content = page.locator('.workspace-content');
+      const sidebar = page.getByRole('complementary');
+      await expect(sidebar).toBeVisible();
+      const contentBox = await content.boundingBox();
+      const sidebarBox = await sidebar.boundingBox();
+      expect(sidebarBox!.x).toBeGreaterThan(contentBox!.x + contentBox!.width);
       const radios = page.getByRole('radio');
       await expect(radios.first()).toBeVisible();
       const first = await radios.first().boundingBox();

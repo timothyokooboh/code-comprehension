@@ -52,7 +52,9 @@ export const messages = {
   },
   app: {
     title: applicationName,
-    tagline: 'Local quiz workspace',
+    tagline: 'Local learning workspace',
+    quizHeading: 'Know how it works.',
+    quizIntroduction: 'Think through the behaviour. Then follow the evidence.',
     introduction: 'A space to understand your changes and the systems you build.',
   },
   connection: {

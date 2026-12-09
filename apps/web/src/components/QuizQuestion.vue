@@ -51,7 +51,7 @@ function select(optionId: string) {
 <template>
   <div tabindex="-1" class="question-row" :class="{ 'is-review': submitted }">
     <fieldset :style="{ viewTransitionName: `quiz-answers-${inputName}` }" class="min-w-0" :disabled="submitted || locked" :aria-describedby="`${inputName}-hint`">
-      <legend :id="`${inputName}-label`" class="mb-4 text-2xl font-medium leading-snug tracking-tight">{{ messages.quiz.question(number, question.prompt) }}</legend>
+      <legend :id="`${inputName}-label`" class="mb-4 text-[1.1875rem] font-medium leading-snug tracking-tight">{{ messages.quiz.question(number, question.prompt) }}</legend>
       <p :id="`${inputName}-hint`" class="mb-6 font-mono text-xs text-muted">{{ instruction }}</p>
       <component :is="inputType === 'radio' ? BaseRadioGroup : 'div'" class="answer-options"
         :model-value="selected[0]" :name="inputName" :disabled="submitted || locked" :aria-labelledby="`${inputName}-label`" @update:model-value="select">
@@ -71,7 +71,7 @@ function select(optionId: string) {
 </template>
 
 <style scoped>
-.question-row { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2rem 0; border-bottom: 1px solid var(--color-line); scroll-margin-top: 2rem; }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); scroll-margin-top: 2rem; }
 .answer-options { display: grid; gap: .75rem; }
 @media (min-width: 1280px) {
   .is-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }

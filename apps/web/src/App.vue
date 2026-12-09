@@ -8,8 +8,8 @@ import { messages } from './locales/en';
 </script>
 
 <template>
-  <main class="mx-auto min-h-screen max-w-[1800px]">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-canvas px-6 py-5 lg:px-9">
+  <main class="mx-auto min-h-screen max-w-[1460px]">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-t-4 border-t-action border-b border-line bg-canvas px-6 py-5 lg:px-9">
       <div class="flex items-center gap-3">
         <span aria-hidden="true" class="brand-mark">
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
@@ -30,5 +30,5 @@ import { messages } from './locales/en';
 </template>
 
 <style scoped>
-.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; background: var(--color-accent); border: 1px solid var(--color-ink); border-radius: var(--radius-control); box-shadow: var(--shadow-brand); transform: rotate(-3deg); }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; background: var(--color-action); color: var(--color-inverse); border: 1px solid var(--color-action); border-radius: var(--radius-control); box-shadow: var(--shadow-brand); }
 </style>
