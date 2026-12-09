@@ -11,3 +11,12 @@ rules, or JavaScript. The app owns Tailwind's one reset and source scanning; bot
 app styles and `ui-lib` consume these tokens. Use the same entry for standalone
 component previews. Tokens are included in the built browser CSS, with no runtime
 installation in a consuming project's application.
+
+## Figma primitive palette
+
+Import `@code-comprehension/ui-foundations/primitives.css` after Tailwind to opt into
+the Brand, Neutral, Critical, Success, and Warning scales (100–900). These register
+utilities such as `bg-brand-500` and variables such as `--color-neutral-900`.
+`src/primitives.json` records the source IDs and rounded sRGB hex values from the
+Primitives collection, Desktop mode. Testing is excluded. These additive tokens
+do not replace application semantic colours until a design is approved.
