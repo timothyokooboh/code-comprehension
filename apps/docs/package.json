@@ -1,0 +1,13 @@
+{
+  "name": "@code-comprehension/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @code-comprehension/web build:demos && vitepress dev",
+    "build": "pnpm --filter @code-comprehension/web build:demos && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

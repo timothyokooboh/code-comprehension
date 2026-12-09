@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "docs-walkthrough",
+  "type": "product",
+  "title": "From code to your next quiz",
+  "scope": [
+    "General system architecture"
+  ],
+  "snapshot": {
+    "revision": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+    "capturedAt": "2026-12-08T20:47:55.770916Z",
+    "includesUncommitted": false
+  },
+  "scenes": [
+    {
+      "id": "roles",
+      "title": "From code to a quiz",
+      "nodes": [
+        {
+          "id": "agent",
+          "label": "Your coding agent"
+        },
+        {
+          "id": "runtime",
+          "label": "Local runtime"
+        },
+        {
+          "id": "browser",
+          "label": "Quiz browser"
+        }
+      ],
+      "edges": [
+        {
+          "from": "agent",
+          "to": "runtime"
+        },
+        {
+          "from": "runtime",
+          "to": "browser"
+        }
+      ],
+      "beats": [
+        {
+          "text": "Your agent reads the implementation and writes questions with supporting code references.",
+          "durationSeconds": 6,
+          "activeNodes": [
+            "agent"
+          ]
+        },
+        {
+          "text": "The runtime validates the data. You answer and read explanations in your browser.",
+          "durationSeconds": 6,
+          "activeNodes": [
+            "runtime",
+            "browser"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "path": "skills/product-quiz/SKILL.md",
+          "line": 8,
+          "endLine": 12
+        }
+      ]
+    },
+    {
+      "id": "sampling",
+      "title": "Draw a sitting and retake",
+      "nodes": [],
+      "edges": [],
+      "visual": {
+        "kind": "sampling",
+        "bankLabel": "Question bank",
+        "selectionLabel": "Current sitting",
+        "items": [
+          {
+            "id": "q1",
+            "label": "Q01"
+          },
+          {
+            "id": "q2",
+            "label": "Q02"
+          },
+          {
+            "id": "q3",
+            "label": "Q03"
+          },
+          {
+            "id": "q4",
+            "label": "Q04"
+          },
+          {
+            "id": "q5",
+            "label": "Q05"
+          },
+          {
+            "id": "q6",
+            "label": "Q06"
+          },
+          {
+            "id": "q7",
+            "label": "Q07"
+          },
+          {
+            "id": "q8",
+            "label": "Q08"
+          },
+          {
+            "id": "q9",
+            "label": "Q09"
+          },
+          {
+            "id": "q10",
+            "label": "Q10"
+          },
+          {
+            "id": "q11",
+            "label": "Q11"
+          },
+          {
+            "id": "q12",
+            "label": "Q12"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "A product quiz keeps a bank of questions grounded in your code.",
+          "durationSeconds": 6,
+          "activeNodes": [],
+          "visual": {
+            "kind": "sampling",
+            "selectedIds": [],
+            "annotation": "Twelve illustrative questions"
+          }
+        },
+        {
+          "text": "You asked for four questions. The rest stay in the bank for another sitting.",
+          "durationSeconds": 6,
+          "activeNodes": [],
+          "visual": {
+            "kind": "sampling",
+            "selectedIds": [
+              "q1",
+              "q4",
+              "q7",
+              "q10"
+            ],
+            "annotation": "A four-question sitting"
+          }
+        },
+        {
+          "text": "Retake prefers questions outside the previous draw. Small banks may repeat.",
+          "durationSeconds": 6,
+          "activeNodes": [],
+          "visual": {
+            "kind": "sampling",
+            "selectedIds": [
+              "q2",
+              "q5",
+              "q8",
+              "q11"
+            ],
+            "annotation": "Fresh questions first"
+          }
+        }
+      ],
+      "references": [
+        {
+          "path": "packages/quiz-contract/src/selection.ts",
+          "line": 1,
+          "endLine": 35
+        }
+      ]
+    }
+  ],
+  "companion": {
+    "paragraphs": [
+      "Your agent writes the questions from code evidence. The runtime validates and presents them. Product retakes draw from the saved bank, prioritising questions outside the previous draw when available."
+    ],
+    "references": [
+      {
+        "path": "skills/product-quiz/SKILL.md",
+        "line": 112,
+        "endLine": 123
+      },
+      {
+        "path": "skills/product-quiz/SKILL.md",
+        "line": 147,
+        "endLine": 161
+      }
+    ]
+  },
+  "codeEvidence": [
+    {
+      "key": "[\"skills/product-quiz/SKILL.md\",112,123]",
+      "status": "available",
+      "capturedAt": "2026-12-08T20:47:55.770916Z",
+      "commit": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+      "startLine": 112,
+      "lines": [
+        "Read [bank-format.md](references/bank-format.md) and the shared",
+        "[generation guidance](references/generation.md). Read both before authoring questions.",
+        "",
+        "Generate a bank of distinct behaviour-focused questions in the resolved format from current code, larger than one",
+        "sitting when meaningful coverage supports it. The browser selects the configured or requested count",
+        "per sitting (10 by default); for a broad architecture scope aim for roughly 16\u201324 useful questions.",
+        "Smaller scopes may warrant fewer. Do not pad the bank with repetitive questions,",
+        "filename recall, or unsupported scenarios merely to meet a count. Write the",
+        "bank JSON to an OS temporary file, not directly into the managed cache. Attach code",
+        "references and inspect each answer key against its evidence. Concise explanations",
+        "state the answer and key reason; detailed explanations add useful causal context,",
+        "usually 2\u20134 sentences. Review representative pairs for added context and brevity;"
+      ],
+      "githubUrl": "https://github.com/timothyokooboh/code-comprehension/blob/7e6042dbad86b7fcd63fd07d04566836720dfba7/skills/product-quiz/SKILL.md#L112-L123"
+    },
+    {
+      "key": "[\"skills/product-quiz/SKILL.md\",147,161]",
+      "status": "available",
+      "capturedAt": "2026-12-08T20:47:55.770916Z",
+      "commit": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
+      "startLine": 147,
+      "lines": [
+        "Once launched, the session uses its captured bank; it does not watch code or mutate",
+        "questions underneath the engineer. Retakes select and shuffle a fresh subset, prioritising",
+        "questions outside the previous subset. The resolved count is a strict upper bound:",
+        "module coverage never increases it. Retakes keep that count, and small banks repeat",
+        "their available questions.",
+        "Reload restores the active subset and answers, not a new draw. No topic history is kept. Browser",
+        "reload persistence uses the existing local-storage attempt mechanism, not bank data.",
+        "",
+        "Use the shared revision workflow above for feedback on an active assessment. A perfect",
+        "score is practice feedback, not proof of production readiness.",
+        "",
+        "For a sitting with written questions, immediately follow the shared automatic review",
+        "workflow: capture the private session path, wait in the active turn, inspect code,",
+        "deliver validated feedback, and continue waiting. The engineer submits once in the",
+        "browser; chat is only the reconnect escape hatch. Written feedback is qualitative."
+      ],
+      "githubUrl": "https://github.com/timothyokooboh/code-comprehension/blob/7e6042dbad86b7fcd63fd07d04566836720dfba7/skills/product-quiz/SKILL.md#L147-L161"
+    }
+  ]
+}

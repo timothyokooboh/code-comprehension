@@ -5,7 +5,8 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --host 127.0.0.1",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "build:demos": "vite build --config demos/vite.config.ts"
   },
   "dependencies": {
     "@code-comprehension/quiz-contract": "workspace:*",
