@@ -4,7 +4,7 @@ Open the project you want to understand in your coding agent.
 
 ## 1. Check the requirements
 
-You need Node.js **24.13.0 or newer**, npm, Git, and a repository with at least one commit. Your agent must be able to read files and run local commands. Use a browser on the same machine as the runtime.
+You need Node.js **24.13.0 or newer**.
 
 The first package downloads need internet access. Code Comprehension needs no additional model API key; your agent's account and usage requirements still apply.
 
