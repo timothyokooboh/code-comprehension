@@ -30,15 +30,13 @@ features:
 npx skills add timothyokooboh/code-comprehension
 ```
 
-Choose your agent and all four skills. You need Node.js 24.13.0+, npm, and Git. Your agent opens quizzes and explainers in your browser. [Setup details →](/guide/quick-start)
-
 ## 4 code comprehension skills
 
-Use a command in your agent's chat, name the skill, or ask in your own words. Automatic skill selection depends on your agent; name the skill if it misses your intent.
-
-### product-explainer
+### product-explainer skill
 
 Learn how a module or the whole system works. [More →](/skills/product-explainer)
+
+Direct skill invocation
 
 ::: code-group
 ```sh [Codex]
@@ -49,18 +47,21 @@ $product-explainer
 ```
 :::
 
-::: code-group
-```text [Name the skill]
+Ask naturally
+
+```sh
 Use the product-explainer skill to teach me about the product.
 ```
-```text [Ask naturally]
+
+```sh
 Explain how the auth module works.
 ```
-:::
 
-### product-quiz
+### product-quiz skill
 
 Test your understanding of one or more modules, or the system architecture. [More →](/skills/product-quiz)
+
+Direct skill invocation
 
 ::: code-group
 ```sh [Codex]
@@ -71,18 +72,21 @@ $product-quiz
 ```
 :::
 
-::: code-group
-```text [Name the skill]
+Ask naturally
+
+```sh
 Use the product-quiz skill to test my understanding of the product.
 ```
-```text [Ask naturally]
+
+```sh
 Quiz me on authentication and payments with 5 mixed questions.
 ```
-:::
 
-### change-explainer
+### change-explainer skill
 
 Understand your changes before a PR, including committed and uncommitted work. [More →](/skills/change-explainer)
+
+Direct skill invocation
 
 ::: code-group
 ```sh [Codex]
@@ -93,18 +97,21 @@ $change-explainer
 ```
 :::
 
-::: code-group
-```text [Name the skill]
+Ask naturally
+
+```sh
 Use the change-explainer skill to explain this branch against origin/main.
 ```
-```text [Ask naturally]
+
+```sh
 Walk me through what changed on this branch compared with origin/main.
 ```
-:::
 
-### change-quiz
+### change-quiz skill
 
 Check your understanding of a change before opening a PR. [More →](/skills/change-quiz)
+
+Direct skill invocation
 
 ::: code-group
 ```sh [Codex]
@@ -115,14 +122,15 @@ $change-quiz
 ```
 :::
 
-::: code-group
-```text [Name the skill]
+Ask naturally
+
+```sh
 Use the change-quiz skill to quiz me on this branch against origin/main.
 ```
-```text [Ask naturally]
+
+```sh
 Test my understanding of the changes I made before I open a PR.
 ```
-:::
 
 Quizzes support multiple-choice questions, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
 
