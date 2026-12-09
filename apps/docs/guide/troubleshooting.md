@@ -40,6 +40,12 @@ git --version
 
 Node must be at least 24.13.0. Initial npm downloads need internet access. Ask the agent to show the launch error if those checks pass.
 
+## I still see an older interface
+
+[Update the installed skills](/guide/quick-start#keep-the-skills-up-to-date), then start a fresh agent chat and request a new session. Refreshing an existing tab keeps the runtime that launched it.
+
+If the agent reports that a newly released runtime is unavailable, wait a few minutes and retry. npm can take time to make an accepted release available for download.
+
 ## Dictation is unavailable or inaccurate
 
 Speech recognition depends on browser support and microphone permission. You can always type instead. Edit a transcript before submission if it changes your meaning; dictation can mishear technical terms.

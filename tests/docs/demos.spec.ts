@@ -25,7 +25,7 @@ test('the static quiz scores answers, opens evidence and retakes without an API'
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/guide/quizzes');
   const demo = page.frameLocator('iframe');
-  await expect(demo.locator('legend').first()).toHaveCSS('font-size', '24px');
+  await expect(demo.locator('legend').first()).toHaveCSS('font-size', '19px');
   await demo.getByRole('radio').first().check();
   await demo.getByRole('checkbox').first().check();
   await demo.getByRole('checkbox').nth(1).check();
