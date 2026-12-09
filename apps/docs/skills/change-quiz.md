@@ -1,6 +1,6 @@
 # change-quiz
 
-Check whether you can explain your branch's changes before handing them to a reviewer.
+Check whether you can explain your branch's changes before making a pull request.
 
 Direct skill invocation
 
