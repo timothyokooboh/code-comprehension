@@ -14,6 +14,9 @@ test('silent explainer supports playback, chapters and a readable companion', as
     await expect(
       page.getByRole('button', { name: 'Play', exact: true }),
     ).toBeEnabled();
+    const reading = await page.locator('.reading').boundingBox();
+    const player = await page.locator('.player').boundingBox();
+    expect(player!.x).toBeGreaterThan(reading!.x + reading!.width);
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(
       page.getByRole('button', { name: 'Pause', exact: true }),
@@ -303,6 +306,6 @@ test('playback icons and slider thumb remain aligned at both ends and midpoint',
         );
       }).toBeLessThan(1);
     }
-    await expect(page.locator('.player')).toHaveCSS('background-color', 'rgb(244, 241, 255)');
+    await expect(page.locator('.player')).toHaveCSS('background-color', 'rgb(240, 241, 255)');
   } finally { await app.stop(); }
 });

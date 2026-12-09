@@ -23,7 +23,7 @@ const recovery = computed(() => Boolean(props.error) || !props.submitted || prop
 
 <template>
   <section class="written-question" tabindex="-1" :aria-labelledby="`${inputId}-prompt`">
-    <h3 :id="`${inputId}-prompt`" class="text-2xl font-medium leading-snug tracking-tight">{{ messages.quiz.question(number, question.prompt) }}</h3>
+    <h3 :id="`${inputId}-prompt`" class="text-[1.1875rem] font-medium leading-snug tracking-tight">{{ messages.quiz.question(number, question.prompt) }}</h3>
     <div v-if="submitted || locked" class="review-panel" :class="{ 'is-complete': feedback, 'needs-recovery': !feedback && recovery }" role="status" aria-live="polite">
       <template v-if="feedback">
         <h4 class="font-semibold">{{ messages.written.verdicts[feedback.verdict] }}</h4>
@@ -50,7 +50,7 @@ const recovery = computed(() => Boolean(props.error) || !props.submitted || prop
 </template>
 
 <style scoped>
-.written-question { padding: 2rem 0; border-bottom: 1px solid var(--color-line); scroll-margin-top: 2rem; }
+.written-question { padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); scroll-margin-top: 2rem; }
 .review-panel { margin-top: 1.25rem; padding: 1.25rem; background: var(--color-accent-soft); border: 1px solid var(--color-ink); border-left-width: 4px; border-radius: var(--radius-control); }
 .needs-recovery { background: var(--color-warning-soft); border-color: var(--color-warning-border); }
 .is-complete { background: var(--color-surface); }

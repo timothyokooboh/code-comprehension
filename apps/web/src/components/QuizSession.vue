@@ -11,7 +11,13 @@ const { state } = useQuizLoader();
   <p v-if="state.status === quizLoadStates.loading" class="mt-10" role="status">{{ messages.quiz.loading }}</p>
   <AssessmentEmptyState v-else-if="state.status === quizLoadStates.failed" :error-code="state.errorCode" />
   <template v-else>
-    <QuizForm v-if="state.quiz" :quiz="state.quiz" />
+    <template v-if="state.quiz">
+      <header class="px-6 py-7 lg:px-10">
+        <h2 class="text-3xl font-medium tracking-tight">{{ messages.app.quizHeading }}</h2>
+        <p class="mt-3 text-sm text-muted">{{ messages.app.quizIntroduction }}</p>
+      </header>
+      <QuizForm :quiz="state.quiz" />
+    </template>
     <AssessmentEmptyState v-else />
   </template>
 </template>

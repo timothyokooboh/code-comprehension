@@ -32,64 +32,66 @@ const references = computed(() => data.value ? [...new Map([
         </p>
         <h2>{{ data.title }}</h2>
       </header>
-      <ExplainerPlayer :data="data" />
-      <section class="reading">
-        <h2>{{ copy.companion }}</h2>
-        <p v-for="paragraph in data.companion.paragraphs" :key="paragraph">
-          {{ paragraph }}
-        </p>
-        <QuestionDiagram
-          v-if="data.companion.diagram"
-          :source="data.companion.diagram.source"
-        />
-        <CodeReferences :references="references" />
-        <ChangeComparison v-if="data.comparison" :comparison="data.comparison" />
-        <div class="sr-only">
-          <h2>{{ copy.transcript }}</h2>
-          <section v-for="scene in data.scenes" :key="scene.id">
-            <h3>{{ scene.title }}</h3>
-            <ExplainerVisualTranscript :scene="scene" :evidence="data.codeEvidence" />
-            <ul>
-              <li v-for="node in scene.nodes" :key="node.id">
-                {{ node.label }}
-              </li>
-            </ul>
-            <ul>
-              <li v-for="edge in scene.edges" :key="`${edge.from}-${edge.to}`">
-                {{
-                  copy.connection(
-                    scene.nodes.find((node) => node.id === edge.from)!.label,
-                    scene.nodes.find((node) => node.id === edge.to)!.label,
-                  )
-                }}
-              </li>
-            </ul>
-            <template v-for="beat in scene.beats" :key="beat.text">
-              <p>{{ beat.text }}</p>
-              <template v-if="beat.demo">
-                <p>{{ scene.demo?.title }}</p>
-                <p>{{ beat.demo.body }}</p>
-                <p v-if="beat.demo.action">{{ beat.demo.action }}</p>
-                <p v-if="beat.demo.result">{{ beat.demo.result }}</p>
+      <div class="explainer-workbench">
+        <ExplainerPlayer class="walkthrough-player" :data="data" />
+        <section class="reading">
+          <h2>{{ copy.companion }}</h2>
+          <p v-for="paragraph in data.companion.paragraphs" :key="paragraph">
+            {{ paragraph }}
+          </p>
+          <QuestionDiagram
+            v-if="data.companion.diagram"
+            :source="data.companion.diagram.source"
+          />
+          <CodeReferences :references="references" />
+          <ChangeComparison v-if="data.comparison" :comparison="data.comparison" />
+          <div class="sr-only">
+            <h2>{{ copy.transcript }}</h2>
+            <section v-for="scene in data.scenes" :key="scene.id">
+              <h3>{{ scene.title }}</h3>
+              <ExplainerVisualTranscript :scene="scene" :evidence="data.codeEvidence" />
+              <ul>
+                <li v-for="node in scene.nodes" :key="node.id">
+                  {{ node.label }}
+                </li>
+              </ul>
+              <ul>
+                <li v-for="edge in scene.edges" :key="`${edge.from}-${edge.to}`">
+                  {{
+                    copy.connection(
+                      scene.nodes.find((node) => node.id === edge.from)!.label,
+                      scene.nodes.find((node) => node.id === edge.to)!.label,
+                    )
+                  }}
+                </li>
+              </ul>
+              <template v-for="beat in scene.beats" :key="beat.text">
+                <p>{{ beat.text }}</p>
+                <template v-if="beat.demo">
+                  <p>{{ scene.demo?.title }}</p>
+                  <p>{{ beat.demo.body }}</p>
+                  <p v-if="beat.demo.action">{{ beat.demo.action }}</p>
+                  <p v-if="beat.demo.result">{{ beat.demo.result }}</p>
+                </template>
               </template>
-            </template>
-            <ul>
-              <li v-for="reference in scene.references" :key="reference.path">
-                <code>{{
-                  copy.reference(reference.path, reference.line)
-                }}</code>
-              </li>
-            </ul>
-          </section>
-        </div>
-      </section>
+              <ul>
+                <li v-for="reference in scene.references" :key="reference.path">
+                  <code>{{
+                    copy.reference(reference.path, reference.line)
+                  }}</code>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </section>
+      </div>
     </template>
   </article>
 </template>
 <style scoped>
 .walkthrough {
-  max-width: 1120px;
-  padding: 24px;
+  max-width: 1460px;
+  padding: 28px 24px;
   margin-inline: auto;
 }
 .scope {
@@ -111,14 +113,27 @@ h3 {
   margin-block: 24px 12px;
 }
 .reading {
-  max-width: 800px;
-  margin: 40px auto;
-  line-height: 1.7;
+  min-width: 0;
+  padding: 24px;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-panel);
+  line-height: 1.9;
+  font-size: var(--text-control);
+  color: var(--color-muted);
 }
 p {
   margin-bottom: 12px;
 }
 code {
   overflow-wrap: anywhere;
+}
+.explainer-workbench { display: grid; gap: 2rem; }
+.walkthrough-player { min-width: 0; align-self: start; }
+.reading > h2 { color: var(--color-ink); font-size: var(--text-section-subtitle); }
+@media (min-width: 1024px) {
+  .walkthrough { padding-inline: 40px; }
+  .explainer-workbench { grid-template-columns: 300px minmax(0, 1fr); }
+  .reading { grid-column: 1; grid-row: 1; align-self: start; }
+  .walkthrough-player { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
 }
 </style>

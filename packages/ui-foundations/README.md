@@ -14,9 +14,8 @@ installation in a consuming project's application.
 
 ## Figma primitive palette
 
-Import `@code-comprehension/ui-foundations/primitives.css` after Tailwind to opt into
-the Brand, Neutral, Critical, Success, and Warning scales (100–900). These register
+The main `style.css` entry includes `primitives.css` and maps semantic tokens to the
+approved Workbench palette. Import `primitives.css` alone when you only need the Brand, Neutral, Critical, Success, and Warning scales (100–900). These register
 utilities such as `bg-brand-500` and variables such as `--color-neutral-900`.
 `src/primitives.json` records the source IDs and rounded sRGB hex values from the
-Primitives collection, Desktop mode. Testing is excluded. These additive tokens
-do not replace application semantic colours until a design is approved.
+Primitives collection, Desktop mode. Testing is excluded. The same semantic mappings reach browser controls, code evidence, and the explainer renderer.
