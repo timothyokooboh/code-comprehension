@@ -134,7 +134,9 @@ Use the change-quiz skill to quiz me on this branch against origin/main.
 Test my understanding of the changes I made before I open a PR.
 ```
 
+::: info Taking a quiz
 Quizzes support multiple-choice questions, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
+:::
 
 ## Watch it, then try it
 
