@@ -2,8 +2,25 @@
 
 Understand what changed on your branch, how it affects behaviour, and which code supports the explanation.
 
-```text
-Use change-explainer to explain this branch's changes against origin/main.
+Direct skill invocation
+
+::: code-group
+```sh [Codex]
+$change-explainer
+```
+```sh [Claude Code]
+/change-explainer
+```
+:::
+
+Or ask naturally
+
+```sh
+Use the change-explainer skill to explain this branch against origin/main.
+```
+
+```sh
+Walk me through what changed on this branch compared with origin/main.
 ```
 
 Use your intended base in the prompt, such as `origin/develop` if that is where the branch will merge.
@@ -24,8 +41,8 @@ If the comparison is empty, there is nothing to explain. If code changes during 
 
 ## Check your understanding afterwards
 
-```text
-Use change-quiz to test my understanding of this branch against origin/main
+```sh
+Use the change-quiz skill to test my understanding of this branch against origin/main
 with mixed questions.
 ```
 

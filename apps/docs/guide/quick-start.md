@@ -26,7 +26,7 @@ npx skills add timothyokooboh/code-comprehension
 Use product-explainer to explain the general system architecture.
 ```
 
-The agent reads your code and opens a browser walkthrough. Press Play, jump between chapters, or read **The essentials** alongside it (below on smaller screens). Click a code reference to inspect the supporting snippet.
+The agent reads your code and opens a browser walkthrough. Press Play, jump between chapters, or read **The essentials** alongside it. Click a code reference to inspect the supporting snippet.
 
 ## 4. Try a quiz
 

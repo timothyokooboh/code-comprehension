@@ -2,9 +2,25 @@
 
 Check whether you can explain your branch's changes before handing them to a reviewer.
 
-```text
-Use change-quiz to test my understanding of this branch's changes against
-origin/main with mixed questions.
+Direct skill invocation
+
+::: code-group
+```sh [Codex]
+$change-quiz
+```
+```sh [Claude Code]
+/change-quiz
+```
+:::
+
+Or ask naturally
+
+```sh
+Use the change-quiz skill to quiz me on this branch against origin/main.
+```
+
+```sh
+Test my understanding of the changes I made before I open a PR.
 ```
 
 ## Questions follow the change
