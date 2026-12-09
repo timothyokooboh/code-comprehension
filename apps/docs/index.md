@@ -17,7 +17,7 @@ features:
     details: Watch a short, silent walkthrough of a module or the overall architecture. Read the essentials at your own pace.
     link: /skills/product-explainer
   - title: Check your understanding
-    details: Predict behaviour, explain a decision, or trace a failure. Choose multiple-choice questions, written responses, or both.
+    details: Predict behaviour, explain a decision, or trace a failure. Choose MCQs, written responses, or both.
     link: /skills/product-quiz
   - title: Follow the evidence
     details: Open the supporting code alongside an explanation. Follow commit-pinned GitHub links when available.
@@ -138,6 +138,6 @@ Quiz me on authentication and payments with 5 mixed questions.
 
 <span class="quiz-guidance-label">Taking a quiz</span>
 
-Quizzes support multiple-choice questions, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
+Quizzes support MCQs, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
 
 </div>

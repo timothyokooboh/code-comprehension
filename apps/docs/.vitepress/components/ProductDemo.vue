@@ -19,6 +19,6 @@ iframe { width: 100%; border: 1px solid var(--vp-c-divider); border-radius: 12px
 figcaption { margin-top: .75rem; font-size: .85rem; line-height: 1.6; color: var(--vp-c-text-2); }
 @media (max-width: 640px) { .explainer { height: 420px; } }
 .hero-demo { margin: 0; text-align: left; }
-.hero-demo .explainer { height: 400px; }
+.hero-demo .explainer { height: 460px; }
 .try-quiz { display: inline-block; margin-top: .75rem; color: var(--vp-c-brand-1); font-size: .875rem; font-weight: 600; }
 </style>
