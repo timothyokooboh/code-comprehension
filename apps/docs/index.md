@@ -34,56 +34,6 @@ npx skills add timothyokooboh/code-comprehension
 
 4 code comprehension skills
 
-### product-explainer skill
-
-Learn how a module or the whole system works. [More →](/skills/product-explainer)
-
-Direct skill invocation
-
-::: code-group
-```sh [Codex]
-$product-explainer
-```
-```sh [Claude Code]
-/product-explainer
-```
-:::
-
-Ask naturally
-
-```sh
-Use the product-explainer skill to teach me about the product.
-```
-
-```sh
-Explain how the auth module works.
-```
-
-### product-quiz skill
-
-Test your understanding of one or more modules, or the system architecture. [More →](/skills/product-quiz)
-
-Direct skill invocation
-
-::: code-group
-```sh [Codex]
-$product-quiz
-```
-```sh [Claude Code]
-/product-quiz
-```
-:::
-
-Ask naturally
-
-```sh
-Use the product-quiz skill to test my understanding of the product.
-```
-
-```sh
-Quiz me on authentication and payments with 5 mixed questions.
-```
-
 ### change-explainer skill
 
 Understand your changes before a PR, including committed and uncommitted work. [More →](/skills/change-explainer)
@@ -132,6 +82,56 @@ Use the change-quiz skill to quiz me on this branch against origin/main.
 
 ```sh
 Test my understanding of the changes I made before I open a PR.
+```
+
+### product-explainer skill
+
+Learn how a module or the whole system works. [More →](/skills/product-explainer)
+
+Direct skill invocation
+
+::: code-group
+```sh [Codex]
+$product-explainer
+```
+```sh [Claude Code]
+/product-explainer
+```
+:::
+
+Ask naturally
+
+```sh
+Use the product-explainer skill to teach me about the product.
+```
+
+```sh
+Explain how the auth module works.
+```
+
+### product-quiz skill
+
+Test your understanding of one or more modules, or the system architecture. [More →](/skills/product-quiz)
+
+Direct skill invocation
+
+::: code-group
+```sh [Codex]
+$product-quiz
+```
+```sh [Claude Code]
+/product-quiz
+```
+:::
+
+Ask naturally
+
+```sh
+Use the product-quiz skill to test my understanding of the product.
+```
+
+```sh
+Quiz me on authentication and payments with 5 mixed questions.
 ```
 
 ::: info Taking a quiz
