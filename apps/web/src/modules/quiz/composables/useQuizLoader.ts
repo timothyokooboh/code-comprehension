@@ -1,13 +1,9 @@
 import { onMounted, onScopeDispose, ref, shallowReadonly } from 'vue';
-import type { Quiz } from '@code-comprehension/quiz-contract';
 import { requestQuiz } from '../api/quiz';
-import { QuizLoadError, quizLoadErrorCodes, type QuizLoadErrorCode } from '../api/quiz-errors';
+import { QuizLoadError, quizLoadErrorCodes } from '../api/quiz-errors';
+import type { LoadState } from '../types.ts';
 
 export const quizLoadStates = { loading: 'loading', loaded: 'loaded', failed: 'failed' } as const;
-type LoadState =
-  | { status: typeof quizLoadStates.loading }
-  | { status: typeof quizLoadStates.loaded; quiz: Quiz | null }
-  | { status: typeof quizLoadStates.failed; errorCode: QuizLoadErrorCode };
 
 export function useQuizLoader() {
   const state = ref<LoadState>({ status: quizLoadStates.loading });

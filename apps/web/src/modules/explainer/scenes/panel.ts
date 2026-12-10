@@ -1,5 +1,5 @@
-import type { ExplainerTheme } from '../theme';
 import { Rect, Txt } from '@motion-canvas/2d';
+import type { ExplainerTheme } from '../types.ts';
 
 export function createEditor(label: string, lines: string[], palette: ExplainerTheme) {
   const panel = new Rect({

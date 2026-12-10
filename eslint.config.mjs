@@ -47,5 +47,19 @@ export default [
     },
     languageOptions: { parserOptions: { parser: ts.parser, extraFileExtensions: ['.vue'] } },
   },
+  {
+    files: ['apps/*/src/**/*.{ts,vue}', 'packages/*/src/**/*.{ts,vue}'],
+    ignores: ['**/types.ts', '**/*.d.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'TSTypeAliasDeclaration, TSInterfaceDeclaration',
+          message:
+            'Declare and export named types from the owning module types.ts or shared/types.ts.',
+        },
+      ],
+    },
+  },
   prettier,
 ];

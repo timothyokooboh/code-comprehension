@@ -20,7 +20,6 @@ import { discardChangeSync } from '../change/session.js';
 import { recoveryDirectoryIdSchema, recoverySchema } from './schemas.js';
 import { ReviewError, createWrittenReview } from './state.js';
 import { type RecoveryData } from './types.js';
-export type { RecoveryData } from './types.js';
 
 const root = join(tmpdir(), `comprehension-sessions-${process.getuid?.() ?? 'local'}`);
 const sessionName = 'session.json';

@@ -1,11 +1,11 @@
-import { Circle, Rect, Txt } from '@motion-canvas/2d';
 import type { ExplainerScene } from '@code-comprehension/quiz-contract';
+import { Circle, Rect, Txt } from '@motion-canvas/2d';
+import type { NodePlacement, SceneBeat } from './types.ts';
 
-import type { ExplainerTheme } from './theme';
+import type { ExplainerTheme } from './types.ts';
 
 export const presentation = { width: 1280, height: 480, fps: 30 };
-export type SceneBeat = ExplainerScene['beats'][number];
-export type NodePlacement = { x: number; width: number; height: number };
+
 export function placeNodes(scene: ExplainerScene): Map<string, NodePlacement> {
   const regular = scene.nodes.filter((node) => node.id !== scene.demo?.nodeId);
   const placements = new Map<string, NodePlacement>();

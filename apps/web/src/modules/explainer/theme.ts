@@ -1,4 +1,5 @@
-const colorTokens = {
+import type { ExplainerTheme } from './types.ts';
+export const colorTokens = {
   mono: '--font-mono',
   secondary: '--color-flow-secondary',
   background: '--color-flow-background',
@@ -11,7 +12,7 @@ const colorTokens = {
   action: '--color-flow-action',
   font: '--font-flow',
 } as const;
-const numberTokens = {
+export const numberTokens = {
   editorSize: '--flow-editor-size',
   editorLineHeight: '--flow-editor-line-height',
   statusSize: '--flow-status-size',
@@ -32,10 +33,6 @@ const numberTokens = {
   actionSize: '--flow-action-size',
   windowLabelSize: '--flow-window-label-size',
 } as const;
-
-export type ExplainerTheme = Readonly<
-  Record<keyof typeof colorTokens, string> & Record<keyof typeof numberTokens, number>
->;
 
 // One immutable snapshot per player. Canvas frames never read the DOM or own a second palette.
 export function readExplainerTheme(element: HTMLElement): ExplainerTheme {

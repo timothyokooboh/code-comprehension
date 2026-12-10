@@ -2,7 +2,7 @@ import { assessmentTypes, type QuizValidationIssue } from '@code-comprehension/q
 import { CliError, cliErrorCodes } from '../../../shared/errors.js';
 import { captureExplainerEvidence } from '../../code-evidence/capture.js';
 import { ExplainerValidationError, loadExplainer } from '../load.js';
-import { productExplainerIssues } from './constants.js';
+import { productExplainerIssues } from '../constants.js';
 import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
 import { readProductExplainerSession } from './session.js';
 

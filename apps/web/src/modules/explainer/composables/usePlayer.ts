@@ -1,7 +1,8 @@
-import { explainerStates, type ExplainerState } from '../state';
-import { onMounted, onBeforeUnmount, ref, type Ref } from 'vue';
 import type { Explainer } from '@code-comprehension/quiz-contract';
+import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue';
 import type { mountPlayer } from '../player';
+import { explainerStates } from '../state';
+import { type ExplainerState } from '../types.ts';
 export function usePlayer(container: Ref<HTMLElement | null>, data: Explainer) {
   const status = ref<ExplainerState>(explainerStates.loading);
   const seconds = ref(0);

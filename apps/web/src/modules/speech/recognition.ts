@@ -1,3 +1,4 @@
+import type { Recognition, SpeechError } from './types.ts';
 export const speechStates = {
   idle: 'idle',
   requesting: 'requesting',
@@ -14,23 +15,7 @@ export const speechErrors = {
   failed: 'failed',
   limit: 'limit',
 } as const;
-export type SpeechError = (typeof speechErrors)[keyof typeof speechErrors];
-export type SpeechState = (typeof speechStates)[keyof typeof speechStates];
 
-type RecognitionResult = { isFinal: boolean; 0: { transcript: string } };
-export interface Recognition {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  unspokenPunctuation?: boolean;
-  onstart: (() => void) | null;
-  onend: (() => void) | null;
-  onerror: ((event: { error: string }) => void) | null;
-  onresult: ((event: { results: ArrayLike<RecognitionResult> }) => void) | null;
-  start(): void;
-  stop(): void;
-  abort(): void;
-}
 export function recognitionConstructor(): (new () => Recognition) | undefined {
   const browser = window as unknown as {
     SpeechRecognition?: new () => Recognition;

@@ -2,7 +2,6 @@ import {
   assessmentSourceKinds,
   changeSessionStatuses,
   questionFormats,
-  type QuestionFormat,
 } from '@code-comprehension/quiz-contract';
 import { resolve } from 'node:path';
 import { readActiveAssessment, reviseAssessment } from './modules/assessment/client.js';
@@ -27,48 +26,7 @@ import { closeRecovery } from './modules/written-review/recovery.js';
 import { CliError, cliErrorCodes } from './shared/errors.js';
 import { launch, launchAssessment, launchExplainer } from './shared/launch.js';
 import { messages } from './shared/locales/en.js';
-
-type CommandOptions = {
-  prepareProductExplainer?: string;
-  validateProductExplainer?: string;
-  productExplainer?: string;
-  discardProductExplainer?: string;
-  changeExplainer?: string;
-  validateChangeExplainer?: string;
-  explainer?: string;
-  validateExplainer?: string;
-  resumeReview?: string;
-  closeReview?: string;
-  waitReview?: string;
-  reviewFeedback?: string;
-  reviewFailure?: string;
-  reviewSession?: string;
-  format?: QuestionFormat;
-  writtenQuestions?: number;
-  port: number;
-  open: boolean;
-  quiz?: string;
-  questions?: number;
-  devUi?: string;
-  activeAssessment?: string;
-  reviseAssessment?: string;
-  runtime?: string;
-  retainProduct?: string;
-  checkProduct?: string;
-  refresh?: boolean;
-  productStatus?: boolean;
-  configureProduct?: string;
-  validateProduct?: string;
-  saveProduct?: string;
-  productBank?: string[];
-  prepareChange?: boolean;
-  target?: string;
-  baseline?: string;
-  repo?: string;
-  discardChange?: string;
-  validateChange?: string;
-  changeSession?: string;
-};
+import type { CommandOptions } from './shared/types.js';
 
 function validateOptions(options: CommandOptions) {
   if (

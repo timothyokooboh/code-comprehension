@@ -1,9 +1,9 @@
-import type { ExplainerTheme } from '../theme';
+import { sceneKinds, type ExplainerScene } from '@code-comprehension/quiz-contract';
 import { Rect, Txt } from '@motion-canvas/2d';
 import { all, easeOutCubic, tween } from '@motion-canvas/core';
-import { sceneKinds, type ExplainerScene } from '@code-comprehension/quiz-contract';
-import { type SceneBeat } from '../visuals';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
+import type { ExplainerTheme } from '../types.ts';
+import { type SceneBeat } from '../types.ts';
 
 const travelSeconds = 0.65;
 const homePosition = (index: number): [number, number] => [

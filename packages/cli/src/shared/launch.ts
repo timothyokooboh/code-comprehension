@@ -1,18 +1,17 @@
-import open from 'open';
 import {
-  explainerRoute,
-  type Explainer,
-  assessmentTypes,
   assessmentSourceKinds,
-  type Quiz,
+  assessmentTypes,
+  explainerRoute,
   type AssessmentSource,
+  type Explainer,
+  type Quiz,
 } from '@code-comprehension/quiz-contract';
-import { loadQuiz } from './load-quiz.js';
-import { startServer } from './server.js';
-import { messages } from './locales/en.js';
+import open from 'open';
 import { CliError, cliErrorCodes } from './errors.js';
-
-type LocalApplication = Awaited<ReturnType<typeof startServer>>;
+import { loadQuiz } from './load-quiz.js';
+import { messages } from './locales/en.js';
+import { startServer } from './server.js';
+import type { LocalApplication } from './types.js';
 
 function registerShutdown(app: LocalApplication, cleanup: () => Promise<void>) {
   const stop = () => {

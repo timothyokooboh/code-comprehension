@@ -4,6 +4,7 @@ import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { messages } from '../../shared/locales/en.js';
 import { bankTracking } from './constants.js';
 import { productPaths, projectGit, readOptional, writeAtomic } from './project.js';
+import type { ConflictCode, TrackingConflict } from './types.js';
 import { type ProductConfig } from './types.js';
 
 const managedRule = `\n# code-comprehension managed cache\n/${productPaths.cache}/\n# end code-comprehension managed cache\n`;
@@ -14,8 +15,6 @@ export const trackingConflicts = {
   cacheIgnored: 'cache_ignored',
   cacheTracked: 'cache_tracked',
 } as const;
-type ConflictCode = (typeof trackingConflicts)[keyof typeof trackingConflicts];
-type TrackingConflict = { code: ConflictCode; message: string; rule: string };
 
 export async function reconcileIgnore(root: string, config: ProductConfig) {
   const path = join(root, '.gitignore');

@@ -1,9 +1,9 @@
+import type { Explainer } from '@code-comprehension/quiz-contract';
 import { makeScene2D } from '@motion-canvas/2d';
 import { all } from '@motion-canvas/core';
-import type { Explainer } from '@code-comprehension/quiz-contract';
-import type { ExplainerTheme } from './theme';
-import { createSceneVisual } from './scenes';
 import { createCaption } from './caption';
+import { createSceneVisual } from './scenes';
+import type { ExplainerTheme } from './types.ts';
 export { presentation } from './visuals';
 
 export function createWalkthrough(data: Explainer, palette: ExplainerTheme, reducedMotion = false) {

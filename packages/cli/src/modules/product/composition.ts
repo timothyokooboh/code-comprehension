@@ -7,9 +7,7 @@ import {
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { messages } from '../../shared/locales/en.js';
 import { productScopeKinds } from './constants.js';
-import { type CachedProductBank } from './types.js';
-
-type AssessmentBank = Pick<CachedProductBank, 'id' | 'scope' | 'quiz'>;
+import type { AssessmentBank } from './types.js';
 
 // Length prefixes keep identities unambiguous even when identifiers contain separators.
 function identity(parts: string[]) {

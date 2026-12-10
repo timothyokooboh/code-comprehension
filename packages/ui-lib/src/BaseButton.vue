@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button';
 import { useTemplateRef } from 'vue';
-import type { ButtonHandle, ButtonVariant } from './button';
+import type { ButtonHandle, ButtonVariant } from './types.ts';
 
 defineOptions({ inheritAttrs: false });
 withDefaults(

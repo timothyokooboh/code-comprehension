@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { BaseButton } from '@code-comprehension/ui-lib';
 import { computed } from 'vue';
-import { quizLoadErrorCodes, type QuizLoadErrorCode } from '../../modules/quiz/api/quiz-errors';
+import { quizLoadErrorCodes } from '../../modules/quiz/api/quiz-errors';
+import { type QuizLoadErrorCode } from '../../modules/quiz/types.ts';
 import { messages } from '../locales/en';
 
 const props = defineProps<{ errorCode?: QuizLoadErrorCode }>();

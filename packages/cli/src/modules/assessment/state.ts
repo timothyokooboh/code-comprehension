@@ -1,26 +1,17 @@
-import type { z } from 'zod';
-import { randomUUID } from 'node:crypto';
 import {
   assessmentSourceKinds,
-  validQuestionSelection,
   displayRequestSchema,
   revisionRequestSchema,
+  validQuestionSelection,
+  type activeAssessmentSchema,
   type AssessmentSource,
   type Quiz,
-  type RevisionInput,
-  type activeAssessmentSchema,
-  type DisplayRequest,
 } from '@code-comprehension/quiz-contract';
+import { randomUUID } from 'node:crypto';
+import type { z } from 'zod';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import type { AssessmentLifecycle, RevisionLoader } from './types.js';
 
-export type RevisionLoader = (source: AssessmentSource, input: RevisionInput) => Promise<Quiz>;
-
-type AssessmentSnapshot = z.infer<typeof activeAssessmentSchema>;
-type AssessmentLifecycle = {
-  restored?: AssessmentSnapshot;
-  persist?: (snapshot: AssessmentSnapshot) => void;
-  validateDisplay?: (display: DisplayRequest) => void;
-};
 export function createAssessmentState(
   initial: Quiz | null,
   origin: AssessmentSource,
@@ -117,4 +108,3 @@ export function createAssessmentState(
   }
   return { snapshot, publishDisplay, replace, adoptDisplay };
 }
-export type AssessmentState = ReturnType<typeof createAssessmentState>;

@@ -1,22 +1,23 @@
-import { randomUUID } from 'node:crypto';
 import {
-  validQuestionSelection,
   questionTypes,
-  reviewJobStates,
   reviewErrors,
-  reviewStates,
-  reviewTimings,
-  reviewSubmissionSchema,
-  reviewFeedbackSchema,
   reviewFailureSchema,
+  reviewFeedbackSchema,
+  reviewJobStates,
   reviewRetakeSchema,
+  reviewStates,
+  reviewSubmissionSchema,
+  reviewTimings,
+  validQuestionSelection,
+  type Quiz,
   type ReviewErrorCode,
-  type ReviewSubmission,
   type ReviewFeedback,
   type ReviewSnapshot,
-  type Quiz,
+  type ReviewSubmission,
 } from '@code-comprehension/quiz-contract';
+import { randomUUID } from 'node:crypto';
 import type { z } from 'zod';
+import type { SavedReview } from './types.js';
 
 export class ReviewError extends Error {
   constructor(
@@ -26,14 +27,7 @@ export class ReviewError extends Error {
     super(code);
   }
 }
-export type SavedReview = {
-  sessionId: string;
-  submission: ReviewSubmission | null;
-  feedback: ReviewFeedback | null;
-  failed?: boolean;
-  attemptId?: string;
-  questionIds?: string[];
-};
+
 export function createWrittenReview(
   getQuiz: () => Quiz | null,
   saved?: SavedReview,
@@ -273,4 +267,3 @@ export function createWrittenReview(
     revision: () => getQuiz()?.runtimeRevision,
   };
 }
-export type WrittenReview = ReturnType<typeof createWrittenReview>;

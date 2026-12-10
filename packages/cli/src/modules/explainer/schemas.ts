@@ -2,7 +2,7 @@ import { explainerSchema } from '@code-comprehension/quiz-contract';
 import { z } from 'zod';
 import { productScopeKinds } from '../product/constants.js';
 import { bankSchema, relativeSourcePath } from '../product/schemas.js';
-import { productExplainerIssues } from './product/constants.js';
+import { productExplainerIssues } from './constants.js';
 export const productExplainerPlanSchema = z
   .strictObject({
     scopes: z.array(bankSchema.shape.scope).min(1).max(12),

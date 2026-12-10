@@ -1,8 +1,9 @@
-import type { ExplainerTheme } from '../theme';
-import { Txt } from '@motion-canvas/2d';
 import type { ExplainerScene } from '@code-comprehension/quiz-contract';
-import { createDemo, createNode, placeNodes, type SceneBeat } from '../visuals';
+import { Txt } from '@motion-canvas/2d';
 import { createFlow } from '../flow';
+import type { ExplainerTheme } from '../types.ts';
+import { type SceneBeat } from '../types.ts';
+import { createDemo, createNode, placeNodes } from '../visuals';
 
 export function createDiagramScene(scene: ExplainerScene, palette: ExplainerTheme) {
   const nodes = [];
