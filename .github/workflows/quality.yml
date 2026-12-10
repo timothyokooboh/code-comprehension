@@ -17,8 +17,8 @@ env:
   HUSKY: '0'
 
 jobs:
-  quality:
-    name: Quality checks
+  checks:
+    name: Build and tests
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -63,7 +63,7 @@ jobs:
 
   runtime-compatibility:
     name: Runtime Node ${{ matrix.node }}
-    needs: quality
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -95,3 +95,15 @@ jobs:
           node-version: '24.13.0'
       - name: Exercise installed runtime with consumer Node version
         run: pnpm test:unit
+
+  quality:
+    name: Quality checks
+    if: always()
+    needs: [checks, runtime-compatibility]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require build and every supported runtime
+        env:
+          BUILD_RESULT: ${{ needs.checks.result }}
+          RUNTIME_RESULT: ${{ needs.runtime-compatibility.result }}
+        run: test "$BUILD_RESULT" = success && test "$RUNTIME_RESULT" = success
