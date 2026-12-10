@@ -1,5 +1,4 @@
 export const diagramErrorCodes = { renderFailed: 'diagram_render_failed' } as const;
-export type DiagramErrorCode = (typeof diagramErrorCodes)[keyof typeof diagramErrorCodes];
 
 export class DiagramError extends Error {
   readonly code = diagramErrorCodes.renderFailed;

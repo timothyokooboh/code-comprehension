@@ -12,8 +12,6 @@ export * from './modules/explainer/constants.ts';
 export * from './modules/explainer/schemas.ts';
 export * from './modules/explainer/timeline.ts';
 export type * from './modules/explainer/types.ts';
-export * from './modules/explainer/visuals/constants.ts';
-export type * from './modules/explainer/visuals/types.ts';
 export * from './modules/quiz/constants.ts';
 export * from './modules/quiz/schemas.ts';
 export * from './modules/quiz/scoring.ts';

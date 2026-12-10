@@ -1,9 +1,9 @@
+import { assessmentPaths } from '@code-comprehension/quiz-contract';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { constants as status } from 'node:http2';
-import { assessmentPaths } from '@code-comprehension/quiz-contract';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { QuizValidationError } from '../../shared/load-quiz.js';
-import type { AssessmentState } from './state.js';
+import type { AssessmentState } from './types.js';
 
 const maximumRequestBytes = 64 * 1024;
 

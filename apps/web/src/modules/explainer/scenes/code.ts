@@ -1,10 +1,10 @@
-import type { ExplainerTheme } from '../theme';
-import { waitFor } from '@motion-canvas/core';
 import { sceneKinds, type Explainer, type ExplainerScene } from '@code-comprehension/quiz-contract';
+import { waitFor } from '@motion-canvas/core';
+import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
+import type { ExplainerTheme } from '../types.ts';
+import { type SceneBeat } from '../types.ts';
 import { sceneCodeLines } from './evidence';
 import { createEditor } from './panel';
-import { type SceneBeat } from '../visuals';
-import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
 
 export function createCodeScene(
   scene: ExplainerScene,

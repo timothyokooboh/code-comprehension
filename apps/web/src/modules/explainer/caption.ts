@@ -1,6 +1,6 @@
 import { Node, Txt } from '@motion-canvas/2d';
 import { easeOutCubic, tween, waitFor } from '@motion-canvas/core';
-import type { ExplainerTheme } from './theme';
+import type { ExplainerTheme } from './types.ts';
 
 const captionWidth = 1120;
 const entranceSeconds = 0.24;

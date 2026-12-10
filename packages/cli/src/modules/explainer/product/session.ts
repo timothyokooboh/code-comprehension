@@ -4,7 +4,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { CliError, cliErrorCodes } from '../../../shared/errors.js';
 import { projectRoot } from '../../product/project.js';
 import { ExplainerValidationError, readExplainerJson } from '../load.js';
-import { productExplainerFiles as files, productExplainerStatuses } from './constants.js';
+import { productExplainerFiles as files, productExplainerStatuses } from '../constants.js';
 import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
 import { productExplainerManifestSchema, productExplainerPlanSchema } from '../schemas.js';
 

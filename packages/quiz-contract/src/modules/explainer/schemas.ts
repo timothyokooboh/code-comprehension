@@ -2,10 +2,15 @@ import { z } from 'zod';
 import { changeComparisonSchema } from '../change/schemas.ts';
 import { evidenceListSchema, sourceReferenceSchema } from '../code-evidence/schemas.ts';
 import { assessmentTypes } from '../quiz/constants.ts';
-import { explainerIssueCodes, explainerLimits } from './constants.ts';
+import {
+  explainerIssueCodes,
+  explainerLimits,
+  repairStates,
+  sceneKinds,
+  sceneVisualLimits,
+} from './constants.ts';
 import type { SourceReference } from '../code-evidence/types.ts';
-import { repairStates, sceneKinds, sceneVisualLimits } from './visuals/constants.ts';
-import type { BeatVisual, SceneVisual } from './visuals/types.ts';
+import type { BeatVisual, SceneVisual } from './types.ts';
 const label = z.string().trim().min(1).max(60);
 const visualIdentifier = z
   .string()

@@ -1,11 +1,15 @@
-import { diagramErrorCodes, type DiagramErrorCode } from '../diagrams/render-diagram.ts';
-import { quizLoadErrorCodes, type QuizLoadErrorCode } from '../../modules/quiz/api/quiz-errors.ts';
-import { questionTypes, reviewErrors, reviewStates } from '@code-comprehension/quiz-contract';
 import {
-  runtimeErrorCodes,
-  type RuntimeErrorCode,
-} from '../../modules/runtime/api/runtime-errors.ts';
-import { applicationName } from '@code-comprehension/quiz-contract';
+  applicationName,
+  questionTypes,
+  reviewErrors,
+  reviewStates,
+} from '@code-comprehension/quiz-contract';
+import { quizLoadErrorCodes } from '../../modules/quiz/api/quiz-errors.ts';
+import { type QuizLoadErrorCode } from '../../modules/quiz/types.ts';
+import { runtimeErrorCodes } from '../../modules/runtime/api/runtime-errors.ts';
+import { type RuntimeErrorCode } from '../../modules/runtime/types.ts';
+import { diagramErrorCodes } from '../diagrams/render-diagram.ts';
+import { type DiagramErrorCode } from '../types.ts';
 
 export const messages = {
   speech: {

@@ -1,7 +1,7 @@
-import type { ExplainerTheme } from '../theme';
 import { sceneKinds, type Explainer, type ExplainerScene } from '@code-comprehension/quiz-contract';
-import { createDiagramScene } from './diagram';
+import type { ExplainerTheme } from '../types.ts';
 import { createCodeScene } from './code';
+import { createDiagramScene } from './diagram';
 import { createRepairScene } from './repair';
 import { createSamplingScene } from './sampling';
 

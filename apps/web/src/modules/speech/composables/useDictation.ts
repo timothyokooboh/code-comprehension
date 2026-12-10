@@ -5,10 +5,8 @@ import {
   recognitionError,
   speechErrors,
   speechStates,
-  type Recognition,
-  type SpeechError,
-  type SpeechState,
 } from '../recognition';
+import { type Recognition, type SpeechError, type SpeechState } from '../types.ts';
 
 const finishTimeoutMs = 5_000;
 const startupTimeoutMs = 15_000;

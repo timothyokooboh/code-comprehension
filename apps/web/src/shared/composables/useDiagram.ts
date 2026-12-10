@@ -1,15 +1,8 @@
 import { onMounted, onScopeDispose, readonly, ref } from 'vue';
-import {
-  renderDiagram,
-  diagramErrorCodes,
-  type DiagramErrorCode,
-} from '../diagrams/render-diagram';
+import { diagramErrorCodes, renderDiagram } from '../diagrams/render-diagram';
+import type { DiagramState } from '../types.ts';
 
 export const diagramStates = { loading: 'loading', ready: 'ready', failed: 'failed' } as const;
-type DiagramState =
-  | { status: typeof diagramStates.loading }
-  | { status: typeof diagramStates.ready; url: string }
-  | { status: typeof diagramStates.failed; errorCode: DiagramErrorCode };
 
 export function useDiagram(source: string) {
   const state = ref<DiagramState>({ status: diagramStates.loading });

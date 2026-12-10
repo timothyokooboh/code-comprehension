@@ -1,20 +1,15 @@
 import {
-  validQuestionSelection,
+  type Answers,
   assessmentTypes,
   questionTypes,
   type Quiz,
-  type Answers,
   reviewLimits,
   reviewTimings,
+  validQuestionSelection,
 } from '@code-comprehension/quiz-contract';
+import type { Attempt } from '../types.ts';
 
 const storageKey = 'code-comprehension:current-attempt:v1';
-type Attempt = {
-  questionIds: string[];
-  answers: Map<string, string[]>;
-  submitted: boolean;
-  attemptId?: string;
-};
 
 function parseAnswers(value: unknown, quiz: Quiz): Map<string, string[]> | null {
   if (!Array.isArray(value)) return null;

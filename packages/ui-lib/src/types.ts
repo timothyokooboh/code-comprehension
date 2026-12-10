@@ -1,3 +1,5 @@
+export type ChoiceTone = 'neutral' | 'selected' | 'correct' | 'incorrect';
+
 export interface ButtonHandle {
   focus(options?: FocusOptions): void;
 }

@@ -1,3 +1,4 @@
+import type { CliErrorCode } from './types.js';
 export const cliErrorCodes = {
   productExplainerSessionInvalid: 'product_explainer_session_invalid',
   productExplainerStorageFailed: 'product_explainer_storage_failed',
@@ -40,8 +41,6 @@ export const cliErrorCodes = {
   startupFailed: 'startup_failed',
   shutdownFailed: 'shutdown_failed',
 } as const;
-
-export type CliErrorCode = (typeof cliErrorCodes)[keyof typeof cliErrorCodes];
 
 export class CliError extends Error {
   constructor(

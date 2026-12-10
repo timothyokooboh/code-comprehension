@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChoiceTone } from './choice';
+import type { ChoiceTone } from './types.ts';
 defineProps<{ tone?: ChoiceTone; disabled?: boolean }>();
 </script>
 <template>

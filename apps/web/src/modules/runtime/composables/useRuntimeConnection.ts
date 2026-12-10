@@ -1,20 +1,13 @@
 import { onMounted, onScopeDispose, readonly, ref } from 'vue';
 import { requestRuntimeStatus } from '../api/runtime';
-import {
-  RuntimeConnectionError,
-  runtimeErrorCodes,
-  type RuntimeErrorCode,
-} from '../api/runtime-errors';
+import { RuntimeConnectionError, runtimeErrorCodes } from '../api/runtime-errors';
+import type { ConnectionState } from '../types.ts';
 
 export const connectionStates = {
   connecting: 'connecting',
   connected: 'connected',
   failed: 'failed',
 } as const;
-
-type ConnectionState =
-  | { status: typeof connectionStates.connecting | typeof connectionStates.connected }
-  | { status: typeof connectionStates.failed; errorCode: RuntimeErrorCode };
 
 export function useRuntimeConnection() {
   const state = ref<ConnectionState>({ status: connectionStates.connecting });

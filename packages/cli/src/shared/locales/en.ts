@@ -1,5 +1,6 @@
 import { applicationName } from '@code-comprehension/quiz-contract';
-import { cliErrorCodes, type CliErrorCode } from '../errors.js';
+import { cliErrorCodes } from '../errors.js';
+import { type CliErrorCode } from '../types.js';
 
 export const messages = {
   explainer: {

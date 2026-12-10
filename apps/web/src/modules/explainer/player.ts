@@ -1,25 +1,20 @@
-import { readExplainerTheme } from './theme';
+import type { Explainer } from '@code-comprehension/quiz-contract';
 import {
   bootstrap,
+  LogLevel,
   MetaFile,
-  ValueDispatcher,
   Player,
   Stage,
+  ValueDispatcher,
   Vector2,
-  LogLevel,
-  type LogPayload,
   type FullSceneDescription,
+  type LogPayload,
 } from '@motion-canvas/core';
-import type { Explainer } from '@code-comprehension/quiz-contract';
 import { createWalkthrough, presentation } from './scene';
+import { readExplainerTheme } from './theme';
+import type { PlayerEvents } from './types.ts';
 
-type Events = {
-  ready: () => void;
-  failed: () => void;
-  frame: (seconds: number) => void;
-  playing: (value: boolean) => void;
-};
-export function mountPlayer(container: HTMLElement, data: Explainer, events: Events) {
+export function mountPlayer(container: HTMLElement, data: Explainer, events: PlayerEvents) {
   const theme = readExplainerTheme(container);
   const scene = createWalkthrough(
     data,

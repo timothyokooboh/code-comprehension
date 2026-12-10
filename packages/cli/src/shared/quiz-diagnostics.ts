@@ -3,7 +3,7 @@ import {
   quizIssueCodes,
   type QuizValidationIssue,
 } from '@code-comprehension/quiz-contract';
-import { productExplainerIssues } from '../modules/explainer/product/constants.js';
+import { productExplainerIssues } from '../modules/explainer/constants.js';
 import { messages } from './locales/en.js';
 
 function describeIssue(issue: QuizValidationIssue) {

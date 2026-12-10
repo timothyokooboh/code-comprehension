@@ -1,15 +1,17 @@
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
-import { randomUUID } from 'node:crypto';
 import {
-  reviewStates,
   questionTypes,
-  type Quiz,
+  reviewStates,
   type AssessmentSource,
+  type Quiz,
 } from '@code-comprehension/quiz-contract';
-import { createAssessmentState } from '../assessment/state.js';
+import { randomUUID } from 'node:crypto';
+import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { loadRevision } from '../assessment/source.js';
-import { openRecovery, type RecoveryData } from './recovery.js';
-import { createWrittenReview, type SavedReview } from './state.js';
+import { createAssessmentState } from '../assessment/state.js';
+import { openRecovery } from './recovery.js';
+import type { RecoveryData } from './types.js';
+import { createWrittenReview } from './state.js';
+import { type SavedReview } from './types.js';
 
 /** Owns the atomic boundary between assessment identity, accepted work, and recovery. */
 export function createReviewSession(

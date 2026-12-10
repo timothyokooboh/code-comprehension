@@ -1,8 +1,8 @@
-import type { ExplainerTheme } from './theme';
+import type { ExplainerScene } from '@code-comprehension/quiz-contract';
 import { Circle, Line } from '@motion-canvas/2d';
 import { all, tween, type ThreadGenerator } from '@motion-canvas/core';
-import type { ExplainerScene } from '@code-comprehension/quiz-contract';
-import { type NodePlacement, type SceneBeat } from './visuals';
+import type { ExplainerTheme } from './types.ts';
+import { type NodePlacement, type SceneBeat } from './types.ts';
 
 export function createFlow(
   scene: ExplainerScene,

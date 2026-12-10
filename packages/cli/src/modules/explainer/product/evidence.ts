@@ -3,7 +3,7 @@ import { messages } from '../../../shared/locales/en.js';
 import { productScopeKinds } from '../../product/constants.js';
 import { projectGit } from '../../product/project.js';
 import { captureSourceInventory } from '../../product/sources.js';
-import type { ProductExplainerPlan } from './types.js';
+import type { ProductExplainerPlan } from '../types.js';
 
 export function productExplainerScope(plan: ProductExplainerPlan) {
   return plan.scopes.map((scope) =>

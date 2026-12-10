@@ -1,13 +1,14 @@
-import { constants as httpStatus } from 'node:http2';
-import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
-  reviewProtocolVersion,
   reviewErrors,
-  reviewPaths,
   reviewLimits,
+  reviewPaths,
+  reviewProtocolVersion,
 } from '@code-comprehension/quiz-contract';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { constants as httpStatus } from 'node:http2';
 import { sendJson } from '../assessment/http.js';
-import { ReviewError, type WrittenReview } from './state.js';
+import { ReviewError } from './state.js';
+import { type WrittenReview } from './types.js';
 
 async function readBody(request: IncomingMessage) {
   if (request.headers['content-type'] !== 'application/json')

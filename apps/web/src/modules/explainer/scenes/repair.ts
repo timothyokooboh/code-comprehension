@@ -1,9 +1,9 @@
-import type { ExplainerTheme } from '../theme';
+import { repairStates, sceneKinds, type ExplainerScene } from '@code-comprehension/quiz-contract';
 import { Txt } from '@motion-canvas/2d';
 import { waitFor } from '@motion-canvas/core';
-import { sceneKinds, repairStates, type ExplainerScene } from '@code-comprehension/quiz-contract';
+import type { ExplainerTheme } from '../types.ts';
+import { type SceneBeat } from '../types.ts';
 import { createEditor } from './panel';
-import { type SceneBeat } from '../visuals';
 
 export function createRepairScene(scene: ExplainerScene, palette: ExplainerTheme) {
   if (scene.visual?.kind !== sceneKinds.repair) throw new TypeError('Expected repair scene');

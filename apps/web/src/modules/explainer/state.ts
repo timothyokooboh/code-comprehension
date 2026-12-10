@@ -3,4 +3,3 @@ export const explainerStates = {
   ready: 'ready',
   failed: 'failed',
 } as const;
-export type ExplainerState = (typeof explainerStates)[keyof typeof explainerStates];

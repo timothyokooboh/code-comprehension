@@ -1,7 +1,7 @@
 import { questionTypes } from './constants.ts';
+import type { Answers } from './types.ts';
 import { type McqQuestion, type Quiz } from './types.ts';
 
-export type Answers = ReadonlyMap<string, readonly string[]>;
 const percentageScale = 100;
 
 function isCorrect(question: McqQuestion, selection: readonly string[]) {
@@ -30,5 +30,3 @@ export function scoreQuiz(quiz: Quiz, answers: Answers) {
     questions,
   };
 }
-
-export type QuizResult = ReturnType<typeof scoreQuiz>;
