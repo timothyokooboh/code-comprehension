@@ -5,12 +5,15 @@ Check whether you can explain your branch's changes before making a pull request
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $change-quiz
 ```
+
 ```sh [Claude Code]
 /change-quiz
 ```
+
 :::
 
 Or ask naturally

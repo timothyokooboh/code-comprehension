@@ -19,13 +19,27 @@
     "docs:dev": "pnpm --filter @code-comprehension/docs dev",
     "docs:build": "pnpm --filter @code-comprehension/docs build",
     "docs:preview": "pnpm --filter @code-comprehension/docs preview",
-    "docs:test": "pnpm docs:build && playwright test --config playwright.docs.config.ts"
+    "docs:test": "pnpm docs:build && playwright test --config playwright.docs.config.ts",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "prepare": "node .husky/install.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.1",
     "@types/node": "^24.0.0",
     "esbuild": "^0.28.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "5.1.0"
   }
 }

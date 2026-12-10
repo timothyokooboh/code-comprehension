@@ -2,7 +2,10 @@ import { onMounted, onScopeDispose, readonly, ref, watch, type ComputedRef, type
 import { questionTypes, type Quiz } from '@code-comprehension/quiz-contract';
 import { publishAssessmentDisplay } from '../api/assessment';
 
-export function useAssessmentDisplay(assessment: ComputedRef<Quiz>, attemptId?: Readonly<Ref<string | undefined>>) {
+export function useAssessmentDisplay(
+  assessment: ComputedRef<Quiz>,
+  attemptId?: Readonly<Ref<string | undefined>>,
+) {
   const unavailable = ref(false);
   const controller = new AbortController();
   let queued = false;
@@ -14,9 +17,19 @@ export function useAssessmentDisplay(assessment: ComputedRef<Quiz>, attemptId?: 
     while (queued && !controller.signal.aborted) {
       queued = false;
       const quiz = assessment.value;
-      if (!quiz.runtimeRevision || quiz.questions.some(question => question.type === questionTypes.written) && !attemptId?.value) continue;
+      if (
+        !quiz.runtimeRevision ||
+        (quiz.questions.some((question) => question.type === questionTypes.written) &&
+          !attemptId?.value)
+      )
+        continue;
       try {
-        await publishAssessmentDisplay(quiz.runtimeRevision, quiz.questions.map(({ id }) => id), controller.signal, attemptId?.value);
+        await publishAssessmentDisplay(
+          quiz.runtimeRevision,
+          quiz.questions.map(({ id }) => id),
+          controller.signal,
+          attemptId?.value,
+        );
         unavailable.value = false;
       } catch {
         if (!controller.signal.aborted) unavailable.value = true;

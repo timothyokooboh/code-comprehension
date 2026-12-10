@@ -6,7 +6,9 @@ test('the built application renders and connects to its local server', async ({ 
   try {
     await page.goto(app.url);
     await expect(page).toHaveTitle('Code Comprehension');
-    await expect(page.getByRole('heading', { name: 'Code Comprehension', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Code Comprehension', exact: true }),
+    ).toBeVisible();
     await expect(page.getByRole('status')).toHaveText('Connected locally');
     await expect(page.getByRole('heading', { name: 'No assessment loaded' })).toBeVisible();
   } finally {
@@ -28,7 +30,9 @@ test('an unavailable runtime shows recovery guidance', async ({ page }) => {
   }
 });
 
-test('a malformed runtime response shows recovery guidance instead of a connection', async ({ page }) => {
+test('a malformed runtime response shows recovery guidance instead of a connection', async ({
+  page,
+}) => {
   const app = await launchCli();
   try {
     await page.route('**/api/status', (route) => route.fulfill({ json: { status: 'ready' } }));
@@ -48,7 +52,9 @@ test('assessment recovery fits a phone and reloads after the server recovers', a
     await page.goto(app.url);
     await expect(page.getByRole('heading', { name: 'Let’s reconnect your quiz.' })).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
     await page.unroute('**/api/quiz');
     await page.getByRole('button', { name: 'Reload page' }).click();
     await expect(page.getByRole('heading', { name: 'No assessment loaded' })).toBeVisible();

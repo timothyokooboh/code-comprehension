@@ -9,7 +9,10 @@ test('the CLI loads a valid quiz file into the local assessment session', async 
   try {
     const response = await fetch(`${app.url}/api/quiz`);
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ id: 'payment-retries', questions: [{ id: 'retry' }, { id: 'guarantees' }] });
+    expect(await response.json()).toMatchObject({
+      id: 'payment-retries',
+      questions: [{ id: 'retry' }, { id: 'guarantees' }],
+    });
   } finally {
     await app.stop();
   }

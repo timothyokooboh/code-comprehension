@@ -1,4 +1,9 @@
-import { sceneVisualSchema, beatVisualSchema, visualIssues, sceneVisualIssue } from './explainer-visual.ts';
+import {
+  sceneVisualSchema,
+  beatVisualSchema,
+  visualIssues,
+  sceneVisualIssue,
+} from './explainer-visual.ts';
 import { z } from 'zod';
 import { sourceReferenceSchema, evidenceListSchema } from './code-evidence.ts';
 import { assessmentTypes } from './quiz.ts';
@@ -26,8 +31,12 @@ export const explainerIssueCodes = {
 } as const;
 const text = z.string().trim().min(1);
 const identifier = text.max(64).regex(/^[a-zA-Z0-9_-]+$/);
-const reference = sourceReferenceSchema.refine(value =>
-  value.path.length <= 512 && /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/.test(value.path), {path: ['path']});
+const reference = sourceReferenceSchema.refine(
+  (value) =>
+    value.path.length <= 512 &&
+    /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/.test(value.path),
+  { path: ['path'] },
+);
 const references = z.array(reference).min(1).max(32);
 const edgeSchema = z.strictObject({ from: identifier, to: identifier });
 const demoStateSchema = z.strictObject({
@@ -81,9 +90,7 @@ export const explainerSchema = z
     companion: z.strictObject({
       paragraphs: z.array(text.max(6000)).min(1).max(12),
       references,
-      diagram: z
-        .strictObject({ format: z.literal('mermaid'), source: text.max(8000) })
-        .optional(),
+      diagram: z.strictObject({ format: z.literal('mermaid'), source: text.max(8000) }).optional(),
     }),
   })
   .superRefine((value, context) => {
@@ -94,62 +101,46 @@ export const explainerSchema = z
       explainerLimits.durationSeconds
     )
       issue(['scenes'], explainerIssueCodes.duration);
-    const words = value.companion.paragraphs
-      .join(' ')
-      .split(/\s+/u)
-      .filter(Boolean).length;
+    const words = value.companion.paragraphs.join(' ').split(/\s+/u).filter(Boolean).length;
     if (words > explainerLimits.companionWords)
       issue(['companion', 'paragraphs'], explainerIssueCodes.words);
     if (
       (value.type === assessmentTypes.change) !== Boolean(value.comparison) ||
       (value.comparison &&
         (value.comparison.head !== value.snapshot.revision ||
-          value.comparison.includesUncommitted !==
-            value.snapshot.includesUncommitted))
+          value.comparison.includesUncommitted !== value.snapshot.includesUncommitted))
     )
       issue(['comparison'], explainerIssueCodes.comparison);
     const ids = new Set<string>();
     value.scenes.forEach((scene, index) => {
-      if (ids.has(scene.id))
-        issue(['scenes', index, 'id'], explainerIssueCodes.reference);
+      if (ids.has(scene.id)) issue(['scenes', index, 'id'], explainerIssueCodes.reference);
       ids.add(scene.id);
-      visualIssues(scene).forEach(path => issue(['scenes', index, ...path], explainerIssueCodes.visual));
+      visualIssues(scene).forEach((path) =>
+        issue(['scenes', index, ...path], explainerIssueCodes.visual),
+      );
       const nodes = new Set(scene.nodes.map((node) => node.id));
       if (nodes.size !== scene.nodes.length)
         issue(['scenes', index, 'nodes'], explainerIssueCodes.reference);
       if (
         scene.edges.some(
-          (edge) =>
-            !nodes.has(edge.from) ||
-            !nodes.has(edge.to) ||
-            edge.from === edge.to,
+          (edge) => !nodes.has(edge.from) || !nodes.has(edge.to) || edge.from === edge.to,
         )
       )
         issue(['scenes', index, 'edges'], explainerIssueCodes.reference);
       if (scene.demo && !nodes.has(scene.demo.nodeId))
-        issue(
-          ['scenes', index, 'demo', 'nodeId'],
-          explainerIssueCodes.reference,
-        );
+        issue(['scenes', index, 'demo', 'nodeId'], explainerIssueCodes.reference);
       scene.beats.forEach((beat, beatIndex) => {
         if (Boolean(scene.demo) !== Boolean(beat.demo))
-          issue(
-            ['scenes', index, 'beats', beatIndex, 'demo'],
-            explainerIssueCodes.demo,
-          );
+          issue(['scenes', index, 'beats', beatIndex, 'demo'], explainerIssueCodes.demo);
         if (
           beat.activeEdges?.some(
             (edge) =>
               !scene.edges.some(
-                (candidate) =>
-                  candidate.from === edge.from && candidate.to === edge.to,
+                (candidate) => candidate.from === edge.from && candidate.to === edge.to,
               ),
           )
         )
-          issue(
-            ['scenes', index, 'beats', beatIndex, 'activeEdges'],
-            explainerIssueCodes.flow,
-          );
+          issue(['scenes', index, 'beats', beatIndex, 'activeEdges'], explainerIssueCodes.flow);
         if (
           beat.activeNodes.some((id) => !nodes.has(id)) ||
           new Set(beat.activeNodes).size !== beat.activeNodes.length
@@ -164,10 +155,7 @@ export const explainerSchema = z
 export type Explainer = z.infer<typeof explainerSchema>;
 export type ExplainerScene = Explainer['scenes'][number];
 export function explainerDuration(explainer: Explainer) {
-  return explainer.scenes.reduce(
-    (total, scene) => total + sceneDuration(scene),
-    0,
-  );
+  return explainer.scenes.reduce((total, scene) => total + sceneDuration(scene), 0);
 }
 export function explainerChapters(explainer: Explainer) {
   let start = 0;

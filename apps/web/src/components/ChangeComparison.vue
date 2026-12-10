@@ -9,9 +9,24 @@ defineProps<{ comparison: ChangeComparison }>();
   <section :aria-label="messages.changeComparison.label" class="mt-5 border-y border-line py-4">
     <h3 class="eyebrow">{{ messages.changeComparison.label }}</h3>
     <dl class="mt-3 space-y-3 text-xs">
-      <div><dt class="text-muted">{{ messages.changeComparison.target }}</dt><dd class="mt-1 break-all font-mono">{{ comparison.target }}</dd></div>
-      <div><dt class="text-muted">{{ messages.changeComparison.baseline }}</dt><dd class="mt-1 break-all font-mono">{{ comparison.baseline }}</dd></div>
-      <div><dt class="text-muted">{{ messages.changeComparison.uncommitted }}</dt><dd class="mt-1">{{ comparison.includesUncommitted ? messages.changeComparison.included : messages.changeComparison.none }}</dd></div>
+      <div>
+        <dt class="text-muted">{{ messages.changeComparison.target }}</dt>
+        <dd class="mt-1 break-all font-mono">{{ comparison.target }}</dd>
+      </div>
+      <div>
+        <dt class="text-muted">{{ messages.changeComparison.baseline }}</dt>
+        <dd class="mt-1 break-all font-mono">{{ comparison.baseline }}</dd>
+      </div>
+      <div>
+        <dt class="text-muted">{{ messages.changeComparison.uncommitted }}</dt>
+        <dd class="mt-1">
+          {{
+            comparison.includesUncommitted
+              ? messages.changeComparison.included
+              : messages.changeComparison.none
+          }}
+        </dd>
+      </div>
     </dl>
   </section>
 </template>

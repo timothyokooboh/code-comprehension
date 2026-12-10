@@ -2,11 +2,16 @@ import { expect, test } from '@playwright/test';
 import { resolve } from 'node:path';
 import { launchCli } from '../support/cli.js';
 
-test('shared fields connect labels, help and errors while preserving textarea limits', async ({ page }) => {
+test('shared fields connect labels, help and errors while preserving textarea limits', async ({
+  page,
+}) => {
   const app = await launchCli(['--dev-ui', resolve('apps/web')]);
   try {
     await page.goto(app.url);
-    await page.evaluate(async path => (await import(/* @vite-ignore */ path)).mount(), `/@fs/${resolve('packages/ui-lib/tests/answers.ts')}`);
+    await page.evaluate(
+      async (path) => (await import(/* @vite-ignore */ path)).mount(),
+      `/@fs/${resolve('packages/ui-lib/tests/answers.ts')}`,
+    );
     const answer = page.getByRole('textbox', { name: 'Response' });
     await expect(answer).toHaveAccessibleDescription('Explain your reasoning');
     await answer.fill('abcdefghijklmnop');
@@ -18,7 +23,9 @@ test('shared fields connect labels, help and errors while preserving textarea li
     await expect(answer).toHaveAttribute('aria-invalid', 'true');
     await page.getByRole('button', { name: 'Lock' }).click();
     await expect(answer).not.toBeEditable();
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });
 
 test('checkbox marks stay centered before and after submission', async ({ page }) => {
@@ -40,5 +47,7 @@ test('checkbox marks stay centered before and after submission', async ({ page }
       expect(Math.abs(icon!.y + icon!.height / 2 - box!.y - box!.height / 2)).toBeLessThan(0.5);
       if (submitted) await expect(checkbox).toBeDisabled();
     }
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });

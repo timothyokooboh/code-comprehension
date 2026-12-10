@@ -9,7 +9,8 @@ async function copyUi() {
   await mkdir(artifacts, { recursive: true });
   const directory = await mkdtemp(join(artifacts, 'development-ui-'));
   await cp(resolve('apps/web'), directory, {
-    recursive: true, filter: path => !['node_modules', 'dist'].includes(basename(path)),
+    recursive: true,
+    filter: (path) => !['node_modules', 'dist'].includes(basename(path)),
   });
   await symlink(resolve('apps/web/node_modules'), join(directory, 'node_modules'), 'dir');
   const tsconfig = JSON.parse(await readFile(join(directory, 'tsconfig.json'), 'utf8'));
@@ -18,10 +19,17 @@ async function copyUi() {
   return directory;
 }
 
-test('live UI edits and reloads preserve mixed answers and the active review attempt', async ({ page }) => {
+test('live UI edits and reloads preserve mixed answers and the active review attempt', async ({
+  page,
+}) => {
   test.setTimeout(60_000);
   const directory = await copyUi();
-  let app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json'), '--dev-ui', directory]);
+  let app = await launchCli([
+    '--quiz',
+    resolve('tests/fixtures/mixed-quiz.json'),
+    '--dev-ui',
+    directory,
+  ]);
   try {
     await page.goto(app.url);
     const radio = page.getByRole('radio').first();
@@ -31,20 +39,36 @@ test('live UI edits and reloads preserve mixed answers and the active review att
     await page.getByRole('checkbox').nth(1).check();
     await answer.fill('The payment could succeed before the response is lost.');
     const sessionBefore = await (await page.request.get(`${app.url}/api/review/session`)).json();
-    await page.evaluate(() => { (window as unknown as { liveMarker: boolean }).liveMarker = true; });
+    await page.evaluate(() => {
+      (window as unknown as { liveMarker: boolean }).liveMarker = true;
+    });
 
     const component = join(directory, 'src/components/WrittenAnswer.vue');
     const source = await readFile(component, 'utf8');
-    await writeFile(component, source.replace('class="answer-editor"', 'class="answer-editor" data-live-update="ready" style="--radius-editor: 1.125rem"'));
+    await writeFile(
+      component,
+      source.replace(
+        'class="answer-editor"',
+        'class="answer-editor" data-live-update="ready" style="--radius-editor: 1.125rem"',
+      ),
+    );
     await expect(page.locator('[data-live-update="ready"]')).toBeVisible();
     await expect(answer).toHaveCSS('border-radius', '18px');
-    expect(await page.evaluate(() => (window as unknown as { liveMarker: boolean }).liveMarker)).toBe(true);
+    expect(
+      await page.evaluate(() => (window as unknown as { liveMarker: boolean }).liveMarker),
+    ).toBe(true);
     await expect(radio).toBeChecked();
     await expect(answer).toHaveValue('The payment could succeed before the response is lost.');
 
     // A catalog edit can invalidate the whole page rather than just one SFC.
     const catalog = join(directory, 'src/locales/en.ts');
-    await writeFile(catalog, (await readFile(catalog, 'utf8')).replace('Explain what happens and why…', 'Explain your reasoning…'));
+    await writeFile(
+      catalog,
+      (await readFile(catalog, 'utf8')).replace(
+        'Explain what happens and why…',
+        'Explain your reasoning…',
+      ),
+    );
     await expect(answer).toHaveAttribute('placeholder', 'Explain your reasoning…');
     await expect(radio).toBeChecked();
     await expect(answer).toHaveValue('The payment could succeed before the response is lost.');

@@ -15,5 +15,7 @@ await build({
   target: 'node24',
   external: ['open', 'commander'],
 });
-await cp(new URL('../apps/web/dist/', import.meta.url), new URL('web/', output), { recursive: true });
+await cp(new URL('../apps/web/dist/', import.meta.url), new URL('web/', output), {
+  recursive: true,
+});
 await chmod(new URL('index.js', output), 0o755);

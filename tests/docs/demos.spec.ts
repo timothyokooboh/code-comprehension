@@ -22,7 +22,7 @@ test('mobile playback keeps controls compact and accessible', async ({ page }) =
 
 test('the explainer plays, pauses and exposes chapter navigation', async ({ page }) => {
   const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   const demo = page.frameLocator('iframe');
   const play = demo.getByRole('button', { name: 'Play', exact: true });
@@ -38,11 +38,15 @@ test('the explainer plays, pauses and exposes chapter navigation', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('the static quiz scores answers, opens evidence and retakes without an API', async ({ page }) => {
+test('the static quiz scores answers, opens evidence and retakes without an API', async ({
+  page,
+}) => {
   const apiRequests: string[] = [];
   const errors: string[] = [];
-  page.on('request', request => { if (request.url().includes('/api/')) apiRequests.push(request.url()); });
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', (request) => {
+    if (request.url().includes('/api/')) apiRequests.push(request.url());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/guide/quizzes');
   const demo = page.frameLocator('iframe');
   await expect(demo.locator('legend').first()).toHaveCSS('font-size', '19px');
@@ -53,7 +57,12 @@ test('the static quiz scores answers, opens evidence and retakes without an API'
   await expect(demo.getByText(/Score: 2 of 2/)).toBeVisible();
   await demo.getByRole('button', { name: /packages\/quiz-contract\/src\/quiz.ts/ }).click();
   await expect(demo.getByRole('dialog')).toBeVisible();
-  await expect(demo.getByRole('dialog').getByText(/correctOptionIds/).first()).toBeVisible();
+  await expect(
+    demo
+      .getByRole('dialog')
+      .getByText(/correctOptionIds/)
+      .first(),
+  ).toBeVisible();
   await page.keyboard.press('Escape');
   await demo.getByRole('button', { name: /Retake quiz/ }).click();
   await expect(demo.getByRole('button', { name: /Submit answers/ })).toBeDisabled();

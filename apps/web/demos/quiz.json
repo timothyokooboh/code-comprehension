@@ -3,9 +3,7 @@
   "id": "docs-product-demo-v1",
   "type": "product",
   "title": "Try Code Comprehension",
-  "scope": [
-    "Product quiz behaviour"
-  ],
+  "scope": ["Product quiz behaviour"],
   "questions": [
     {
       "id": "runtime",
@@ -25,9 +23,7 @@
           "text": "The runtime has asked a second model to verify the answers."
         }
       ],
-      "correctOptionIds": [
-        "structure"
-      ],
+      "correctOptionIds": ["structure"],
       "explanation": {
         "concise": "Structural validation checks the data, not whether its claims are true.",
         "detailed": "The agent checks answers against source evidence. The runtime can reject a malformed question, but a well-formed question can still contain a factual mistake. Open its code references when a claim seems wrong."
@@ -63,10 +59,7 @@
           "text": "The agent must generate a completely new bank before the retake opens."
         }
       ],
-      "correctOptionIds": [
-        "fresh",
-        "bank"
-      ],
+      "correctOptionIds": ["fresh", "bank"],
       "explanation": {
         "concise": "Retakes draw from the existing bank and prefer questions you did not just see.",
         "detailed": "A retake starts a new attempt without deleting the reusable bank. A small bank can repeat questions. Asking the agent to refresh the bank is a separate action."

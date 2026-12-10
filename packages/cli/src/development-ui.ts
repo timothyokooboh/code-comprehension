@@ -12,7 +12,9 @@ export async function startDevelopmentUi(directory: string, server: Server) {
     await access(join(root, 'index.html'));
     // Resolve from the developer's UI workspace; Vite is not a runtime dependency.
     const require = createRequire(join(root, 'package.json'));
-    const vite = await import(pathToFileURL(require.resolve('vite')).href) as { createServer: typeof createServer };
+    const vite = (await import(pathToFileURL(require.resolve('vite')).href)) as {
+      createServer: typeof createServer;
+    };
     return await vite.createServer({
       root,
       server: { middlewareMode: true, hmr: { server }, cors: false },

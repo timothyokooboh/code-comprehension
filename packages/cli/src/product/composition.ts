@@ -1,4 +1,9 @@
-import { writtenQuizSchemaVersion, questionTypes, type Question, type Quiz } from '@code-comprehension/quiz-contract';
+import {
+  writtenQuizSchemaVersion,
+  questionTypes,
+  type Question,
+  type Quiz,
+} from '@code-comprehension/quiz-contract';
 import { messages } from '../locales/en.js';
 import { CliError, cliErrorCodes } from '../errors.js';
 import { productScopeKinds, type CachedProductBank } from './bank-contract.js';
@@ -12,18 +17,40 @@ function identity(parts: string[]) {
 
 function questionContent(question: Question) {
   return JSON.stringify({
-    prompt: question.prompt.trim(), type: question.type,
-    options: question.type === questionTypes.written ? [] : question.options.map(({ text }) => text.trim()).sort(),
-    answers: question.type === questionTypes.written ? question.criteria : question.options.filter(({ id }) => question.correctOptionIds.includes(id)).map(({ text }) => text.trim()).sort(),
+    prompt: question.prompt.trim(),
+    type: question.type,
+    options:
+      question.type === questionTypes.written
+        ? []
+        : question.options.map(({ text }) => text.trim()).sort(),
+    answers:
+      question.type === questionTypes.written
+        ? question.criteria
+        : question.options
+            .filter(({ id }) => question.correctOptionIds.includes(id))
+            .map(({ text }) => text.trim())
+            .sort(),
   });
 }
 
 export function composeProductBanks(banks: AssessmentBank[], selectionSize: number): Quiz {
   const first = banks[0];
-  if (!first || (banks.length > 1 && banks.some(({ scope }) => scope.kind === productScopeKinds.general))) {
+  if (
+    !first ||
+    (banks.length > 1 && banks.some(({ scope }) => scope.kind === productScopeKinds.general))
+  ) {
     throw new CliError(cliErrorCodes.productScopesInvalid);
   }
-  if (banks.length === 1) return { ...first.quiz, selectionSize, scope: [first.scope.kind === productScopeKinds.general ? messages.product.architectureScope : first.scope.name] };
+  if (banks.length === 1)
+    return {
+      ...first.quiz,
+      selectionSize,
+      scope: [
+        first.scope.kind === productScopeKinds.general
+          ? messages.product.architectureScope
+          : first.scope.name,
+      ],
+    };
   const questions: Question[] = [];
   const byContent = new Map<string, Question>();
   const selectionGroups = banks.map((bank) => {
@@ -32,12 +59,20 @@ export function composeProductBanks(banks: AssessmentBank[], selectionSize: numb
       const content = questionContent(question);
       let combined = byContent.get(content);
       if (!combined) {
-        combined = { ...question, id: identity([bank.id, question.id]), references: [...question.references] };
+        combined = {
+          ...question,
+          id: identity([bank.id, question.id]),
+          references: [...question.references],
+        };
         byContent.set(content, combined);
         questions.push(combined);
       } else {
         for (const reference of question.references) {
-          if (!combined.references.some(({ path, line }) => path === reference.path && line === reference.line)) {
+          if (
+            !combined.references.some(
+              ({ path, line }) => path === reference.path && line === reference.line,
+            )
+          ) {
             combined.references.push(reference);
           }
         }
@@ -48,8 +83,15 @@ export function composeProductBanks(banks: AssessmentBank[], selectionSize: numb
   });
   const scope = banks.map((bank) => bank.scope.name);
   return {
-    schemaVersion: questions.some(question => question.type === questionTypes.written) ? writtenQuizSchemaVersion : first.quiz.schemaVersion, type: first.quiz.type,
-    id: identity(banks.map(({ id }) => id)), title: messages.product.combinedTitle(scope),
-    scope, selectionSize, selectionGroups, questions,
+    schemaVersion: questions.some((question) => question.type === questionTypes.written)
+      ? writtenQuizSchemaVersion
+      : first.quiz.schemaVersion,
+    type: first.quiz.type,
+    id: identity(banks.map(({ id }) => id)),
+    title: messages.product.combinedTitle(scope),
+    scope,
+    selectionSize,
+    selectionGroups,
+    questions,
   };
 }

@@ -17,7 +17,12 @@ export function createAudioMeter(stream: MediaStream, update: (levels: number[])
 
   function sample() {
     analyser.getByteTimeDomainData(samples);
-    const amplitude = Math.sqrt(samples.reduce((sum, value) => sum + ((value - unsignedSampleMidpoint) / unsignedSampleMidpoint) ** 2, 0) / samples.length);
+    const amplitude = Math.sqrt(
+      samples.reduce(
+        (sum, value) => sum + ((value - unsignedSampleMidpoint) / unsignedSampleMidpoint) ** 2,
+        0,
+      ) / samples.length,
+    );
     history.shift();
     history.push(Math.min(1, amplitude * displayGain));
     update([...history]);

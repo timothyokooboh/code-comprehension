@@ -3,7 +3,8 @@ export const cliErrorCodes = {
   productExplainerStorageFailed: 'product_explainer_storage_failed',
   productExplainerCleanupFailed: 'product_explainer_cleanup_failed',
   productExplainerChanged: 'product_explainer_changed',
-  explainerInvalid: 'explainer_invalid', explainerUnreadable: 'explainer_unreadable',
+  explainerInvalid: 'explainer_invalid',
+  explainerUnreadable: 'explainer_unreadable',
   developmentUiUnavailable: 'development_ui_unavailable',
   questionFormatInvalid: 'question_format_invalid',
   questionFormatUnavailable: 'question_format_unavailable',
@@ -40,10 +41,13 @@ export const cliErrorCodes = {
   shutdownFailed: 'shutdown_failed',
 } as const;
 
-export type CliErrorCode = typeof cliErrorCodes[keyof typeof cliErrorCodes];
+export type CliErrorCode = (typeof cliErrorCodes)[keyof typeof cliErrorCodes];
 
 export class CliError extends Error {
-  constructor(readonly code: CliErrorCode, options?: ErrorOptions) {
+  constructor(
+    readonly code: CliErrorCode,
+    options?: ErrorOptions,
+  ) {
     super(code, options);
     this.name = 'CliError';
   }

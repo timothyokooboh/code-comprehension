@@ -5,12 +5,15 @@ Learn how the current system works through a silent animated walkthrough and a s
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $product-explainer
 ```
+
 ```sh [Claude Code]
 /product-explainer
 ```
+
 :::
 
 Or ask naturally

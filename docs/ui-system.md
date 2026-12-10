@@ -13,17 +13,17 @@ catalogs and reaches primitives via props/slots; generated learning content stay
 
 ## Inventory
 
-| Control | Contract / supported treatment |
-| --- | --- |
-| BaseButton | Native click event, explicit form type, disabled, focus(); primary, neutral, secondary, panel, outline, surface, muted, inverse, light, bare; icon/round/compact and opt-in press |
-| BaseField | Label, help, error; SDK connects control accessibility |
-| BaseTextarea | String model, native attributes, fixed compact height, optional accessory spacing, focusEnd() |
-| BaseRadioGroup / BaseRadio | Controlled single value, one keyboard group, named options |
-| BaseCheckbox | Controlled boolean, named/value form participation |
-| BaseChoice | Labelled option surface; neutral, selected, correct, incorrect |
-| BaseDialog | Controlled open, title/description, trigger attributes, close label; wide/inset; content-only transitions |
-| BaseSelect | String model, labelled options, disabled; native-style trigger focus |
-| BaseSlider | Numeric model, explicit min/max/step, accessible label, disabled |
+| Control                    | Contract / supported treatment                                                                                                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BaseButton                 | Native click event, explicit form type, disabled, focus(); primary, neutral, secondary, panel, outline, surface, muted, inverse, light, bare; icon/round/compact and opt-in press |
+| BaseField                  | Label, help, error; SDK connects control accessibility                                                                                                                            |
+| BaseTextarea               | String model, native attributes, fixed compact height, optional accessory spacing, focusEnd()                                                                                     |
+| BaseRadioGroup / BaseRadio | Controlled single value, one keyboard group, named options                                                                                                                        |
+| BaseCheckbox               | Controlled boolean, named/value form participation                                                                                                                                |
+| BaseChoice                 | Labelled option surface; neutral, selected, correct, incorrect                                                                                                                    |
+| BaseDialog                 | Controlled open, title/description, trigger attributes, close label; wide/inset; content-only transitions                                                                         |
+| BaseSelect                 | String model, labelled options, disabled; native-style trigger focus                                                                                                              |
+| BaseSlider                 | Numeric model, explicit min/max/step, accessible label, disabled                                                                                                                  |
 
 There is no BaseInput: the application has no production text-input consumer.
 Details and examples live in the package READMEs.

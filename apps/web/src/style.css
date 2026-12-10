@@ -1,8 +1,8 @@
 @layer ui-sdk, theme, base, components, utilities;
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@import "@code-comprehension/ui-foundations/style.css";
+@import '@code-comprehension/ui-foundations/style.css';
 @source "../../../packages/ui-lib/src";
 
 body {
@@ -19,12 +19,25 @@ body {
   pointer-events: none;
 }
 
-.eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; line-height: 1.5; color: var(--color-muted); }
-:where(a, summary):focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+:where(a, summary):focus-visible {
+  outline: var(--focus-width) solid var(--color-ink);
+  outline-offset: var(--focus-offset);
+}
 
 /* Keep controls usable while their visual snapshots animate. */
-:root { view-transition-name: none; }
-::view-transition { pointer-events: none; }
+:root {
+  view-transition-name: none;
+}
+::view-transition {
+  pointer-events: none;
+}
 
 /* Snapshot the answer/evidence panels; keep the surrounding application stationary. */
 ::view-transition-group(*) {
@@ -32,5 +45,7 @@ body {
   animation-timing-function: var(--motion-press-easing);
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*) { animation-duration: 0s; }
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
 }

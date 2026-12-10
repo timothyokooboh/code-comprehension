@@ -3,9 +3,7 @@
   "id": "payment-retries",
   "type": "product",
   "title": "Payment retries",
-  "scope": [
-    "Payments"
-  ],
+  "scope": ["Payments"],
   "questions": [
     {
       "id": "retry",
@@ -21,9 +19,7 @@
           "text": "Create a new payment key"
         }
       ],
-      "correctOptionIds": [
-        "retry"
-      ],
+      "correctOptionIds": ["retry"],
       "explanation": {
         "concise": "The key prevents duplicate payments.",
         "detailed": "Retrying the same request reuses the idempotency key."
@@ -53,10 +49,7 @@
           "text": "Create a duplicate payment"
         }
       ],
-      "correctOptionIds": [
-        "key",
-        "record"
-      ],
+      "correctOptionIds": ["key", "record"],
       "explanation": {
         "concise": "Keep identity and results consistent.",
         "detailed": "A stable key prevents duplication and a stored response supports reconciliation."
@@ -72,9 +65,7 @@
       "id": "explain",
       "type": "written",
       "prompt": "Why does a timeout not justify a new payment key?",
-      "criteria": [
-        "Explain that the provider may already have charged."
-      ],
+      "criteria": ["Explain that the provider may already have charged."],
       "explanation": {
         "concise": "The outcome is uncertain.",
         "detailed": "The provider may charge before a response is lost. Reuse the key to avoid a duplicate."

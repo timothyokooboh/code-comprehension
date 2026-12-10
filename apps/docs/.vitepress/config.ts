@@ -11,22 +11,41 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ['README.md'],
   base: process.env.DOCS_BASE || '/',
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${process.env.DOCS_BASE || '/'}mark.svg` }]],
+  head: [
+    [
+      'link',
+      { rel: 'icon', type: 'image/svg+xml', href: `${process.env.DOCS_BASE || '/'}mark.svg` },
+    ],
+  ],
   themeConfig: {
     logo: '/mark.svg',
-    nav: [{ text: copy.guide, link: '/guide/quick-start' }, { text: copy.skills, link: '/skills/product-explainer' }],
+    nav: [
+      { text: copy.guide, link: '/guide/quick-start' },
+      { text: copy.skills, link: '/skills/product-explainer' },
+    ],
     sidebar: [
-      { text: copy.start, items: [
-        { text: copy.quickStart, link: '/guide/quick-start' },
-        { text: copy.how, link: '/guide/how-it-works' },
-      ] },
-      { text: copy.skills, items: ['product-explainer', 'product-quiz', 'change-explainer', 'change-quiz'].map(skill => ({ text: skill, link: `/skills/${skill}` })) },
-      { text: copy.use, items: [
-        { text: copy.quizzes, link: '/guide/quizzes' },
-        { text: copy.config, link: '/guide/configuration' },
-        { text: copy.updates, link: '/guide/updating' },
-        { text: copy.help, link: '/guide/troubleshooting' },
-      ] },
+      {
+        text: copy.start,
+        items: [
+          { text: copy.quickStart, link: '/guide/quick-start' },
+          { text: copy.how, link: '/guide/how-it-works' },
+        ],
+      },
+      {
+        text: copy.skills,
+        items: ['product-explainer', 'product-quiz', 'change-explainer', 'change-quiz'].map(
+          (skill) => ({ text: skill, link: `/skills/${skill}` }),
+        ),
+      },
+      {
+        text: copy.use,
+        items: [
+          { text: copy.quizzes, link: '/guide/quizzes' },
+          { text: copy.config, link: '/guide/configuration' },
+          { text: copy.updates, link: '/guide/updating' },
+          { text: copy.help, link: '/guide/troubleshooting' },
+        ],
+      },
     ],
     search: { provider: 'local' },
     outline: { label: copy.outline, level: [2, 3] },

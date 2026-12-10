@@ -37,7 +37,6 @@ Read and follow [change-evidence.md](references/change-evidence.md) for consumin
 resolution, target/baseline clarification, preparation, and evidence grounding.
 Retain the returned session directory and quiz output path for validation and cleanup.
 
-
 ## 2. Generate a proportionate assessment
 
 Read [generation.md](references/generation.md) and [quiz-format.md](references/quiz-format.md)

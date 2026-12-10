@@ -5,12 +5,15 @@ Practise explaining how your codebase behaves: what happens next, why a failure 
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $product-quiz
 ```
+
 ```sh [Claude Code]
 /product-quiz
 ```
+
 :::
 
 Or ask naturally

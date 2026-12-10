@@ -19,16 +19,9 @@ test('validated explainers launch as a fixed read-only snapshot without changing
       const response = await fetch(`${app.url}/api/explainer`);
       expect(response.status).toBe(200);
       expect(await response.json()).toMatchObject(fixture);
-      writeFileSync(
-        input,
-        JSON.stringify({ ...fixture, title: 'A later replacement' }),
-      );
-      expect(
-        (await (await fetch(`${app.url}/api/explainer`)).json()).title,
-      ).toBe(fixture.title);
-      expect(
-        (await fetch(`${app.url}/api/explainer`, { method: 'POST' })).status,
-      ).toBe(405);
+      writeFileSync(input, JSON.stringify({ ...fixture, title: 'A later replacement' }));
+      expect((await (await fetch(`${app.url}/api/explainer`)).json()).title).toBe(fixture.title);
+      expect((await fetch(`${app.url}/api/explainer`, { method: 'POST' })).status).toBe(405);
       expect(
         (
           await fetch(`${app.url}/api/explainer`, {
@@ -104,9 +97,7 @@ test('the exact aggregate ceilings are accepted, oversized data and inconsistent
     expect(validate(boundary).status).toBe(0);
     const change = { ...fixture, type: 'change' };
     expect(validate(change).stderr).toContain('comparison');
-    expect(
-      validate({ ...fixture, title: '<script>alert(1)</script>' }).status,
-    ).toBe(0);
+    expect(validate({ ...fixture, title: '<script>alert(1)</script>' }).status).toBe(0);
     writeFileSync(input, ' '.repeat(256 * 1024 + 1));
     expect(runCli(['--explainer', input]).status).toBe(1);
   } finally {
@@ -118,10 +109,7 @@ test('visual demos validate through the CLI with bounded states and grounded flo
   const directory = mkdtempSync(join(tmpdir(), 'visual-explainer-'));
   const input = join(directory, 'input.json');
   const visual = JSON.parse(
-    readFileSync(
-      new URL('../fixtures/visual-explainer.json', import.meta.url),
-      'utf8',
-    ),
+    readFileSync(new URL('../fixtures/visual-explainer.json', import.meta.url), 'utf8'),
   );
   function validate(value: unknown) {
     writeFileSync(input, JSON.stringify(value));
@@ -136,9 +124,7 @@ test('visual demos validate through the CLI with bounded states and grounded flo
     delete missingState.scenes[0].beats[1].demo;
     expect(validate(missingState).stderr).toContain('scenes.0.beats.1.demo');
     const missingEdge = structuredClone(visual);
-    missingEdge.scenes[0].beats[1].activeEdges = [
-      { from: 'browser', to: 'agent' },
-    ];
+    missingEdge.scenes[0].beats[1].activeEdges = [{ from: 'browser', to: 'agent' }];
     expect(validate(missingEdge).stderr).toContain('activeEdges');
     const oversized = structuredClone(visual);
     oversized.scenes[0].beats[0].demo.body = 'x'.repeat(161);

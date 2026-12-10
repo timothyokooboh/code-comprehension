@@ -14,13 +14,7 @@ test('a change explainer repairs invalid content, launches committed evidence, a
     repo.write('payment.ts', 'export const retries = 3;\n');
     repo.git('add', '.');
     repo.git('commit', '-m', 'retry payments');
-    const prepared = runCli([
-      '--prepare-change',
-      '--repo',
-      repo.path,
-      '--target',
-      'main',
-    ]);
+    const prepared = runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']);
     expect(prepared.status, prepared.stderr).toBe(0);
     const session = JSON.parse(prepared.stdout);
     directory = session.directory;
@@ -74,9 +68,7 @@ test('mixed final-state evidence rejects forged metadata and stale code before l
       runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']).stdout,
     );
     directory = prepared.directory;
-    expect(readFileSync(prepared.diffPath, 'utf8')).toContain(
-      '+export const retries = 3;',
-    );
+    expect(readFileSync(prepared.diffPath, 'utf8')).toContain('+export const retries = 3;');
     const content = {
       ...example,
       type: 'change',
@@ -90,9 +82,7 @@ test('mixed final-state evidence rejects forged metadata and stale code before l
         comparison: { ...content.comparison, target: 'pretend-target' },
       }),
     );
-    expect(runCli(['--validate-change-explainer', directory!]).stderr).toContain(
-      'comparison',
-    );
+    expect(runCli(['--validate-change-explainer', directory!]).stderr).toContain('comparison');
     writeFileSync(prepared.explainerPath, JSON.stringify(content));
     expect(runCli(['--validate-change-explainer', directory!]).status).toBe(0);
     repo.write('payment.ts', 'export const retries = 4;\n');

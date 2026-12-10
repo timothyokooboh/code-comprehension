@@ -25,12 +25,15 @@ npx skills add timothyokooboh/code-comprehension
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $product-explainer
 ```
+
 ```sh [Claude Code]
 /product-explainer
 ```
+
 :::
 
 Or ask naturally
@@ -50,12 +53,15 @@ The agent reads your code and opens a browser walkthrough. Press Play, jump betw
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $product-quiz
 ```
+
 ```sh [Claude Code]
 /product-quiz
 ```
+
 :::
 
 Or ask naturally

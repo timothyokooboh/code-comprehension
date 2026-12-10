@@ -1,13 +1,6 @@
 import { z } from 'zod';
-import {
-  explainerLimits,
-  explainerSchema,
-} from '@code-comprehension/quiz-contract';
-import {
-  bankSchema,
-  productScopeKinds,
-  relativeSourcePath,
-} from '../../product/bank-contract.js';
+import { explainerLimits, explainerSchema } from '@code-comprehension/quiz-contract';
+import { bankSchema, productScopeKinds, relativeSourcePath } from '../../product/bank-contract.js';
 
 export const productExplainerIssues = {
   scope: 'product_explainer_scope',
@@ -21,10 +14,8 @@ export const productExplainerPlanSchema = z
   })
   .superRefine(({ scopes }, context) => {
     if (
-      (scopes.some((scope) => scope.kind === productScopeKinds.general) &&
-        scopes.length !== 1) ||
-      new Set(scopes.map((scope) => scope.name.toLowerCase())).size !==
-        scopes.length
+      (scopes.some((scope) => scope.kind === productScopeKinds.general) && scopes.length !== 1) ||
+      new Set(scopes.map((scope) => scope.name.toLowerCase())).size !== scopes.length
     ) {
       context.addIssue({
         code: 'custom',

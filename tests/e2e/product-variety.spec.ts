@@ -6,21 +6,52 @@ import { runCli, launchCli } from '../support/cli.js';
 
 async function answerScenarios(page: Page) {
   for (const group of await page.locator('fieldset').all()) {
-    const scenario = Number((await group.locator('legend').innerText()).match(/scenario (\d+)/)![1]);
-    await group.getByRole('radio').nth(scenario % 2).check();
+    const scenario = Number(
+      (await group.locator('legend').innerText()).match(/scenario (\d+)/)![1],
+    );
+    await group
+      .getByRole('radio')
+      .nth(scenario % 2)
+      .check();
   }
 }
 
-test('cached product retakes draw new questions while reload preserves the active subset and answers', async ({ page }) => {
+test('cached product retakes draw new questions while reload preserves the active subset and answers', async ({
+  page,
+}) => {
   const repo = createRepository();
   try {
-    const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
-    const questions = Array.from({ length: 12 }, (_, i) => ({ ...fixture.questions[0], id: `q${i}`, prompt: `Behaviour scenario ${i}`, correctOptionIds: [i % 2 === 0 ? 'retry' : 'new'], references: [{ path: 'payment.ts' }] }));
-    const bank = { version: 1, id: 'overview', scope: { kind: 'general', focus: 'system_architecture_v1', name: 'Overview', description: 'Whole product', sourcePatterns: ['payment.ts'], supportingFiles: [] }, quiz: { ...fixture, type: 'product', questions } };
+    const fixture = JSON.parse(
+      readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
+    );
+    const questions = Array.from({ length: 12 }, (_, i) => ({
+      ...fixture.questions[0],
+      id: `q${i}`,
+      prompt: `Behaviour scenario ${i}`,
+      correctOptionIds: [i % 2 === 0 ? 'retry' : 'new'],
+      references: [{ path: 'payment.ts' }],
+    }));
+    const bank = {
+      version: 1,
+      id: 'overview',
+      scope: {
+        kind: 'general',
+        focus: 'system_architecture_v1',
+        name: 'Overview',
+        description: 'Whole product',
+        sourcePatterns: ['payment.ts'],
+        supportingFiles: [],
+      },
+      quiz: { ...fixture, type: 'product', questions },
+    };
     repo.write('generated.json', JSON.stringify(bank));
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
-    expect(runCli(['--save-product', join(repo.path, 'generated.json'), '--repo', repo.path]).status).toBe(0);
-    expect(JSON.parse(runCli(['--check-product', 'overview', '--repo', repo.path]).stdout).status).toBe('reusable');
+    expect(
+      runCli(['--save-product', join(repo.path, 'generated.json'), '--repo', repo.path]).status,
+    ).toBe(0);
+    expect(
+      JSON.parse(runCli(['--check-product', 'overview', '--repo', repo.path]).stdout).status,
+    ).toBe('reusable');
     const app = await launchCli(['--product-bank', 'overview', '--repo', repo.path]);
     try {
       await page.goto(app.url);
@@ -46,6 +77,10 @@ test('cached product retakes draw new questions while reload preserves the activ
       await page.getByRole('button', { name: 'Submit answers' }).click();
       await expect(page.getByRole('heading', { name: 'Score: 10 of 10 (100%)' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Show concise explanation' })).toHaveCount(0);
-    } finally { await app.stop(); }
-  } finally { repo.dispose(); }
+    } finally {
+      await app.stop();
+    }
+  } finally {
+    repo.dispose();
+  }
 });
