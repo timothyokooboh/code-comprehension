@@ -2,11 +2,11 @@
 
 Choose the format that suits what you want to practise.
 
-| Format | What you do | How feedback arrives |
-| --- | --- | --- |
-| Multiple choice | Pick one answer or all correct answers, as instructed. | The runtime checks the supplied answer key. |
-| Written | Explain your reasoning in your own words. | Your active agent reviews it against the code. |
-| Mixed | Answer both kinds in one sitting. | MCQs are scored while written review runs. |
+| Format          | What you do                                            | How feedback arrives                           |
+| --------------- | ------------------------------------------------------ | ---------------------------------------------- |
+| Multiple choice | Pick one answer or all correct answers, as instructed. | The runtime checks the supplied answer key.    |
+| Written         | Explain your reasoning in your own words.              | Your active agent reviews it against the code. |
+| Mixed           | Answer both kinds in one sitting.                      | MCQs are scored while written review runs.     |
 
 ## Try a quiz
 

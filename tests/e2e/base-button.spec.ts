@@ -2,11 +2,16 @@ import { expect, test } from '@playwright/test';
 import { resolve } from 'node:path';
 import { launchCli } from '../support/cli.js';
 
-test('shared buttons preserve native activation, form types, and disabled behaviour', async ({ page }) => {
+test('shared buttons preserve native activation, form types, and disabled behaviour', async ({
+  page,
+}) => {
   const app = await launchCli(['--dev-ui', resolve('apps/web')]);
   try {
     await page.goto(app.url);
-    await page.evaluate(async path => (await import(/* @vite-ignore */ path)).mount(), `/@fs/${resolve('packages/ui-lib/tests/buttons.ts')}`);
+    await page.evaluate(
+      async (path) => (await import(/* @vite-ignore */ path)).mount(),
+      `/@fs/${resolve('packages/ui-lib/tests/buttons.ts')}`,
+    );
     const action = page.getByRole('button', { name: 'Action', exact: true });
     await action.click();
     await action.press('Enter');
@@ -19,5 +24,7 @@ test('shared buttons preserve native activation, form types, and disabled behavi
     await expect(disabled).toBeDisabled();
     await disabled.evaluate((element: HTMLButtonElement) => element.click());
     await expect(page.getByRole('status', { name: 'Clicks' })).toHaveText('1,0,0');
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });

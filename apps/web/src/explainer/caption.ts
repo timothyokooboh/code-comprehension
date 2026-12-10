@@ -33,8 +33,12 @@ function layoutWords(text: string, palette: ExplainerTheme) {
   return lines.flatMap((line, row) => {
     const lineWidth = line.reduce((sum, word) => sum + word.width, 0) + space * (line.length - 1);
     let x = -lineWidth / 2;
-    return line.map(word => {
-      const position = { ...word, x: x + word.width / 2, y: (row - (lines.length - 1) / 2) * lineHeight };
+    return line.map((word) => {
+      const position = {
+        ...word,
+        x: x + word.width / 2,
+        y: (row - (lines.length - 1) / 2) * lineHeight,
+      };
       x += word.width + space;
       return position;
     });
@@ -46,20 +50,23 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 export function createCaption(palette: ExplainerTheme) {
   const { captionSize: fontSize, font: fontFamily } = palette;
   const node = new Node({ y: captionY });
-  function* show(
-    text: string,
-    duration: number,
-    reducedMotion: boolean,
-    finalBeat: boolean,
-  ) {
+  function* show(text: string, duration: number, reducedMotion: boolean, finalBeat: boolean) {
     node.removeChildren();
     node.opacity(1);
     node.y(captionY);
     const placements = layoutWords(text, palette);
-    const words = placements.map(word => new Txt({
-      text: word.text, x: word.x, y: word.y, fontSize, fontFamily,
-      fontWeight: 500, fill: palette.ink,
-    }));
+    const words = placements.map(
+      (word) =>
+        new Txt({
+          text: word.text,
+          x: word.x,
+          y: word.y,
+          fontSize,
+          fontFamily,
+          fontWeight: 500,
+          fill: palette.ink,
+        }),
+    );
     node.add(words);
     if (reducedMotion) {
       yield* waitFor(duration);
@@ -68,19 +75,29 @@ export function createCaption(palette: ExplainerTheme) {
     let delay = 0;
     const starts = placements.map((word, index) => {
       const start = delay;
-      delay += Math.max(minimumWordGapSeconds, initialWordGapSeconds - index * wordGapAccelerationSeconds)
-        + (/[.,—]$/u.test(word.text) ? punctuationPauseSeconds : 0);
+      delay +=
+        Math.max(
+          minimumWordGapSeconds,
+          initialWordGapSeconds - index * wordGapAccelerationSeconds,
+        ) + (/[.,—]$/u.test(word.text) ? punctuationPauseSeconds : 0);
       return start;
     });
-    const scale = Math.min(1, duration * maxRevealFraction / ((starts.at(-1) ?? 0) + entranceSeconds));
-    yield* tween(duration, progress => {
+    const scale = Math.min(
+      1,
+      (duration * maxRevealFraction) / ((starts.at(-1) ?? 0) + entranceSeconds),
+    );
+    yield* tween(duration, (progress) => {
       const seconds = progress * duration;
       words.forEach((word, index) => {
-        const reveal = easeOutCubic(clamp((seconds - starts[index]! * scale) / (entranceSeconds * scale)));
+        const reveal = easeOutCubic(
+          clamp((seconds - starts[index]! * scale) / (entranceSeconds * scale)),
+        );
         word.opacity(reveal);
         word.y(placements[index]!.y + risePixels * (1 - reveal));
       });
-      const exit = finalBeat ? 0 : easeOutCubic(clamp((seconds - (duration - exitSeconds)) / exitSeconds));
+      const exit = finalBeat
+        ? 0
+        : easeOutCubic(clamp((seconds - (duration - exitSeconds)) / exitSeconds));
       node.opacity(1 - exit);
       node.y(captionY - risePixels * exit);
     });

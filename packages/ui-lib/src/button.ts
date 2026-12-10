@@ -2,4 +2,14 @@ export interface ButtonHandle {
   focus(options?: FocusOptions): void;
 }
 
-export type ButtonVariant = 'primary' | 'neutral' | 'secondary' | 'panel' | 'outline' | 'surface' | 'inverse' | 'light' | 'bare' | 'muted';
+export type ButtonVariant =
+  | 'primary'
+  | 'neutral'
+  | 'secondary'
+  | 'panel'
+  | 'outline'
+  | 'surface'
+  | 'inverse'
+  | 'light'
+  | 'bare'
+  | 'muted';

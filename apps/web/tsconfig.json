@@ -3,21 +3,9 @@
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": [
-      "ES2023",
-      "DOM",
-      "DOM.Iterable"
-    ],
-    "types": [
-      "vite/client"
-    ],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
     "allowImportingTsExtensions": true
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.vue",
-    "vite.config.ts",
-    "demos/**/*.ts",
-    "demos/**/*.vue"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "demos/**/*.ts", "demos/**/*.vue"]
 }

@@ -12,20 +12,10 @@ import { git, publishedRepository } from './git.js';
 import { readSource, excerpt } from './source.js';
 
 async function repositoryContext(repo: string) {
-  const root = await realpath(
-    (await git(repo, ['rev-parse', '--show-toplevel'])).trim(),
-  );
+  const root = await realpath((await git(repo, ['rev-parse', '--show-toplevel'])).trim());
   const commit = (await git(root, ['rev-parse', 'HEAD'])).trim();
   const allowed = new Set(
-    (
-      await git(root, [
-        'ls-files',
-        '--cached',
-        '--others',
-        '--exclude-standard',
-        '-z',
-      ])
-    ).split('\0'),
+    (await git(root, ['ls-files', '--cached', '--others', '--exclude-standard', '-z'])).split('\0'),
   );
   return { root, commit, allowed };
 }
@@ -35,9 +25,7 @@ export async function captureEvidence(
 ): Promise<CodeEvidence[]> {
   const capturedAt = new Date().toISOString();
   const unique = [
-    ...new Map(
-      references.map((reference) => [evidenceKey(reference), reference]),
-    ).values(),
+    ...new Map(references.map((reference) => [evidenceKey(reference), reference])).values(),
   ].slice(0, evidenceLimits.references);
   const results = new Map<string, CodeEvidence>(
     unique.map((reference) => [
@@ -59,17 +47,11 @@ export async function captureEvidence(
     const content = await readSource(root, path).catch(() => undefined);
     if (content === undefined) continue;
     let remote: string | undefined;
-    if (
-      (await git(root, ['show', `${commit}:${path}`]).catch(
-        () => undefined,
-      )) === content
-    ) {
+    if ((await git(root, ['show', `${commit}:${path}`]).catch(() => undefined)) === content) {
       remoteResult ??= publishedRepository(root, commit);
       remote = await remoteResult;
     }
-    for (const reference of unique.filter(
-      (reference) => reference.path === path,
-    )) {
+    for (const reference of unique.filter((reference) => reference.path === path)) {
       const snippet = excerpt(content, reference);
       if (!snippet) continue;
       const { focus, end, ...display } = snippet;

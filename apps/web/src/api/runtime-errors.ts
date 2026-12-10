@@ -4,7 +4,7 @@ export const runtimeErrorCodes = {
   notReady: 'runtime_not_ready',
 } as const;
 
-export type RuntimeErrorCode = typeof runtimeErrorCodes[keyof typeof runtimeErrorCodes];
+export type RuntimeErrorCode = (typeof runtimeErrorCodes)[keyof typeof runtimeErrorCodes];
 
 export class RuntimeConnectionError extends Error {
   readonly code: RuntimeErrorCode;

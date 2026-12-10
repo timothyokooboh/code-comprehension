@@ -5,7 +5,11 @@ import { join } from 'node:path';
 
 export function createRepository() {
   const path = mkdtempSync(join(tmpdir(), 'comprehension-git-test-'));
-  const git = (...args: string[]) => execFileSync('git', ['-C', path, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const git = (...args: string[]) =>
+    execFileSync('git', ['-C', path, ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).trim();
   git('init', '-b', 'main');
   git('config', 'user.name', 'Quiz test');
   git('config', 'user.email', 'quiz@example.invalid');
@@ -15,5 +19,11 @@ export function createRepository() {
   git('commit', '-m', 'initial');
   const baseline = git('rev-parse', 'HEAD');
   git('switch', '-c', 'feat/retries');
-  return { path, git, write, baseline, dispose: () => rmSync(path, { recursive: true, force: true }) };
+  return {
+    path,
+    git,
+    write,
+    baseline,
+    dispose: () => rmSync(path, { recursive: true, force: true }),
+  };
 }

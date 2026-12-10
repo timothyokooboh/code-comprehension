@@ -2,8 +2,28 @@
 
 Learn how the current system works through a silent animated walkthrough and a short text explanation.
 
-```text
-Use product-explainer to explain how checkout and payment processing work together.
+Direct skill invocation
+
+::: code-group
+
+```sh [Codex]
+$product-explainer
+```
+
+```sh [Claude Code]
+/product-explainer
+```
+
+:::
+
+Or ask naturally
+
+```sh
+Use the product-explainer skill to teach me about the product.
+```
+
+```sh
+Explain how the auth module works.
 ```
 
 ## See a walkthrough
@@ -16,8 +36,8 @@ Name one module, several modules, or **general system architecture**. Without a 
 
 Architecture covers system boundaries, integrations, and how requests or data move through the system.
 
-```text
-Use product-explainer to explain the general system architecture.
+```sh
+Use the product-explainer skill to explain the general system architecture.
 ```
 
 ## In the browser
@@ -30,8 +50,8 @@ Open the code references to see the evidence. GitHub links point to the captured
 
 ## Ready to practise?
 
-```text
-Use product-quiz to ask me 5 mixed questions about checkout and payment processing.
+```sh
+Use the product-quiz skill to ask me 5 mixed questions about checkout and payment processing.
 ```
 
 A quiz starts only when you request it. The explainer works independently and does not create a persistent question bank.

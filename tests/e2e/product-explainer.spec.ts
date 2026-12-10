@@ -1,10 +1,4 @@
-import {
-  readFileSync,
-  writeFileSync,
-  mkdtempSync,
-  rmSync,
-  existsSync,
-} from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { test, expect } from '@playwright/test';
@@ -39,10 +33,7 @@ test('architecture explainer opens independently of quiz setup with its canonica
     );
     directory = prepared.directory;
     const data = JSON.parse(
-      readFileSync(
-        new URL('../fixtures/explainer.json', import.meta.url),
-        'utf8',
-      ),
+      readFileSync(new URL('../fixtures/explainer.json', import.meta.url), 'utf8'),
     );
     data.scope = prepared.scope;
     data.snapshot = prepared.snapshot;
@@ -54,26 +45,17 @@ test('architecture explainer opens independently of quiz setup with its canonica
     const app = await launchCli(['--product-explainer', directory!]);
     try {
       await page.goto(`${app.url}/explainer`);
-      await expect(
-        page.getByText('General system architecture', { exact: true }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole('button', { name: 'Play', exact: true }),
-      ).toBeEnabled();
-      await expect(
-        page.getByRole('heading', { name: 'The essentials' }),
-      ).toBeVisible();
+      await expect(page.getByText('General system architecture', { exact: true })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
+      await expect(page.getByRole('heading', { name: 'The essentials' })).toBeVisible();
       await expect(page.getByText('payment.ts').first()).toBeVisible();
-      await expect(
-        page.getByText('Change comparison', { exact: true }),
-      ).toHaveCount(0);
+      await expect(page.getByText('Change comparison', { exact: true })).toHaveCount(0);
     } finally {
       await app.stop();
     }
     expect(existsSync(join(repo.path, '.comprehension'))).toBe(false);
   } finally {
-    if (directory && existsSync(directory))
-      runCli(['--discard-product-explainer', directory]);
+    if (directory && existsSync(directory)) runCli(['--discard-product-explainer', directory]);
     rmSync(temporary, { recursive: true, force: true });
     repo.dispose();
   }

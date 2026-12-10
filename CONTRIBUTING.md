@@ -1,5 +1,22 @@
 # Code quality
 
+## Local checks
+
+Run `pnpm install` to install dependencies and enable Husky. Before each commit,
+lint-staged fixes lint and formatting issues in staged files. CI checks the whole
+maintained codebase, so local hooks are a convenience rather than the merge gate.
+
+- `pnpm lint` checks JavaScript, TypeScript, and Vue code.
+- `pnpm format` applies Prettier; `pnpm format:check` checks without editing.
+- `pnpm typecheck` checks shared packages, the CLI, and the browser UI.
+- `pnpm test` builds the runtime and runs integration and browser tests.
+- `pnpm docs:test` builds the docs and checks both interactive demos.
+
+Work on a feature branch and open a PR. The `Quality checks` workflow runs on PRs
+and pushes to `main`; it must pass before merging. Imported agent skills, archived
+prototypes, generated files, and build output are excluded from lint/format checks.
+After editing shared skill references, run `pnpm sync:skill-references`.
+
 Apply these standards in each implementation ticket and review; do not defer them
 to a cleanup ticket.
 

@@ -27,13 +27,12 @@ export function createDiagramScene(scene: ExplainerScene, palette: ExplainerThem
       const active = beat.activeNodes.includes(scene.nodes[index]!.id);
       box.stroke(active ? palette.accent : palette.line);
       const isDemo = box === demo?.box;
-      const inactiveFill = index === boxes.length - 1
-        ? palette.secondary
-        : palette.paper;
+      const inactiveFill = index === boxes.length - 1 ? palette.secondary : palette.paper;
       box.fill(isDemo ? palette.paper : active ? palette.accent : inactiveFill);
       if (!isDemo) {
-        box.findAll((node): node is Txt => node instanceof Txt)
-          .forEach(label => label.fill(active ? palette.paper : palette.ink));
+        box
+          .findAll((node): node is Txt => node instanceof Txt)
+          .forEach((label) => label.fill(active ? palette.paper : palette.ink));
       }
     });
     yield* flow.animate(beat, reducedMotion);

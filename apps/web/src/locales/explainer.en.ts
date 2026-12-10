@@ -3,10 +3,8 @@ export const explainerMessages = {
   lineLabel: (line: number) => `Line ${line}`,
   selectionLabel: (label: string, count: number) => `${label} · ${count}`,
   loading: 'Loading the walkthrough…',
-  failed:
-    'Unable to load this walkthrough. Check that the CLI is running, then retry.',
-  renderFailed:
-    'The animation could not be displayed. Retry, or read the walkthrough below.',
+  failed: 'Unable to load this walkthrough. Check that the CLI is running, then retry.',
+  renderFailed: 'The animation could not be displayed. Retry, or read the walkthrough below.',
   retry: 'Retry',
   play: 'Play',
   pause: 'Pause',
@@ -19,8 +17,7 @@ export const explainerMessages = {
   reference: (path: string, line?: number) => (line ? `${path}:${line}` : path),
   connection: (from: string, to: string) => `${from} → ${to}`,
   silent: 'Silent walkthrough',
-  time: (current: number, total: number) =>
-    `${formatTime(current)} / ${formatTime(total)}`,
+  time: (current: number, total: number) => `${formatTime(current)} / ${formatTime(total)}`,
 };
 function formatTime(seconds: number) {
   const whole = Math.floor(seconds);

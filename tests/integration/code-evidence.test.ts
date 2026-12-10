@@ -1,20 +1,11 @@
-import {
-  readFileSync,
-  writeFileSync,
-  mkdirSync,
-  symlinkSync,
-  mkdtempSync,
-  rmSync,
-} from 'node:fs';
+import { readFileSync, writeFileSync, symlinkSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { test, expect } from 'vitest';
 import { createRepository } from '../support/repository.js';
 import { launchCli, runCli } from '../support/cli.js';
-const fixture = JSON.parse(
-  readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
-);
+const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
 
 test('change code evidence is bounded, safe, immutable, and restored with the session', async () => {
   const repo = createRepository();
@@ -23,23 +14,14 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
   try {
     repo.write(
       'example.ts',
-      Array.from(
-        { length: 100 },
-        (_, i) => `export const value${i + 1} = ${i + 1};`,
-      ).join('\n'),
+      Array.from({ length: 100 }, (_, i) => `export const value${i + 1} = ${i + 1};`).join('\n'),
     );
     repo.write('.gitignore', 'ignored.ts\n');
     repo.git('add', '.');
     repo.git('commit', '-m', 'source evidence');
     repo.write('ignored.ts', 'secret ignored text');
     symlinkSync('/etc/passwd', join(repo.path, 'outside.ts'));
-    const prepared = runCli([
-      '--prepare-change',
-      '--repo',
-      repo.path,
-      '--target',
-      'main',
-    ]);
+    const prepared = runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']);
     expect(prepared.status, prepared.stderr).toBe(0);
     const session = JSON.parse(prepared.stdout);
     const quiz = structuredClone(fixture);
@@ -84,15 +66,15 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
     expect(served.codeEvidence[6].lines.length).toBeLessThanOrEqual(46);
     expect(JSON.stringify(served)).not.toContain('fake source');
     repo.write('example.ts', 'changed after launch');
-    expect(
-      (await (await fetch(`${app.url}/api/quiz`)).json()).codeEvidence,
-    ).toEqual(served.codeEvidence);
+    expect((await (await fetch(`${app.url}/api/quiz`)).json()).codeEvidence).toEqual(
+      served.codeEvidence,
+    );
     await app.stop('SIGKILL');
     app = undefined;
     app = await launchCli(['--resume-review', recovery]);
-    expect(
-      (await (await fetch(`${app.url}/api/quiz`)).json()).codeEvidence,
-    ).toEqual(served.codeEvidence);
+    expect((await (await fetch(`${app.url}/api/quiz`)).json()).codeEvidence).toEqual(
+      served.codeEvidence,
+    );
   } finally {
     await app?.stop();
     if (recovery) runCli(['--close-review', recovery]);
@@ -125,8 +107,7 @@ test('GitHub links require an advertised commit and identical committed file con
       EVIDENCE_REMOTE_COMMIT: commit,
     };
     const session = JSON.parse(
-      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main'], env)
-        .stdout,
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main'], env).stdout,
     );
     const quiz = structuredClone(fixture);
     quiz.type = 'change';
@@ -146,8 +127,7 @@ test('GitHub links require an advertised commit and identical committed file con
       await app.stop();
     }
     const next = JSON.parse(
-      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main'], env)
-        .stdout,
+      runCli(['--prepare-change', '--repo', repo.path, '--target', 'main'], env).stdout,
     );
     writeFileSync(next.quizPath, JSON.stringify(quiz));
     const local = await launchCli(['--change-session', next.directory], {
@@ -156,8 +136,7 @@ test('GitHub links require an advertised commit and identical committed file con
     });
     try {
       expect(
-        (await (await fetch(`${local.url}/api/quiz`)).json()).codeEvidence[0]
-          .githubUrl,
+        (await (await fetch(`${local.url}/api/quiz`)).json()).codeEvidence[0].githubUrl,
       ).toBeUndefined();
     } finally {
       await local.stop();

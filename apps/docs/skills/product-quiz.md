@@ -2,8 +2,28 @@
 
 Practise explaining how your codebase behaves: what happens next, why a failure occurs, or how two modules affect each other.
 
-```text
-Use product-quiz to quiz me on payments and checkout with 5 mixed questions.
+Direct skill invocation
+
+::: code-group
+
+```sh [Codex]
+$product-quiz
+```
+
+```sh [Claude Code]
+/product-quiz
+```
+
+:::
+
+Or ask naturally
+
+```sh
+Use the product-quiz skill to test my understanding of the product.
+```
+
+```sh
+Quiz me on authentication and payments with 5 mixed questions.
 ```
 
 ## Try it first
@@ -26,8 +46,8 @@ If fewer questions are available, you get those available. A small requested cou
 
 Product quizzes reuse saved banks when source checks allow it. Retakes draw another subset, prioritising questions outside the previous draw. Small banks will repeat questions.
 
-```text
-Use product-quiz to refresh the question bank for caching and ask me 5 written questions.
+```sh
+Use the product-quiz skill to refresh the question bank for caching and ask me 5 written questions.
 ```
 
 Ask for a refresh when you want newly generated content. The agent also reviews or regenerates banks when relevant source changes require it.

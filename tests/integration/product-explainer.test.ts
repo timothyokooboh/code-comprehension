@@ -1,10 +1,4 @@
-import {
-  readFileSync,
-  writeFileSync,
-  existsSync,
-  mkdtempSync,
-  rmSync,
-} from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, expect } from 'vitest';
@@ -29,23 +23,14 @@ test('product explainers prepare and launch without bank setup, then discard tem
   try {
     const input = join(temporary, 'scopes.json');
     writeFileSync(input, JSON.stringify({ scopes: [moduleScope] }));
-    const result = runCli([
-      '--prepare-product-explainer',
-      input,
-      '--repo',
-      repo.path,
-    ]);
+    const result = runCli(['--prepare-product-explainer', input, '--repo', repo.path]);
     expect(result.status, result.stderr).toBe(0);
     const prepared = JSON.parse(result.stdout);
     directory = prepared.directory;
     expect(prepared.scope).toEqual(['Identity and access management']);
-    expect(
-      prepared.sources.map((source: { path: string }) => source.path),
-    ).toEqual(['payment.ts']);
+    expect(prepared.sources.map((source: { path: string }) => source.path)).toEqual(['payment.ts']);
     writeFileSync(prepared.explainerPath, '{}');
-    expect(
-      runCli(['--validate-product-explainer', directory!]).stderr,
-    ).toContain('scenes');
+    expect(runCli(['--validate-product-explainer', directory!]).stderr).toContain('scenes');
     writeFileSync(
       prepared.explainerPath,
       JSON.stringify({
@@ -73,8 +58,7 @@ test('product explainers prepare and launch without bank setup, then discard tem
     expect(existsSync(directory!)).toBe(false);
     expect(existsSync(join(repo.path, '.comprehension'))).toBe(false);
   } finally {
-    if (directory && existsSync(directory))
-      runCli(['--discard-product-explainer', directory]);
+    if (directory && existsSync(directory)) runCli(['--discard-product-explainer', directory]);
     rmSync(temporary, { recursive: true, force: true });
     repo.dispose();
   }
@@ -92,13 +76,10 @@ test('architecture is a dedicated scope and selected source changes require a fr
       focus: 'system_architecture_v1',
       name: 'Old generic title',
     };
-    writeFileSync(
-      plan,
-      JSON.stringify({ scopes: [architecture, moduleScope] }),
+    writeFileSync(plan, JSON.stringify({ scopes: [architecture, moduleScope] }));
+    expect(runCli(['--prepare-product-explainer', plan, '--repo', repo.path]).stderr).toContain(
+      'scopes',
     );
-    expect(
-      runCli(['--prepare-product-explainer', plan, '--repo', repo.path]).stderr,
-    ).toContain('scopes');
     writeFileSync(plan, JSON.stringify({ scopes: [architecture] }));
     const first = JSON.parse(
       runCli(['--prepare-product-explainer', plan, '--repo', repo.path]).stdout,
@@ -116,9 +97,7 @@ test('architecture is a dedicated scope and selected source changes require a fr
       companion: { ...example.companion, references: [{ path: 'payment.ts' }] },
     };
     writeFileSync(first.explainerPath, JSON.stringify(data));
-    expect(
-      runCli(['--validate-product-explainer', first.directory]).status,
-    ).toBe(0);
+    expect(runCli(['--validate-product-explainer', first.directory]).status).toBe(0);
     repo.write('payment.ts', 'export const retries = 4;\n');
     const stale = runCli(['--product-explainer', first.directory, '--no-open']);
     expect(stale.status).toBe(1);
@@ -131,8 +110,7 @@ test('architecture is a dedicated scope and selected source changes require a fr
     expect(next.directory).not.toBe(first.directory);
     expect(existsSync(join(repo.path, '.comprehension'))).toBe(false);
   } finally {
-    for (const directory of sessions)
-      runCli(['--discard-product-explainer', directory]);
+    for (const directory of sessions) runCli(['--discard-product-explainer', directory]);
     rmSync(temporary, { recursive: true, force: true });
     repo.dispose();
   }
@@ -148,10 +126,7 @@ test('combined modules share one duration/prose budget and references stay withi
     writeFileSync(
       plan,
       JSON.stringify({
-        scopes: [
-          moduleScope,
-          { ...moduleScope, name: 'Cart', sourcePatterns: ['cart.ts'] },
-        ],
+        scopes: [moduleScope, { ...moduleScope, name: 'Cart', sourcePatterns: ['cart.ts'] }],
       }),
     );
     const prepared = JSON.parse(

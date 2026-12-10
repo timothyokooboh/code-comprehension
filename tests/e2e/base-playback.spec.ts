@@ -2,11 +2,16 @@ import { expect, test } from '@playwright/test';
 import { resolve } from 'node:path';
 import { launchCli } from '../support/cli.js';
 
-test('shared playback controls support keyboard selection, decimal bounds and disabled state', async ({ page }) => {
+test('shared playback controls support keyboard selection, decimal bounds and disabled state', async ({
+  page,
+}) => {
   const app = await launchCli(['--dev-ui', resolve('apps/web')]);
   try {
     await page.goto(app.url);
-    await page.evaluate(async path => (await import(/* @vite-ignore */ path)).mount(), `/@fs/${resolve('packages/ui-lib/tests/playback.ts')}`);
+    await page.evaluate(
+      async (path) => (await import(/* @vite-ignore */ path)).mount(),
+      `/@fs/${resolve('packages/ui-lib/tests/playback.ts')}`,
+    );
     const select = page.getByRole('combobox', { name: 'Chapter' });
     await select.press('Space');
     await page.keyboard.press('End');
@@ -24,5 +29,7 @@ test('shared playback controls support keyboard selection, decimal bounds and di
     await page.getByRole('button', { name: 'Disable controls' }).click();
     await expect(select).toBeDisabled();
     await expect(slider).toBeDisabled();
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });

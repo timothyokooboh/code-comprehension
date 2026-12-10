@@ -17,37 +17,139 @@ features:
     details: Watch a short, silent walkthrough of a module or the overall architecture. Read the essentials at your own pace.
     link: /skills/product-explainer
   - title: Check your understanding
-    details: Predict behaviour, explain a decision, or trace a failure. Choose multiple-choice questions, written responses, or both.
+    details: Predict behaviour, explain a decision, or trace a failure. Choose MCQs, written responses, or both.
     link: /skills/product-quiz
   - title: Follow the evidence
     details: Open the supporting code alongside an explanation. Follow commit-pinned GitHub links when available.
     link: /guide/how-it-works
 ---
 
-## Start with a question about your code
-
-Install from the project you want to understand:
+## Install the skills
 
 ```sh
 npx skills add timothyokooboh/code-comprehension
 ```
 
-Then ask your agent:
+## Usage
 
-```text
-Use product-explainer to explain how authentication works in this project.
+4 code comprehension skills
+
+### <span class="skill-name">change-explainer</span> skill
+
+Understand your changes before a PR, including committed and uncommitted work. [More →](/skills/change-explainer)
+
+Direct skill invocation
+
+::: code-group
+
+```sh [Codex]
+$change-explainer
 ```
 
-Your agent reads the implementation, prepares the explanation, and opens it in your browser. [See the requirements and first-run steps →](/guide/quick-start)
+```sh [Claude Code]
+/change-explainer
+```
 
-## Watch it, then try it
+:::
 
-See how a product quiz gets from code to your browser.
+Or ask naturally
 
-<ProductDemo kind="explainer" />
+```sh
+Use the change-explainer skill to explain this branch against origin/main.
+```
 
-[Try the two-question quiz →](/guide/quizzes#try-a-quiz)
+```sh
+Walk me through what changed on this branch compared with origin/main.
+```
 
-## Understand your changes before a PR
+### <span class="skill-name">change-quiz</span> skill
 
-Use [change-explainer](/skills/change-explainer) to walk through the changes, or [change-quiz](/skills/change-quiz) to check your understanding before review. Committed and uncommitted work can both be included. You do not need an open pull request.
+Check your understanding of a change before opening a PR. [More →](/skills/change-quiz)
+
+Direct skill invocation
+
+::: code-group
+
+```sh [Codex]
+$change-quiz
+```
+
+```sh [Claude Code]
+/change-quiz
+```
+
+:::
+
+Or ask naturally
+
+```sh
+Use the change-quiz skill to quiz me on this branch against origin/main.
+```
+
+```sh
+Test my understanding of the changes I made before I open a PR.
+```
+
+### <span class="skill-name">product-explainer</span> skill
+
+Learn how a module or the whole system works. [More →](/skills/product-explainer)
+
+Direct skill invocation
+
+::: code-group
+
+```sh [Codex]
+$product-explainer
+```
+
+```sh [Claude Code]
+/product-explainer
+```
+
+:::
+
+Or ask naturally
+
+```sh
+Use the product-explainer skill to teach me about the product.
+```
+
+```sh
+Explain how the auth module works.
+```
+
+### <span class="skill-name">product-quiz</span> skill
+
+Test your understanding of one or more modules, or the system architecture. [More →](/skills/product-quiz)
+
+Direct skill invocation
+
+::: code-group
+
+```sh [Codex]
+$product-quiz
+```
+
+```sh [Claude Code]
+/product-quiz
+```
+
+:::
+
+Or ask naturally
+
+```sh
+Use the product-quiz skill to test my understanding of the product.
+```
+
+```sh
+Quiz me on authentication and payments with 5 mixed questions.
+```
+
+<div class="docs-banner">
+
+<span class="docs-banner-label">Taking a quiz</span>
+
+Quizzes support MCQs, written responses, or both. Keep your agent actively waiting for written-answer feedback. [Quiz guide →](/guide/quizzes)
+
+</div>

@@ -14,7 +14,10 @@
         { "id": "new", "text": "Create a new payment key" }
       ],
       "correctOptionIds": ["retry"],
-      "explanation": { "concise": "The key prevents duplicate payments.", "detailed": "Retrying the same request reuses the idempotency key." },
+      "explanation": {
+        "concise": "The key prevents duplicate payments.",
+        "detailed": "Retrying the same request reuses the idempotency key."
+      },
       "references": [{ "path": "src/payments.ts", "line": 12 }]
     },
     {
@@ -27,7 +30,10 @@
         { "id": "duplicate", "text": "Create a duplicate payment" }
       ],
       "correctOptionIds": ["key", "record"],
-      "explanation": { "concise": "Keep identity and results consistent.", "detailed": "A stable key prevents duplication and a stored response supports reconciliation." },
+      "explanation": {
+        "concise": "Keep identity and results consistent.",
+        "detailed": "A stable key prevents duplication and a stored response supports reconciliation."
+      },
       "references": [{ "path": "src/payments.ts", "line": 20 }]
     }
   ]

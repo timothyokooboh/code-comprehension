@@ -8,9 +8,7 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noUncheckedIndexedAccess": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "allowImportingTsExtensions": true
   },
   "include": [
@@ -19,7 +17,5 @@
     "vitest.config.ts",
     "playwright.config.ts"
   ],
-  "exclude": [
-    "packages/ui-lib"
-  ]
+  "exclude": ["packages/ui-lib"]
 }

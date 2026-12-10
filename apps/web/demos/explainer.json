@@ -3,9 +3,7 @@
   "id": "docs-walkthrough",
   "type": "product",
   "title": "From code to your next quiz",
-  "scope": [
-    "General system architecture"
-  ],
+  "scope": ["General system architecture"],
   "snapshot": {
     "revision": "7e6042dbad86b7fcd63fd07d04566836720dfba7",
     "capturedAt": "2026-12-08T20:47:55.770916Z",
@@ -43,17 +41,12 @@
         {
           "text": "Your agent reads the implementation and writes questions with supporting code references.",
           "durationSeconds": 6,
-          "activeNodes": [
-            "agent"
-          ]
+          "activeNodes": ["agent"]
         },
         {
           "text": "The runtime validates the data. You answer and read explanations in your browser.",
           "durationSeconds": 6,
-          "activeNodes": [
-            "runtime",
-            "browser"
-          ]
+          "activeNodes": ["runtime", "browser"]
         }
       ],
       "references": [
@@ -141,12 +134,7 @@
           "activeNodes": [],
           "visual": {
             "kind": "sampling",
-            "selectedIds": [
-              "q1",
-              "q4",
-              "q7",
-              "q10"
-            ],
+            "selectedIds": ["q1", "q4", "q7", "q10"],
             "annotation": "A four-question sitting"
           }
         },
@@ -156,12 +144,7 @@
           "activeNodes": [],
           "visual": {
             "kind": "sampling",
-            "selectedIds": [
-              "q2",
-              "q5",
-              "q8",
-              "q11"
-            ],
+            "selectedIds": ["q2", "q5", "q8", "q11"],
             "annotation": "Fresh questions first"
           }
         }

@@ -13,9 +13,18 @@ import QuestionDiagram from './QuestionDiagram.vue';
 import ChangeComparison from './ChangeComparison.vue';
 const { data, status, load } = useExplainer();
 provideCodeEvidence(() => data.value?.codeEvidence);
-const references = computed(() => data.value ? [...new Map([
-  ...data.value.companion.references, ...data.value.scenes.flatMap(scene => scene.references),
-].map(reference => [evidenceKey(reference), reference])).values()] : []);
+const references = computed(() =>
+  data.value
+    ? [
+        ...new Map(
+          [
+            ...data.value.companion.references,
+            ...data.value.scenes.flatMap((scene) => scene.references),
+          ].map((reference) => [evidenceKey(reference), reference]),
+        ).values(),
+      ]
+    : [],
+);
 </script>
 <template>
   <article class="walkthrough">
@@ -39,10 +48,7 @@ const references = computed(() => data.value ? [...new Map([
           <p v-for="paragraph in data.companion.paragraphs" :key="paragraph">
             {{ paragraph }}
           </p>
-          <QuestionDiagram
-            v-if="data.companion.diagram"
-            :source="data.companion.diagram.source"
-          />
+          <QuestionDiagram v-if="data.companion.diagram" :source="data.companion.diagram.source" />
           <CodeReferences :references="references" />
           <ChangeComparison v-if="data.comparison" :comparison="data.comparison" />
           <div class="sr-only">
@@ -76,9 +82,7 @@ const references = computed(() => data.value ? [...new Map([
               </template>
               <ul>
                 <li v-for="reference in scene.references" :key="reference.path">
-                  <code>{{
-                    copy.reference(reference.path, reference.line)
-                  }}</code>
+                  <code>{{ copy.reference(reference.path, reference.line) }}</code>
                 </li>
               </ul>
             </section>
@@ -127,13 +131,35 @@ p {
 code {
   overflow-wrap: anywhere;
 }
-.explainer-workbench { display: grid; gap: 2rem; }
-.walkthrough-player { min-width: 0; align-self: start; }
-.reading > h2 { color: var(--color-ink); font-size: var(--text-section-subtitle); }
+.explainer-workbench {
+  display: grid;
+  gap: 2rem;
+}
+.walkthrough-player {
+  min-width: 0;
+  align-self: start;
+}
+.reading > h2 {
+  color: var(--color-ink);
+  font-size: var(--text-section-subtitle);
+}
 @media (min-width: 1024px) {
-  .walkthrough { padding-inline: 40px; }
-  .explainer-workbench { grid-template-columns: 300px minmax(0, 1fr); }
-  .reading { grid-column: 1; grid-row: 1; align-self: start; }
-  .walkthrough-player { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+  .walkthrough {
+    padding-inline: 40px;
+  }
+  .explainer-workbench {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .reading {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .walkthrough-player {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 24px;
+  }
 }
 </style>

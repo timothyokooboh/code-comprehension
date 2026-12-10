@@ -6,7 +6,9 @@ import { join } from 'node:path';
 import { launchCli, runCli } from '../support/cli.js';
 const fixture = fileURLToPath(new URL('../fixtures/mixed-quiz.json', import.meta.url));
 
-test('mixed submission shows per-question feedback automatically above the written answer', async ({ page }) => {
+test('mixed submission shows per-question feedback automatically above the written answer', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', fixture]);
   const directory = await mkdtemp(join(tmpdir(), 'mixed-browser-'));
   try {
@@ -14,7 +16,9 @@ test('mixed submission shows per-question feedback automatically above the writt
     await page.getByRole('radio').first().check();
     await page.getByRole('checkbox').nth(0).check();
     await page.getByRole('checkbox').nth(1).check();
-    await page.getByRole('textbox', { name: 'Your explanation' }).fill('The provider may already have charged.');
+    await page
+      .getByRole('textbox', { name: 'Your explanation' })
+      .fill('The provider may already have charged.');
     await expect(page.getByRole('button', { name: 'Submit answers' })).toBeEnabled();
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByText('MCQ score: 2 of 2 (100%)')).toBeVisible();
@@ -25,26 +29,50 @@ test('mixed submission shows per-question feedback automatically above the writt
     await expect(page.getByRole('status').getByText('Reviewing your answer…')).toBeVisible();
     const { answers, questionIds, ...identity } = job.submission;
     const feedbackPath = join(directory, 'feedback.json');
-    await writeFile(feedbackPath, JSON.stringify({ ...identity, leaseId: job.leaseId, reviews: [{
-      questionId: 'explain', verdict: 'correct', summary: 'You explained the uncertain outcome.',
-      understood: 'The charge can succeed before the response is lost.', missing: 'No essential gaps.',
-      references: [{ path: 'payments.ts' }],
-    }] }));
-    const result = runCli(['--review-feedback', feedbackPath, '--review-session', app.reviewSession!]);
+    await writeFile(
+      feedbackPath,
+      JSON.stringify({
+        ...identity,
+        leaseId: job.leaseId,
+        reviews: [
+          {
+            questionId: 'explain',
+            verdict: 'correct',
+            summary: 'You explained the uncertain outcome.',
+            understood: 'The charge can succeed before the response is lost.',
+            missing: 'No essential gaps.',
+            references: [{ path: 'payments.ts' }],
+          },
+        ],
+      }),
+    );
+    const result = runCli([
+      '--review-feedback',
+      feedbackPath,
+      '--review-session',
+      app.reviewSession!,
+    ]);
     expect(result.status, result.stderr).toBe(0);
     const feedback = page.getByText('You explained the uncertain outcome.');
     await expect(feedback).toBeVisible();
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
     expect((await feedback.boundingBox())!.y).toBeLessThan((await answer.boundingBox())!.y);
     await expect(answer).toHaveValue('The provider may already have charged.');
-  } finally { await app.stop(); await rm(directory, { recursive: true, force: true }); }
+  } finally {
+    await app.stop();
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
-test('written-only assessment has no numeric score and preserves its submitted answer on reload', async ({ page }) => {
+test('written-only assessment has no numeric score and preserves its submitted answer on reload', async ({
+  page,
+}) => {
   const directory = await mkdtemp(join(tmpdir(), 'written-only-'));
   const { readFile } = await import('node:fs/promises');
   const quiz = JSON.parse(await readFile(fixture, 'utf8'));
-  quiz.questions = quiz.questions.filter((question: { type: string }) => question.type === 'written');
+  quiz.questions = quiz.questions.filter(
+    (question: { type: string }) => question.type === 'written',
+  );
   const path = join(directory, 'quiz.json');
   await writeFile(path, JSON.stringify(quiz));
   const app = await launchCli(['--quiz', path]);
@@ -58,10 +86,15 @@ test('written-only assessment has no numeric score and preserves its submitted a
     await page.reload();
     await expect(answer).toHaveValue('The response can be lost after processing.');
     await expect(page.getByRole('status').getByText('Reviewer disconnected')).toBeVisible();
-  } finally { await app.stop(); await rm(directory, { recursive: true, force: true }); }
+  } finally {
+    await app.stop();
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
-test('an unresolved submission locks answers and can be retried without changing the payload', async ({ page }) => {
+test('an unresolved submission locks answers and can be retried without changing the payload', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', fixture]);
   try {
     await page.goto(app.url);
@@ -69,7 +102,7 @@ test('an unresolved submission locks answers and can be retried without changing
     await page.getByRole('checkbox').first().check();
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
     await answer.fill('The charge may have succeeded.');
-    await page.route('**/api/review/submit', route => route.abort(), { times: 1 });
+    await page.route('**/api/review/submit', (route) => route.abort(), { times: 1 });
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('alert')).toContainText('Answers are locked');
     await expect(answer).toHaveAttribute('readonly', '');
@@ -77,10 +110,14 @@ test('an unresolved submission locks answers and can be retried without changing
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('status').getByText('Reviewer disconnected')).toBeVisible();
     await expect(answer).toHaveValue('The charge may have succeeded.');
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });
 
-test('a lost acknowledgement survives reload and reconnects without another submit', async ({ page }) => {
+test('a lost acknowledgement survives reload and reconnects without another submit', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', fixture]);
   try {
     await page.goto(app.url);
@@ -89,12 +126,16 @@ test('a lost acknowledgement survives reload and reconnects without another subm
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
     await answer.fill('The provider may have charged already.');
     let submitted: unknown;
-    await page.route('**/api/review/submit', async route => {
-      submitted = route.request().postDataJSON();
-      await route.fetch();
-      await route.abort();
-    }, { times: 1 });
-    await page.route('**/api/review/state', route => route.abort());
+    await page.route(
+      '**/api/review/submit',
+      async (route) => {
+        submitted = route.request().postDataJSON();
+        await route.fetch();
+        await route.abort();
+      },
+      { times: 1 },
+    );
+    await page.route('**/api/review/state', (route) => route.abort());
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('alert')).toContainText('Answers are locked');
     await page.reload();
@@ -103,17 +144,23 @@ test('a lost acknowledgement survives reload and reconnects without another subm
     await expect(page.getByText('MCQ score: 1 of 2 (50%)')).toBeVisible();
     const job = runCli(['--wait-review', app.reviewSession!]);
     expect(JSON.parse(job.stdout).submission).toEqual(submitted);
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });
 
-test('offline pending answers reload and retry automatically when the runtime returns', async ({ page }) => {
+test('offline pending answers reload and retry automatically when the runtime returns', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', fixture]);
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
     await page.getByRole('checkbox').first().check();
-    await page.getByRole('textbox', { name: 'Your explanation' }).fill('A timeout leaves the outcome uncertain.');
-    await page.route('**/api/review/submit', route => route.abort());
+    await page
+      .getByRole('textbox', { name: 'Your explanation' })
+      .fill('A timeout leaves the outcome uncertain.');
+    await page.route('**/api/review/submit', (route) => route.abort());
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('alert')).toContainText('Answers are locked');
     await page.reload();
@@ -122,17 +169,23 @@ test('offline pending answers reload and retry automatically when the runtime re
     await expect(page.getByRole('status').getByText('Reviewer disconnected')).toBeVisible();
     await expect(page.getByText('MCQ score: 1 of 2 (50%)')).toBeVisible();
     await expect(page.getByText(/accepted answers are saved/i)).toBeVisible();
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });
 
-test('an accepted answer reconnects after process restart without another submit', async ({ page }) => {
+test('an accepted answer reconnects after process restart without another submit', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', fixture]);
   let resumed: Awaited<ReturnType<typeof launchCli>> | undefined;
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
     await page.getByRole('checkbox').first().check();
-    await page.getByRole('textbox', { name: 'Your explanation' }).fill('The charge can precede the timeout.');
+    await page
+      .getByRole('textbox', { name: 'Your explanation' })
+      .fill('The charge can precede the timeout.');
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('status').getByText('Reviewer disconnected')).toBeVisible();
     await app.stop('SIGKILL');
@@ -145,5 +198,8 @@ test('an accepted answer reconnects after process restart without another submit
     await expect(page.getByRole('button', { name: 'Submit answers' })).toHaveCount(0);
     expect(runCli(['--wait-review', resumed.reviewSession!]).status).toBe(0);
     await expect(page.getByRole('status').getByText('Reviewing your answer…')).toBeVisible();
-  } finally { await resumed?.stop(); await app.stop(); }
+  } finally {
+    await resumed?.stop();
+    await app.stop();
+  }
 });

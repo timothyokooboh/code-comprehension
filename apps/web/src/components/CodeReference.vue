@@ -16,16 +16,10 @@ const snapshot = computed(() =>
   evidence.value.find((item) => item.key === evidenceKey(props.reference)),
 );
 const available = computed(
-  () =>
-    snapshot.value?.status === evidenceStates.available &&
-    Boolean(snapshot.value.lines),
+  () => snapshot.value?.status === evidenceStates.available && Boolean(snapshot.value.lines),
 );
 const location = computed(() =>
-  copy.location(
-    props.reference.path,
-    props.reference.line,
-    props.reference.endLine,
-  ),
+  copy.location(props.reference.path, props.reference.line, props.reference.endLine),
 );
 const expanded = ref(false);
 const highlighted = useHighlightedCode(
@@ -52,54 +46,70 @@ const lines = computed(() =>
 );
 </script>
 <template>
-  <BaseDialog v-model:open="expanded" :title="location" :close-label="copy.close" :inset="false" :animated="false">
-    <template #eyebrow><p class="eyebrow">{{ copy.title }}</p></template>
-    <template #title><code>{{ location }}</code></template>
-    <template #trigger="{ attributes }">
-  <BaseButton v-bind="attributes"
-    type="button"
-    variant="panel" class="reference-trigger"
-    :aria-label="copy.open(location)"
+  <BaseDialog
+    v-model:open="expanded"
+    :title="location"
+    :close-label="copy.close"
+    :inset="false"
+    :animated="false"
   >
-    <span class="reference-icon" aria-hidden="true">&lt;/&gt;</span>
-    <span
-      ><code>{{ location }}</code
-      ><span v-if="reference.description" class="description">{{
-        reference.description
-      }}</span></span
+    <template #eyebrow
+      ><p class="eyebrow">{{ copy.title }}</p></template
     >
-    <span aria-hidden="true" class="expand-icon">↗</span>
-  </BaseButton>
+    <template #title
+      ><code>{{ location }}</code></template
+    >
+    <template #trigger="{ attributes }">
+      <BaseButton
+        v-bind="attributes"
+        type="button"
+        variant="panel"
+        class="reference-trigger"
+        :aria-label="copy.open(location)"
+      >
+        <span class="reference-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span
+          ><code>{{ location }}</code
+          ><span v-if="reference.description" class="description">{{
+            reference.description
+          }}</span></span
+        >
+        <span aria-hidden="true" class="expand-icon">↗</span>
+      </BaseButton>
     </template>
-      <p v-if="reference.description" class="code-description">
-        {{ reference.description }}
-      </p>
-      <template v-if="available">
-        <p v-if="!reference.line" class="notice">{{ copy.opening }}</p>
-        <div class="snapshot-meta">
-          <span>{{ copy.captured }}</span><span v-if="snapshot?.commit">{{
-            copy.commit(snapshot.commit)
-          }}</span>
-        </div>
-        <div class="code-scroll" tabindex="0" :aria-label="copy.title">
-          <pre><code><span v-for="line in lines" :key="line.number" class="code-line" :class="{ focused: line.focused }"><span class="line-number" aria-hidden="true">{{ line.number }}</span><span v-html="line.html" /></span></code></pre>
-        </div>
-        <p v-if="snapshot?.truncated" class="notice">{{ copy.truncated }}</p>
-      </template>
-      <p v-else class="notice">{{ copy.unavailable }}</p>
-      <footer v-if="available">
-        <a
-          v-if="snapshot?.githubUrl"
-          :href="snapshot.githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          >{{ copy.github }} <span aria-hidden="true">↗</span></a
-        ><span v-else>{{ copy.local }}</span>
-      </footer>
+    <p v-if="reference.description" class="code-description">
+      {{ reference.description }}
+    </p>
+    <template v-if="available">
+      <p v-if="!reference.line" class="notice">{{ copy.opening }}</p>
+      <div class="snapshot-meta">
+        <span>{{ copy.captured }}</span><span v-if="snapshot?.commit">{{
+          copy.commit(snapshot.commit)
+        }}</span>
+      </div>
+      <div class="code-scroll" tabindex="0" :aria-label="copy.title">
+        <pre><code><span v-for="line in lines" :key="line.number" class="code-line" :class="{ focused: line.focused }"><span class="line-number" aria-hidden="true">{{ line.number }}</span><span v-html="line.html" /></span></code></pre>
+      </div>
+      <p v-if="snapshot?.truncated" class="notice">{{ copy.truncated }}</p>
+    </template>
+    <p v-else class="notice">{{ copy.unavailable }}</p>
+    <footer v-if="available">
+      <a
+        v-if="snapshot?.githubUrl"
+        :href="snapshot.githubUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ copy.github }} <span aria-hidden="true">↗</span></a
+      ><span v-else>{{ copy.local }}</span>
+    </footer>
   </BaseDialog>
 </template>
 <style scoped>
-.reference-trigger { width: 100%; text-align: left; justify-content: flex-start; }
+.reference-trigger {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+}
 .reference-trigger code {
   font-size: var(--text-code);
   overflow-wrap: anywhere;
@@ -133,8 +143,7 @@ const lines = computed(() =>
   gap: 0.5rem;
   padding: 1rem 1.5rem;
   color: var(--color-code-meta);
-  font:
-    var(--text-caption) var(--font-mono);
+  font: var(--text-caption) var(--font-mono);
 }
 .code-scroll {
   overflow: auto;
@@ -144,8 +153,7 @@ const lines = computed(() =>
   border-block: 1px solid var(--color-line);
 }
 pre {
-  font:
-    var(--text-code)/1.8 var(--font-mono);
+  font: var(--text-code)/1.8 var(--font-mono);
   margin: 0;
   tab-size: 2;
   min-width: max-content;
@@ -182,7 +190,8 @@ footer a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.code-scroll:focus-visible, footer a:focus-visible {
+.code-scroll:focus-visible,
+footer a:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }

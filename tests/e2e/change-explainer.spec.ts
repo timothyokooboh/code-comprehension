@@ -22,10 +22,7 @@ test('a small change opens a grounded explainer with the actual baseline and unc
     const session = JSON.parse(prepared.stdout);
     directory = session.directory;
     const data = JSON.parse(
-      readFileSync(
-        new URL('../fixtures/explainer.json', import.meta.url),
-        'utf8',
-      ),
+      readFileSync(new URL('../fixtures/explainer.json', import.meta.url), 'utf8'),
     );
     data.type = 'change';
     data.comparison = session.comparison;
@@ -57,18 +54,12 @@ test('a small change opens a grounded explainer with the actual baseline and unc
     const app = await launchCli(['--change-explainer', directory!]);
     try {
       await page.goto(`${app.url}/explainer`);
-      await expect(
-        page.getByRole('heading', { name: data.title }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole('button', { name: 'Play', exact: true }),
-      ).toBeEnabled();
+      await expect(page.getByRole('heading', { name: data.title })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
       await expect(
         page.getByText('Included (staged, unstaged, and untracked files)', { exact: true }),
       ).toBeVisible();
-      await expect(
-        page.getByText(repo.baseline, { exact: false }).first(),
-      ).toBeVisible();
+      await expect(page.getByText(repo.baseline, { exact: false }).first()).toBeVisible();
       await expect(page.getByText('payment.ts:1').first()).toBeVisible();
     } finally {
       await app.stop();

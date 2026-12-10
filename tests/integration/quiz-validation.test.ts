@@ -6,27 +6,102 @@ import { quizSchema, type Quiz, type McqQuestion } from '../../packages/quiz-con
 import { runCli } from '../support/cli.js';
 
 type McqQuiz = Omit<Quiz, 'questions'> & { questions: McqQuestion[] };
-const fixture: McqQuiz = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
+const fixture: McqQuiz = JSON.parse(
+  readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
+);
 
 test.each([
-  ['unknown selection question', (quiz: McqQuiz) => { quiz.selectionGroups = [['missing']]; }, 'selectionGroups.0'],
-  ['duplicate selection question', (quiz: McqQuiz) => { quiz.selectionGroups = [['retry', 'retry']]; }, 'selectionGroups.0'],
-  ['unsupported version', (quiz: McqQuiz) => { Object.assign(quiz, { schemaVersion: 99 }); }, 'schemaVersion'],
-  ['duplicate questions', (quiz: McqQuiz) => { quiz.questions[1]!.id = 'retry'; }, 'questions.1.id'],
-  ['duplicate options', (quiz: McqQuiz) => { quiz.questions[0]!.options[1]!.id = 'retry'; }, 'questions.0.options'],
-  ['duplicate answers', (quiz: McqQuiz) => { quiz.questions[1]!.correctOptionIds = ['key', 'key']; }, 'questions.1.correctOptionIds'],
-  ['unknown answer', (quiz: McqQuiz) => { quiz.questions[0]!.correctOptionIds = ['missing']; }, 'questions.0.correctOptionIds'],
-  ['single answer count', (quiz: McqQuiz) => { quiz.questions[0]!.correctOptionIds = ['retry', 'new']; }, 'questions.0.correctOptionIds'],
-  ['multiple answer count', (quiz: McqQuiz) => { quiz.questions[1]!.correctOptionIds = ['key']; }, 'questions.1.correctOptionIds'],
-  ['empty explanation', (quiz: McqQuiz) => { quiz.questions[0]!.explanation.concise = ''; }, 'questions.0.explanation.concise'],
-  ['missing references', (quiz: McqQuiz) => { quiz.questions[0]!.references = []; }, 'questions.0.references'],
-  ['empty questions', (quiz: McqQuiz) => { quiz.questions = []; }, 'questions'],
+  [
+    'unknown selection question',
+    (quiz: McqQuiz) => {
+      quiz.selectionGroups = [['missing']];
+    },
+    'selectionGroups.0',
+  ],
+  [
+    'duplicate selection question',
+    (quiz: McqQuiz) => {
+      quiz.selectionGroups = [['retry', 'retry']];
+    },
+    'selectionGroups.0',
+  ],
+  [
+    'unsupported version',
+    (quiz: McqQuiz) => {
+      Object.assign(quiz, { schemaVersion: 99 });
+    },
+    'schemaVersion',
+  ],
+  [
+    'duplicate questions',
+    (quiz: McqQuiz) => {
+      quiz.questions[1]!.id = 'retry';
+    },
+    'questions.1.id',
+  ],
+  [
+    'duplicate options',
+    (quiz: McqQuiz) => {
+      quiz.questions[0]!.options[1]!.id = 'retry';
+    },
+    'questions.0.options',
+  ],
+  [
+    'duplicate answers',
+    (quiz: McqQuiz) => {
+      quiz.questions[1]!.correctOptionIds = ['key', 'key'];
+    },
+    'questions.1.correctOptionIds',
+  ],
+  [
+    'unknown answer',
+    (quiz: McqQuiz) => {
+      quiz.questions[0]!.correctOptionIds = ['missing'];
+    },
+    'questions.0.correctOptionIds',
+  ],
+  [
+    'single answer count',
+    (quiz: McqQuiz) => {
+      quiz.questions[0]!.correctOptionIds = ['retry', 'new'];
+    },
+    'questions.0.correctOptionIds',
+  ],
+  [
+    'multiple answer count',
+    (quiz: McqQuiz) => {
+      quiz.questions[1]!.correctOptionIds = ['key'];
+    },
+    'questions.1.correctOptionIds',
+  ],
+  [
+    'empty explanation',
+    (quiz: McqQuiz) => {
+      quiz.questions[0]!.explanation.concise = '';
+    },
+    'questions.0.explanation.concise',
+  ],
+  [
+    'missing references',
+    (quiz: McqQuiz) => {
+      quiz.questions[0]!.references = [];
+    },
+    'questions.0.references',
+  ],
+  [
+    'empty questions',
+    (quiz: McqQuiz) => {
+      quiz.questions = [];
+    },
+    'questions',
+  ],
 ])('rejects %s with a field location', (_name, mutate, path) => {
   const quiz = structuredClone(fixture);
   mutate(quiz);
   const parsed = quizSchema.safeParse(quiz);
   expect(parsed.success).toBe(false);
-  if (!parsed.success) expect(parsed.error.issues.map((issue) => issue.path.join('.'))).toContain(path);
+  if (!parsed.success)
+    expect(parsed.error.issues.map((issue) => issue.path.join('.'))).toContain(path);
 });
 
 test('the CLI rejects invalid input before starting and leaves the input unchanged', () => {
@@ -45,7 +120,9 @@ test('the CLI rejects invalid input before starting and leaves the input unchang
     expect(readFileSync(path, 'utf8')).toBe(contents);
     writeFileSync(path, '{');
     expect(runCli(['--quiz', path]).stderr).toContain('not valid JSON');
-    expect(runCli(['--quiz', join(directory, 'missing.json')]).stderr).toContain('Unable to read the quiz file');
+    expect(runCli(['--quiz', join(directory, 'missing.json')]).stderr).toContain(
+      'Unable to read the quiz file',
+    );
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

@@ -19,11 +19,7 @@ type Events = {
   frame: (seconds: number) => void;
   playing: (value: boolean) => void;
 };
-export function mountPlayer(
-  container: HTMLElement,
-  data: Explainer,
-  events: Events,
-) {
+export function mountPlayer(container: HTMLElement, data: Explainer, events: Events) {
   const theme = readExplainerTheme(container);
   const scene = createWalkthrough(
     data,
@@ -77,10 +73,7 @@ export function mountPlayer(
   async function render() {
     try {
       if (!disposed)
-        await stage.render(
-          player.playback.currentScene,
-          player.playback.previousScene,
-        );
+        await stage.render(player.playback.currentScene, player.playback.previousScene);
     } catch {
       fail();
     }
@@ -101,8 +94,7 @@ export function mountPlayer(
       player.requestSeek(0);
       player.togglePlayback(true);
     },
-    seek: (seconds: number) =>
-      player.requestSeek(Math.round(seconds * presentation.fps)),
+    seek: (seconds: number) => player.requestSeek(Math.round(seconds * presentation.fps)),
     dispose() {
       if (disposed) return;
       disposed = true;

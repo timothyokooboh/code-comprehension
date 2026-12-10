@@ -1,8 +1,5 @@
 import { captureExplainerEvidence } from '../code-evidence/capture.js';
-import {
-  assessmentTypes,
-  explainerIssueCodes,
-} from '@code-comprehension/quiz-contract';
+import { assessmentTypes, explainerIssueCodes } from '@code-comprehension/quiz-contract';
 import { loadExplainer, ExplainerValidationError } from '../explainer/load.js';
 import { readCurrentChangeEvidence } from './evidence.js';
 

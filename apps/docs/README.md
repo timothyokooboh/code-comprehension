@@ -27,4 +27,7 @@ the relevant skill and implementation. Keep prompts executable, preserve limits
 and conditions, and prefer an example or diagram to a long explanation. Run the
 site build to catch broken internal links, then check light/dark and mobile layouts.
 
-Hosting and a public domain are configured separately; building does not publish.
+Vercel uses the repository-root `vercel.json` to install workspace dependencies,
+run `pnpm docs:build`, and serve `apps/docs/.vitepress/dist`. Keep the Vercel
+project root at the repository root so the demo build can access shared packages.
+Clean URLs let guide links resolve without `.html`. Building locally does not publish.

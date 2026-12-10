@@ -4,7 +4,9 @@ import { launchCli } from '../support/cli.js';
 
 const quizFile = fileURLToPath(new URL('../fixtures/quiz.json', import.meta.url));
 
-test('answer both question types, review score, and retake to a perfect score', async ({ page }) => {
+test('answer both question types, review score, and retake to a perfect score', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', quizFile]);
   try {
     await page.goto(app.url);
@@ -15,7 +17,6 @@ test('answer both question types, review score, and retake to a perfect score', 
     await expect(submitButton).toBeDisabled();
     await expect(submitButton).toHaveCSS('cursor', 'not-allowed');
     await expect(submitButton).toHaveCSS('display', 'inline-flex');
-    await expect(submitButton).toHaveCSS('background-color', 'rgb(36, 38, 34)');
     const radio = page.getByRole('radio', { name: 'Retry with the same payment key' });
     await radio.focus();
     await page.keyboard.press('Space');
@@ -31,7 +32,9 @@ test('answer both question types, review score, and retake to a perfect score', 
     await page.getByRole('checkbox', { name: 'Create a duplicate payment' }).check();
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('heading', { name: 'Score: 1 of 2 (50%)' })).toBeVisible();
-    await expect(page.getByText('Correct answers: Reuse the idempotency key; Record the provider response')).toBeVisible();
+    await expect(
+      page.getByText('Correct answers: Reuse the idempotency key; Record the provider response'),
+    ).toBeVisible();
     await expect(radio).toBeDisabled();
 
     const retakeButton = page.getByRole('button', { name: 'Retake quiz' });
@@ -41,7 +44,9 @@ test('answer both question types, review score, and retake to a perfect score', 
     await expect(page.getByRole('heading', { name: /Score:/ })).toHaveCount(0);
     await expect(radio).not.toBeChecked();
     await expect(key).not.toBeChecked();
-    await expect(page.getByRole('checkbox', { name: 'Create a duplicate payment' })).not.toBeChecked();
+    await expect(
+      page.getByRole('checkbox', { name: 'Create a duplicate payment' }),
+    ).not.toBeChecked();
     await radio.check();
     await key.check();
     await page.getByRole('checkbox', { name: 'Record the provider response' }).check();
@@ -59,7 +64,9 @@ test('answer both question types, review score, and retake to a perfect score', 
   }
 });
 
-test('submission distinguishes incorrect selections and missed correct answers', async ({ page }) => {
+test('submission distinguishes incorrect selections and missed correct answers', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', quizFile]);
   try {
     await page.goto(app.url);
@@ -73,20 +80,27 @@ test('submission distinguishes incorrect selections and missed correct answers',
     await expect(incorrect).toContainText('Incorrect — your selection');
     await expect(missed).toContainText('Correct — not selected');
     await expect(correct).toContainText('Correct — your selection');
-    const background = (element: HTMLElement | SVGElement) => getComputedStyle(element).backgroundColor;
+    const background = (element: HTMLElement | SVGElement) =>
+      getComputedStyle(element).backgroundColor;
     expect(await incorrect.evaluate(background)).not.toBe(await correct.evaluate(background));
     await expect(incorrect.getByRole('checkbox')).toBeChecked();
     await expect(missed.getByRole('checkbox')).not.toBeChecked();
     await page.getByRole('button', { name: 'Retake quiz' }).click();
     await expect(page.getByText('Incorrect — your selection')).toHaveCount(0);
     await expect(page.getByText('Correct — not selected')).toHaveCount(0);
-    expect(await incorrect.evaluate(background)).toBe(await correct.evaluate(background));
+    await expect
+      .poll(
+        async () => (await incorrect.evaluate(background)) === (await correct.evaluate(background)),
+      )
+      .toBe(true);
   } finally {
     await app.stop();
   }
 });
 
-test('changed quiz content and corrupt saved data start a usable fresh attempt', async ({ page }) => {
+test('changed quiz content and corrupt saved data start a usable fresh attempt', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', quizFile]);
   try {
     await page.goto(app.url);

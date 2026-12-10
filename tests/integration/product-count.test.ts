@@ -12,11 +12,34 @@ test('product defaults, project settings, and session overrides retain their sep
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
     const configPath = join(repo.path, '.comprehension/config.json');
     expect(JSON.parse(readFileSync(configPath, 'utf8')).questionsPerSession).toBe(10);
-    repo.write('bank.json', JSON.stringify({ version: 1, id: 'overview',
-      scope: { kind: 'general', focus: 'system_architecture_v1', name: 'Overview', description: 'Overview', sourcePatterns: ['payment.ts'], supportingFiles: [] },
-      quiz: { ...fixture, type: 'product', questions: Array.from({ length: 16 }, (_, i) => ({ ...fixture.questions[0], id: `q${i}`, prompt: `Scenario ${i}`, references: [{ path: 'payment.ts' }] })) },
-    }));
-    expect(runCli(['--save-product', join(repo.path, 'bank.json'), '--repo', repo.path]).status).toBe(0);
+    repo.write(
+      'bank.json',
+      JSON.stringify({
+        version: 1,
+        id: 'overview',
+        scope: {
+          kind: 'general',
+          focus: 'system_architecture_v1',
+          name: 'Overview',
+          description: 'Overview',
+          sourcePatterns: ['payment.ts'],
+          supportingFiles: [],
+        },
+        quiz: {
+          ...fixture,
+          type: 'product',
+          questions: Array.from({ length: 16 }, (_, i) => ({
+            ...fixture.questions[0],
+            id: `q${i}`,
+            prompt: `Scenario ${i}`,
+            references: [{ path: 'payment.ts' }],
+          })),
+        },
+      }),
+    );
+    expect(
+      runCli(['--save-product', join(repo.path, 'bank.json'), '--repo', repo.path]).status,
+    ).toBe(0);
     async function launchCount(extra: string[], expected: number) {
       const app = await launchCli(['--product-bank', 'overview', '--repo', repo.path, ...extra]);
       try {
@@ -25,18 +48,36 @@ test('product defaults, project settings, and session overrides retain their sep
           const active = () => JSON.parse(runCli(['--active-assessment', app.url]).stdout);
           for (const nextCount of [undefined, 2, undefined]) {
             const current = active();
-            repo.write('receipt.json', JSON.stringify({ revision: current.revision, displayToken: current.displayToken,
-              input: { bankIds: ['overview'], ...(nextCount === undefined ? {} : { questionsPerSession: nextCount }) } }));
-            const revised = runCli(['--revise-assessment', join(repo.path, 'receipt.json'), '--runtime', app.url]);
+            repo.write(
+              'receipt.json',
+              JSON.stringify({
+                revision: current.revision,
+                displayToken: current.displayToken,
+                input: {
+                  bankIds: ['overview'],
+                  ...(nextCount === undefined ? {} : { questionsPerSession: nextCount }),
+                },
+              }),
+            );
+            const revised = runCli([
+              '--revise-assessment',
+              join(repo.path, 'receipt.json'),
+              '--runtime',
+              app.url,
+            ]);
             expect(revised.status, revised.stderr).toBe(0);
             expect(active().quiz.selectionSize).toBe(nextCount ?? current.quiz.selectionSize);
           }
         }
+      } finally {
+        await app.stop();
       }
-      finally { await app.stop(); }
     }
     await launchCount([], 10);
-    repo.write('.comprehension/config.json', JSON.stringify({ version: 1, bankTracking: 'local', questionsPerSession: 6 }));
+    repo.write(
+      '.comprehension/config.json',
+      JSON.stringify({ version: 1, bankTracking: 'local', questionsPerSession: 6 }),
+    );
     await launchCount([], 6);
     await launchCount(['--questions', '3'], 3);
     expect(JSON.parse(readFileSync(configPath, 'utf8')).questionsPerSession).toBe(6);
@@ -44,7 +85,9 @@ test('product defaults, project settings, and session overrides retain their sep
     expect(JSON.parse(readFileSync(configPath, 'utf8')).questionsPerSession).toBe(6);
     repo.write('.comprehension/config.json', JSON.stringify({ version: 1, bankTracking: 'local' }));
     await launchCount([], 10);
-  } finally { repo.dispose(); }
+  } finally {
+    repo.dispose();
+  }
 });
 
 test('invalid counts are rejected and product overrides cannot silently apply to change quizzes', () => {
@@ -67,5 +110,7 @@ test('invalid counts are rejected and product overrides cannot silently apply to
       expect(status.stderr).toContain('questionsPerSession');
       expect(readFileSync(join(repo.path, '.comprehension/config.json'), 'utf8')).toBe(content);
     }
-  } finally { repo.dispose(); }
+  } finally {
+    repo.dispose();
+  }
 });

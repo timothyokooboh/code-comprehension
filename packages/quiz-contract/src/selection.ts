@@ -14,11 +14,13 @@ function shuffle<T>(items: readonly T[]): T[] {
 
 export function assessmentQuestionCount(quiz: Quiz) {
   return quiz.type === assessmentTypes.product && quiz.selectionSize !== undefined
-    ? Math.min(quiz.selectionSize, quiz.questions.length) : quiz.questions.length;
+    ? Math.min(quiz.selectionSize, quiz.questions.length)
+    : quiz.questions.length;
 }
 
 export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = []): Question[] {
-  if (quiz.type !== assessmentTypes.product || quiz.selectionSize === undefined) return [...quiz.questions];
+  if (quiz.type !== assessmentTypes.product || quiz.selectionSize === undefined)
+    return [...quiz.questions];
   const count = assessmentQuestionCount(quiz);
   const previous = new Set(previousIds);
   const fresh = shuffle(quiz.questions.filter(({ id }) => !previous.has(id)));
@@ -29,8 +31,12 @@ export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = [])
   let writtenSelected = 0;
   let mcqSelected = 0;
   function canSelect(question: Question) {
-    return writtenLimit === undefined || (question.type === questionTypes.written
-      ? writtenSelected < writtenLimit : mcqSelected < count - writtenLimit);
+    return (
+      writtenLimit === undefined ||
+      (question.type === questionTypes.written
+        ? writtenSelected < writtenLimit
+        : mcqSelected < count - writtenLimit)
+    );
   }
   function reserve(question: Question) {
     reserved.add(question.id);
@@ -41,12 +47,13 @@ export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = [])
   const hasFreshQuestion = (group: string[]) => group.some((id) => !previous.has(id));
   groups.sort((a, b) => Number(hasFreshQuestion(b)) - Number(hasFreshQuestion(a)));
   if (writtenLimit !== undefined) {
-    for (const question of reserveMixedCoverage(priority, groups, count, writtenLimit)) reserve(question);
+    for (const question of reserveMixedCoverage(priority, groups, count, writtenLimit))
+      reserve(question);
   } else {
     for (const group of groups) {
       if (reserved.size === count) break;
       if (group.some((id) => reserved.has(id))) continue;
-      const question = priority.find(question => group.includes(question.id));
+      const question = priority.find((question) => group.includes(question.id));
       if (question) reserve(question);
     }
   }
@@ -63,15 +70,30 @@ export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = [])
 
 /** Validate a reported/restored draw against the runtime's count and type contract. */
 export function validQuestionSelection(quiz: Quiz, ids: readonly string[]) {
-  if (ids.length !== assessmentQuestionCount(quiz) || new Set(ids).size !== ids.length ||
-    ids.some(id => !quiz.questions.some(question => question.id === id))) return false;
+  if (
+    ids.length !== assessmentQuestionCount(quiz) ||
+    new Set(ids).size !== ids.length ||
+    ids.some((id) => !quiz.questions.some((question) => question.id === id))
+  )
+    return false;
   if (quiz.writtenCount !== undefined) {
-    if (ids.filter(id => quiz.questions.find(question => question.id === id)?.type === questionTypes.written).length !== quiz.writtenCount) return false;
+    if (
+      ids.filter(
+        (id) =>
+          quiz.questions.find((question) => question.id === id)?.type === questionTypes.written,
+      ).length !== quiz.writtenCount
+    )
+      return false;
     const groups = quiz.selectionGroups ?? [];
     const coverage = reserveMixedCoverage(quiz.questions, groups, ids.length, quiz.writtenCount);
-    const canCoverAll = groups.every(group => coverage.some(question => group.includes(question.id)));
-    return !canCoverAll || groups.every(group => group.some(id => ids.includes(id)));
+    const canCoverAll = groups.every((group) =>
+      coverage.some((question) => group.includes(question.id)),
+    );
+    return !canCoverAll || groups.every((group) => group.some((id) => ids.includes(id)));
   }
-  return !quiz.selectionGroups || ids.length < quiz.selectionGroups.length ||
-    quiz.selectionGroups.every(group => group.some(id => ids.includes(id)));
+  return (
+    !quiz.selectionGroups ||
+    ids.length < quiz.selectionGroups.length ||
+    quiz.selectionGroups.every((group) => group.some((id) => ids.includes(id)))
+  );
 }

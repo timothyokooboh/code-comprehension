@@ -18,12 +18,12 @@ npx skills add timothyokooboh/code-comprehension
 Choose your coding agent and the four skills below. You do not need to install this
 runtime separately: the skills tell your agent how to run it through npm.
 
-| Skill | What it does |
-| --- | --- |
-| `product-explainer` | Explains selected modules or the general system architecture. |
-| `product-quiz` | Tests your understanding of how the current system works. |
-| `change-explainer` | Explains branch changes against a base, including uncommitted work. |
-| `change-quiz` | Tests your understanding of those changes before you open a pull request. |
+| Skill               | What it does                                                              |
+| ------------------- | ------------------------------------------------------------------------- |
+| `product-explainer` | Explains selected modules or the general system architecture.             |
+| `product-quiz`      | Tests your understanding of how the current system works.                 |
+| `change-explainer`  | Explains branch changes against a base, including uncommitted work.       |
+| `change-quiz`       | Tests your understanding of those changes before you open a pull request. |
 
 Ask your agent:
 

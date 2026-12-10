@@ -22,10 +22,13 @@ const currentChapter = computed(
     chapters.findLast((chapter) => seconds.value >= chapter.start)?.scene.id ??
     chapters[0]!.scene.id,
 );
-const chapterOptions = chapters.map(chapter => ({ value: chapter.scene.id, label: chapter.scene.title }));
+const chapterOptions = chapters.map((chapter) => ({
+  value: chapter.scene.id,
+  label: chapter.scene.title,
+}));
 const seekStepSeconds = 0.1;
 function seekChapter(id: string) {
-  const chapter = chapters.find(chapter => chapter.scene.id === id);
+  const chapter = chapters.find((chapter) => chapter.scene.id === id);
   if (chapter) seek(chapter.start);
 }
 </script>
@@ -36,34 +39,73 @@ function seekChapter(id: string) {
       {{ copy.loading }}
     </p>
     <div v-if="status === explainerStates.failed" role="alert">
-      {{ copy.renderFailed }} <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
+      {{ copy.renderFailed }}
+      <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
     </div>
     <div class="controls">
-      <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="toggle">
+      <BaseButton
+        class="playback-button"
+        variant="secondary"
+        :aria-label="playing ? copy.pause : copy.play"
+        :title="playing ? copy.pause : copy.play"
+        :disabled="status !== explainerStates.ready"
+        @click="toggle"
+      >
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
           <path v-if="playing" d="M6 4h4v16H6zM14 4h4v16h-4z" />
           <path v-else d="m7 4 14 8-14 8z" />
         </svg>
-        {{ playing ? copy.pause : copy.play }}
+        <span class="button-label">{{ playing ? copy.pause : copy.play }}</span>
       </BaseButton>
-      <BaseButton variant="secondary" :disabled="status !== explainerStates.ready" @click="replay">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <BaseButton
+        class="playback-button"
+        variant="secondary"
+        :aria-label="copy.replay"
+        :title="copy.replay"
+        :disabled="status !== explainerStates.ready"
+        @click="replay"
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
         </svg>
-        {{ copy.replay }}
+        <span class="button-label">{{ copy.replay }}</span>
       </BaseButton>
-      <BaseSlider :label="copy.position" :min="0" :max="duration" :step="seekStepSeconds"
-        :model-value="seconds" :disabled="status !== explainerStates.ready" @update:model-value="seek" />
+      <BaseSlider
+        class="timeline"
+        :label="copy.position"
+        :min="0"
+        :max="duration"
+        :step="seekStepSeconds"
+        :model-value="seconds"
+        :disabled="status !== explainerStates.ready"
+        @update:model-value="seek"
+      />
       <output>{{ copy.time(seconds, duration) }}</output>
     </div>
     <div class="chapters">
-      <BaseSelect :label="copy.chapters" :model-value="currentChapter" :options="chapterOptions"
-        :disabled="status !== explainerStates.ready" @update:model-value="seekChapter" />
+      <BaseSelect
+        :label="copy.chapters"
+        :model-value="currentChapter"
+        :options="chapterOptions"
+        :disabled="status !== explainerStates.ready"
+        @update:model-value="seekChapter"
+      />
     </div>
   </section>
 </template>
 <style scoped>
 .player {
+  container-type: inline-size;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-player);
   overflow: hidden;
@@ -90,5 +132,38 @@ function seekChapter(id: string) {
 }
 output {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@container (max-width: 600px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 4px 12px;
+  }
+  .playback-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .button-label {
+    display: none;
+  }
+  .timeline {
+    min-width: 0;
+  }
+  output {
+    font-size: 12px;
+  }
+  .chapters {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 4px 12px 12px;
+    font-size: 12px;
+  }
+  .chapters :deep(.base-select-trigger) {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
 }
 </style>

@@ -1,7 +1,4 @@
-import {
-  explainerPath,
-  explainerSchema,
-} from '@code-comprehension/quiz-contract';
+import { explainerPath, explainerSchema } from '@code-comprehension/quiz-contract';
 export const explainerErrors = {
   unavailable: 'explainer_unavailable',
   invalid: 'explainer_invalid',
@@ -24,8 +21,7 @@ export async function requestExplainer(signal: AbortSignal) {
   } catch (cause) {
     throw new ExplainerRequestError(explainerErrors.unavailable, { cause });
   }
-  if (!response.ok)
-    throw new ExplainerRequestError(explainerErrors.unavailable);
+  if (!response.ok) throw new ExplainerRequestError(explainerErrors.unavailable);
   try {
     return explainerSchema.parse(await response.json());
   } catch (cause) {

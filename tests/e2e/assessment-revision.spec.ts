@@ -6,7 +6,9 @@ import { launchCli, runCli } from '../support/cli.js';
 
 const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
 
-test('agent mapping follows retakes and revision reload explicitly resets the attempt', async ({ page }) => {
+test('agent mapping follows retakes and revision reload explicitly resets the attempt', async ({
+  page,
+}) => {
   const repo = createRepository();
   repo.write('quiz.json', JSON.stringify({ ...fixture, type: 'product', selectionSize: 2 }));
   const app = await launchCli(['--quiz', join(repo.path, 'quiz.json')]);
@@ -17,7 +19,9 @@ test('agent mapping follows retakes and revision reload explicitly resets the at
     const before = await active();
     const prompts = await page.locator('legend').allTextContents();
     for (const entry of before.displayed) {
-      expect(prompts[entry.number - 1]).toContain(before.quiz.questions.find((question: { id: string }) => question.id === entry.id).prompt);
+      expect(prompts[entry.number - 1]).toContain(
+        before.quiz.questions.find((question: { id: string }) => question.id === entry.id).prompt,
+      );
     }
     await page.getByRole('radio').first().check();
     await page.getByRole('checkbox', { name: 'Reuse the idempotency key' }).check();
@@ -28,9 +32,17 @@ test('agent mapping follows retakes and revision reload explicitly resets the at
     await expect.poll(async () => (await active()).displayToken).not.toBe(before.displayToken);
     const current = await active();
     await page.getByRole('radio').first().check();
-    repo.write('receipt.json', JSON.stringify({ revision: current.revision, displayToken: current.displayToken, input: { quizPath: join(repo.path, 'replacement.json') } }));
+    repo.write(
+      'receipt.json',
+      JSON.stringify({
+        revision: current.revision,
+        displayToken: current.displayToken,
+        input: { quizPath: join(repo.path, 'replacement.json') },
+      }),
+    );
     repo.write('replacement.json', '{');
-    const revise = () => runCli(['--revise-assessment', join(repo.path, 'receipt.json'), '--runtime', app.url]);
+    const revise = () =>
+      runCli(['--revise-assessment', join(repo.path, 'receipt.json'), '--runtime', app.url]);
     expect(revise().status).toBe(1);
     await page.reload();
     await expect(page.getByRole('radio').first()).toBeChecked();
@@ -47,10 +59,15 @@ test('agent mapping follows retakes and revision reload explicitly resets the at
     await expect(page.getByRole('heading', { name: /Score:/ })).toHaveCount(0);
     await expect.poll(async () => (await active()).displayed.length).toBe(2);
     expect((await active()).revision).not.toBe(current.revision);
-  } finally { await app.stop(); repo.dispose(); }
+  } finally {
+    await app.stop();
+    repo.dispose();
+  }
 });
 
-test('restarting an unchanged product runtime preserves the current attempt at the same origin', async ({ page }) => {
+test('restarting an unchanged product runtime preserves the current attempt at the same origin', async ({
+  page,
+}) => {
   const repo = createRepository();
   repo.write('quiz.json', JSON.stringify({ ...fixture, type: 'product' }));
   let app = await launchCli(['--quiz', join(repo.path, 'quiz.json')]);
@@ -62,5 +79,8 @@ test('restarting an unchanged product runtime preserves the current attempt at t
     app = await launchCli(['--quiz', join(repo.path, 'quiz.json'), '--port', port]);
     await page.reload();
     await expect(page.getByRole('radio').first()).toBeChecked();
-  } finally { await app.stop(); repo.dispose(); }
+  } finally {
+    await app.stop();
+    repo.dispose();
+  }
 });

@@ -5,11 +5,19 @@ import { createCodeScene } from './code';
 import { createRepairScene } from './repair';
 import { createSamplingScene } from './sampling';
 
-export function createSceneVisual(scene: ExplainerScene, evidence: Explainer['codeEvidence'], palette: ExplainerTheme) {
+export function createSceneVisual(
+  scene: ExplainerScene,
+  evidence: Explainer['codeEvidence'],
+  palette: ExplainerTheme,
+) {
   switch (scene.visual?.kind) {
-    case sceneKinds.code: return createCodeScene(scene, evidence, palette);
-    case sceneKinds.repair: return createRepairScene(scene, palette);
-    case sceneKinds.sampling: return createSamplingScene(scene, palette);
-    default: return createDiagramScene(scene, palette);
+    case sceneKinds.code:
+      return createCodeScene(scene, evidence, palette);
+    case sceneKinds.repair:
+      return createRepairScene(scene, palette);
+    case sceneKinds.sampling:
+      return createSamplingScene(scene, palette);
+    default:
+      return createDiagramScene(scene, palette);
   }
 }

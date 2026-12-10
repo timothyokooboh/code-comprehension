@@ -1,5 +1,9 @@
 import { onMounted, onScopeDispose, readonly, ref } from 'vue';
-import { renderDiagram, diagramErrorCodes, type DiagramErrorCode } from '../diagrams/render-diagram';
+import {
+  renderDiagram,
+  diagramErrorCodes,
+  type DiagramErrorCode,
+} from '../diagrams/render-diagram';
 
 export const diagramStates = { loading: 'loading', ready: 'ready', failed: 'failed' } as const;
 type DiagramState =
@@ -22,7 +26,8 @@ export function useDiagram(source: string) {
       imageUrl = url;
       state.value = { status: diagramStates.ready, url };
     } catch {
-      if (!disposed) state.value = { status: diagramStates.failed, errorCode: diagramErrorCodes.renderFailed };
+      if (!disposed)
+        state.value = { status: diagramStates.failed, errorCode: diagramErrorCodes.renderFailed };
     }
   }
 

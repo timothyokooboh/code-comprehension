@@ -1,0 +1,17 @@
+node_modules/
+**/dist/
+artifacts/
+.agents/
+.codex/
+.vercel/
+.comprehension/
+prototypes/
+apps/web/prototypes/
+apps/docs/public/demos/
+apps/docs/.vitepress/cache/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+skills-lock.json
+# Synced from docs/agents by sync:skill-references.
+skills/*/references/
