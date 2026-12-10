@@ -31,7 +31,19 @@ function change(value: string | null) {
   >
     <SelectLabel>{{ label }}</SelectLabel>
     <SelectTrigger v-bind="$attrs" class="base-select-trigger">
-      <SelectValue class="base-select-value" /><span aria-hidden="true">⌄</span>
+      <SelectValue class="base-select-value" />
+      <svg
+        class="base-select-chevron"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
     </SelectTrigger>
     <SelectContent keep-mounted class="base-select-content">
       <SelectItem
@@ -64,6 +76,12 @@ function change(value: string | null) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .base-select-chevron {
+    display: block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
   }
   .base-select-trigger:disabled {
     cursor: not-allowed;
