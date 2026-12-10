@@ -1,14 +1,14 @@
 import {
-  runtimeLoopbackHost,
   activeAssessmentSchema,
   assessmentPaths,
   revisionRequestSchema,
+  runtimeLoopbackHost,
 } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { QuizValidationError, readQuizData } from '../../shared/load-quiz.js';
 import { messages } from '../../shared/locales/en.js';
-
-const runtimeRequestTimeoutMs = 10_000;
+import { runtimeRequestTimeoutMs } from './constants.js';
 
 function runtimeUrl(address: string, path: string) {
   try {

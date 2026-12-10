@@ -4,7 +4,6 @@ import { all } from '@motion-canvas/core';
 import { createCaption } from './caption';
 import { createSceneVisual } from './scenes';
 import type { ExplainerTheme } from './types.ts';
-export { presentation } from './visuals';
 
 export function createWalkthrough(data: Explainer, palette: ExplainerTheme, reducedMotion = false) {
   return makeScene2D(function* (view) {

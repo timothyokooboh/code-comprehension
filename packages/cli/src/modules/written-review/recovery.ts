@@ -14,16 +14,12 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { discardChangeSync } from '../change/session.js';
+import { lockName, recoveryRoot, sessionName } from './constants.js';
 import { recoveryDirectoryIdSchema, recoverySchema } from './schemas.js';
 import { ReviewError, createWrittenReview } from './state.js';
 import { type RecoveryData } from './types.js';
-
-const root = join(tmpdir(), `comprehension-sessions-${process.getuid?.() ?? 'local'}`);
-const sessionName = 'session.json';
-const lockName = 'runtime.lock';
 
 function privateDirectory(path: string) {
   mkdirSync(path, { recursive: true, mode: 0o700 });
@@ -39,9 +35,9 @@ function privateDirectory(path: string) {
 function sessionDirectory(file: string) {
   const path = resolve(file);
   const directory = dirname(path);
-  if (dirname(directory) !== root || path !== join(directory, sessionName))
+  if (dirname(directory) !== recoveryRoot || path !== join(directory, sessionName))
     throw new ReviewError(reviewErrors.recovery);
-  privateDirectory(root);
+  privateDirectory(recoveryRoot);
   const info = lstatSync(directory);
   if (
     !info.isDirectory() ||
@@ -146,10 +142,10 @@ function removeSession(directory: string) {
   }
 }
 function sweepExpired() {
-  privateDirectory(root);
-  for (const entry of readdirSync(root, { withFileTypes: true })) {
+  privateDirectory(recoveryRoot);
+  for (const entry of readdirSync(recoveryRoot, { withFileTypes: true })) {
     if (!entry.isDirectory() || !recoveryDirectoryIdSchema.safeParse(entry.name).success) continue;
-    const directory = join(root, entry.name);
+    const directory = join(recoveryRoot, entry.name);
     try {
       readRecovery(join(directory, sessionName));
     } catch (error) {
@@ -170,8 +166,8 @@ function sweepExpired() {
 }
 export function openRecovery(file?: string) {
   try {
-    privateDirectory(root);
-    const directory = file ? sessionDirectory(file) : join(root, randomUUID());
+    privateDirectory(recoveryRoot);
+    const directory = file ? sessionDirectory(file) : join(recoveryRoot, randomUUID());
     if (!file) privateDirectory(directory);
     const release = acquire(directory);
     let data: RecoveryData | undefined;

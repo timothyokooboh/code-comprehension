@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 import { copy } from './copy';
 
-const repository = 'https://github.com/timothyokooboh/code-comprehension';
+import { repository } from './constants';
 
 export default defineConfig({
   title: copy.title,

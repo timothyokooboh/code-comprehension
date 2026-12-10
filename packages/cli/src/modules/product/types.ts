@@ -1,6 +1,6 @@
 import type { z } from 'zod';
+import type { trackingConflicts } from './constants.js';
 import type { bankSchema, cachedBankSchema, cachedScope, configSchema } from './schemas.js';
-import type { trackingConflicts } from './ignore.js';
 
 export type ProductBank = z.infer<typeof bankSchema>;
 

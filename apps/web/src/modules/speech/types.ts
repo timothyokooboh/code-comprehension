@@ -1,4 +1,4 @@
-import type { speechErrors, speechStates } from './recognition.ts';
+import type { speechErrors, speechStates } from './constants.ts';
 
 export type SpeechError = (typeof speechErrors)[keyof typeof speechErrors];
 

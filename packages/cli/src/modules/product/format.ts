@@ -4,7 +4,8 @@ import {
   type QuestionFormat,
   type Quiz,
 } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 
 export function formatProductAssessment(
   quiz: Quiz,

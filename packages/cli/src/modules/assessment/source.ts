@@ -3,10 +3,11 @@ import {
   type AssessmentSource,
   type RevisionInput,
 } from '@code-comprehension/quiz-contract';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { loadQuiz } from '../../shared/load-quiz.js';
 import { loadChangeAssessment } from '../change/assessment.js';
 import { productAssessment } from '../product/bank.js';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
 
 export async function loadRevision(source: AssessmentSource, input: RevisionInput) {
   if (source.kind === assessmentSourceKinds.product && 'bankIds' in input)

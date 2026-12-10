@@ -1,7 +1,6 @@
 import { quizPath, quizSchema } from '@code-comprehension/quiz-contract';
-import { QuizLoadError, quizLoadErrorCodes } from './quiz-errors';
-
-const quizRequestTimeoutMs = 5_000;
+import { quizLoadErrorCodes, quizRequestTimeoutMs } from '../constants.ts';
+import { QuizLoadError } from './quiz-errors';
 
 export async function requestQuiz(signal: AbortSignal) {
   let response: Response;

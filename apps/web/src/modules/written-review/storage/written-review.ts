@@ -1,27 +1,27 @@
 import {
+  reviewRetakeSchema,
   reviewSessionSchema,
   reviewSnapshotSchema,
   reviewSubmissionSchema,
-  reviewRetakeSchema,
   reviewTimings,
+  type ReviewRetake,
   type ReviewSession,
   type ReviewSnapshot,
   type ReviewSubmission,
-  type ReviewRetake,
 } from '@code-comprehension/quiz-contract';
+import { reviewStorageKey } from '../constants.ts';
 
-const key = 'code-comprehension:current-review:v1';
 export function createReviewStorage(revision: string | undefined) {
   function clear() {
     try {
-      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(reviewStorageKey);
     } catch {
       /* Storage may be unavailable. */
     }
   }
   function read() {
     try {
-      const value = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+      const value = JSON.parse(sessionStorage.getItem(reviewStorageKey) ?? 'null');
       const session = reviewSessionSchema.safeParse(value?.session);
       const pending = value?.pending ? reviewSubmissionSchema.parse(value.pending) : undefined;
       const retake = value?.retake ? reviewRetakeSchema.parse(value.retake) : undefined;
@@ -54,7 +54,7 @@ export function createReviewStorage(revision: string | undefined) {
     ) {
       try {
         sessionStorage.setItem(
-          key,
+          reviewStorageKey,
           JSON.stringify({ expiresAt, session, pending, snapshot, retake }),
         );
         return true;

@@ -1,7 +1,8 @@
-import { captureQuizEvidence } from '../modules/code-evidence/capture.js';
-import { readFile } from 'node:fs/promises';
 import { quizSchema, type QuizValidationIssue } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from './errors.js';
+import { readFile } from 'node:fs/promises';
+import { captureQuizEvidence } from '../modules/code-evidence/capture.js';
+import { cliErrorCodes } from './constants.js';
+import { CliError } from './errors.js';
 
 export class QuizValidationError extends CliError {
   constructor(readonly issues: QuizValidationIssue[]) {

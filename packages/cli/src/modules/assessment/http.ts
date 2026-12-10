@@ -1,11 +1,11 @@
 import { assessmentPaths } from '@code-comprehension/quiz-contract';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { constants as status } from 'node:http2';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { QuizValidationError } from '../../shared/load-quiz.js';
+import { maximumRequestBytes } from './constants.js';
 import type { AssessmentState } from './types.js';
-
-const maximumRequestBytes = 64 * 1024;
 
 export function sendJson(
   response: ServerResponse,

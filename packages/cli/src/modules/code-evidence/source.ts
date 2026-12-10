@@ -1,9 +1,9 @@
+import { evidenceLimits, type SourceReference } from '@code-comprehension/quiz-contract';
 import { constants } from 'node:fs';
 import { open, realpath } from 'node:fs/promises';
-import { resolve, relative, isAbsolute } from 'node:path';
-import { evidenceLimits, type SourceReference } from '@code-comprehension/quiz-contract';
-const maximumSourceBytes = 2 * 1024 * 1024;
-const openingExcerptLines = 30;
+import { isAbsolute, relative, resolve } from 'node:path';
+import { maximumSourceBytes, openingExcerptLines } from './constants.js';
+
 export async function readSource(root: string, path: string) {
   if (
     isAbsolute(path) ||

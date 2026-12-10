@@ -1,10 +1,8 @@
 import { questionCountSchema, questionFormatSchema } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from './errors.js';
 import { InvalidArgumentError } from 'commander';
+import { automaticPort, cliErrorCodes, maximumPort } from './constants.js';
+import { CliError } from './errors.js';
 import { messages } from './locales/en.js';
-
-export const automaticPort = 0;
-export const maximumPort = 65_535;
 
 export function parsePort(value: string) {
   const port = Number(value);

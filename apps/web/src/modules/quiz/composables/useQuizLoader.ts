@@ -1,9 +1,8 @@
 import { onMounted, onScopeDispose, ref, shallowReadonly } from 'vue';
 import { requestQuiz } from '../api/quiz';
-import { QuizLoadError, quizLoadErrorCodes } from '../api/quiz-errors';
+import { QuizLoadError } from '../api/quiz-errors';
+import { quizLoadErrorCodes, quizLoadStates } from '../constants.ts';
 import type { LoadState } from '../types.ts';
-
-export const quizLoadStates = { loading: 'loading', loaded: 'loaded', failed: 'failed' } as const;
 
 export function useQuizLoader() {
   const state = ref<LoadState>({ status: quizLoadStates.loading });

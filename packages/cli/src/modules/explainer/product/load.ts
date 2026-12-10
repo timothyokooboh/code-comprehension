@@ -1,8 +1,9 @@
 import { assessmentTypes, type QuizValidationIssue } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from '../../../shared/errors.js';
+import { cliErrorCodes } from '../../../shared/constants.js';
+import { CliError } from '../../../shared/errors.js';
 import { captureExplainerEvidence } from '../../code-evidence/capture.js';
-import { ExplainerValidationError, loadExplainer } from '../load.js';
 import { productExplainerIssues } from '../constants.js';
+import { ExplainerValidationError, loadExplainer } from '../load.js';
 import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
 import { readProductExplainerSession } from './session.js';
 

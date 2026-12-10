@@ -4,11 +4,11 @@ import {
   reviewErrors,
   reviewStates,
 } from '@code-comprehension/quiz-contract';
-import { quizLoadErrorCodes } from '../../modules/quiz/api/quiz-errors.ts';
+import { quizLoadErrorCodes } from '../../modules/quiz/constants.ts';
 import { type QuizLoadErrorCode } from '../../modules/quiz/types.ts';
-import { runtimeErrorCodes } from '../../modules/runtime/api/runtime-errors.ts';
+import { runtimeErrorCodes } from '../../modules/runtime/constants.ts';
 import { type RuntimeErrorCode } from '../../modules/runtime/types.ts';
-import { diagramErrorCodes } from '../diagrams/render-diagram.ts';
+import { diagramErrorCodes } from '../constants.ts';
 import { type DiagramErrorCode } from '../types.ts';
 
 export const messages = {

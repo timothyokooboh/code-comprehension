@@ -1,5 +1,5 @@
 import { applicationName } from '@code-comprehension/quiz-contract';
-import { cliErrorCodes } from '../errors.js';
+import { cliErrorCodes } from '../constants.js';
 import { type CliErrorCode } from '../types.js';
 
 export const messages = {

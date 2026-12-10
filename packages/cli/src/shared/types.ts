@@ -1,5 +1,5 @@
 import type { QuestionFormat } from '@code-comprehension/quiz-contract';
-import type { cliErrorCodes } from './errors.js';
+import type { cliErrorCodes } from './constants.js';
 import type { startServer } from './server.js';
 
 export type CommandOptions = {

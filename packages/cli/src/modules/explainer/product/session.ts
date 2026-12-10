@@ -1,12 +1,13 @@
 import { lstat, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
-import { CliError, cliErrorCodes } from '../../../shared/errors.js';
+import { cliErrorCodes } from '../../../shared/constants.js';
+import { CliError } from '../../../shared/errors.js';
 import { projectRoot } from '../../product/project.js';
-import { ExplainerValidationError, readExplainerJson } from '../load.js';
 import { productExplainerFiles as files, productExplainerStatuses } from '../constants.js';
-import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
+import { ExplainerValidationError, readExplainerJson } from '../load.js';
 import { productExplainerManifestSchema, productExplainerPlanSchema } from '../schemas.js';
+import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
 
 export async function prepareProductExplainer(repo: string, inputPath: string) {
   const parsed = productExplainerPlanSchema.safeParse(await readExplainerJson(inputPath));

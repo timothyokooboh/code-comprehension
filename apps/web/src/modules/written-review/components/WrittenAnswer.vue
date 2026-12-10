@@ -3,7 +3,8 @@ import { BaseButton, BaseTextarea, BaseField } from '@code-comprehension/ui-lib'
 import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
 import { reviewLimits } from '@code-comprehension/quiz-contract';
 import { useDictation } from '../../speech/composables/useDictation';
-import { appendTranscript, speechErrors, speechStates } from '../../speech/recognition';
+import { appendTranscript } from '../../speech/recognition';
+import { speechErrors, speechStates } from '../../speech/constants.ts';
 import { messages } from '../../../shared/locales/en';
 
 const props = defineProps<{ id: string; answer: string; readonly: boolean }>();

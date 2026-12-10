@@ -1,7 +1,6 @@
 import { assessmentPaths } from '@code-comprehension/quiz-contract';
-import { QuizLoadError, quizLoadErrorCodes } from './quiz-errors';
-
-const displayRequestTimeoutMs = 5_000;
+import { displayRequestTimeoutMs, quizLoadErrorCodes } from '../constants.ts';
+import { QuizLoadError } from './quiz-errors';
 
 export async function publishAssessmentDisplay(
   revision: string,

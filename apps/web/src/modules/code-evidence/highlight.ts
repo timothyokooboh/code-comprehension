@@ -1,25 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue';
-const languages: Record<string, string> = {
-  ts: 'typescript',
-  tsx: 'typescript',
-  js: 'javascript',
-  jsx: 'javascript',
-  mjs: 'javascript',
-  vue: 'xml',
-  html: 'xml',
-  css: 'css',
-  json: 'json',
-  py: 'python',
-  rb: 'ruby',
-  go: 'go',
-  rs: 'rust',
-  java: 'java',
-  sh: 'bash',
-  yml: 'yaml',
-  yaml: 'yaml',
-  md: 'markdown',
-  sql: 'sql',
-};
+import { languages } from './constants.ts';
+
 const escape = (text: string) =>
   text
     .replaceAll('&', '&amp;')

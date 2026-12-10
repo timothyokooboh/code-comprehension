@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import { evidenceKey } from '@code-comprehension/quiz-contract';
 import { provideCodeEvidence } from '../../code-evidence/context';
 import CodeReferences from '../../code-evidence/components/CodeReferences.vue';
-import { explainerStates } from '../state';
+import { explainerStates } from '../constants.ts';
 import { useExplainer } from '../composables/useExplainer';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
 import ExplainerVisualTranscript from './ExplainerVisualTranscript.vue';

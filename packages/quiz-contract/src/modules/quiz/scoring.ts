@@ -1,8 +1,6 @@
-import { questionTypes } from './constants.ts';
+import { percentageScale, questionTypes } from './constants.ts';
 import type { Answers } from './types.ts';
 import { type McqQuestion, type Quiz } from './types.ts';
-
-const percentageScale = 100;
 
 function isCorrect(question: McqQuestion, selection: readonly string[]) {
   const selected = new Set(selection);

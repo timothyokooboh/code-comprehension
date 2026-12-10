@@ -16,3 +16,7 @@ export const quizIssueCodes = {
 } as const;
 export const minimumOptions = 2;
 export const minimumMultipleAnswers = 2;
+
+export const percentageScale = 100;
+
+export const defaultProductQuestionCount = 10;

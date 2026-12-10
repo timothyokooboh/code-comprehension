@@ -1,6 +1,5 @@
-import type { colorTokens, numberTokens } from './theme.ts';
 import type { ExplainerScene } from '@code-comprehension/quiz-contract';
-import type { explainerStates } from './state.ts';
+import type { colorTokens, explainerStates, numberTokens } from './constants.ts';
 
 export type ExplainerTheme = Readonly<
   Record<keyof typeof colorTokens, string> & Record<keyof typeof numberTokens, number>

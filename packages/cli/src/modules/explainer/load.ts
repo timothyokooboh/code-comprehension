@@ -1,10 +1,11 @@
-import { open } from 'node:fs/promises';
 import {
   explainerLimits,
   explainerSchema,
   type QuizValidationIssue,
 } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { open } from 'node:fs/promises';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 export class ExplainerValidationError extends CliError {
   constructor(readonly issues: QuizValidationIssue[]) {
     super(cliErrorCodes.explainerInvalid);

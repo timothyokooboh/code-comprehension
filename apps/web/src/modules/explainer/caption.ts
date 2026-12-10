@@ -1,17 +1,18 @@
 import { Node, Txt } from '@motion-canvas/2d';
 import { easeOutCubic, tween, waitFor } from '@motion-canvas/core';
+import {
+  captionWidth,
+  captionY,
+  entranceSeconds,
+  exitSeconds,
+  initialWordGapSeconds,
+  maxRevealFraction,
+  minimumWordGapSeconds,
+  punctuationPauseSeconds,
+  risePixels,
+  wordGapAccelerationSeconds,
+} from './constants.ts';
 import type { ExplainerTheme } from './types.ts';
-
-const captionWidth = 1120;
-const entranceSeconds = 0.24;
-const exitSeconds = 0.24;
-const risePixels = 8;
-const maxRevealFraction = 0.35;
-const captionY = 178;
-const initialWordGapSeconds = 0.105;
-const minimumWordGapSeconds = 0.06;
-const wordGapAccelerationSeconds = 0.002;
-const punctuationPauseSeconds = 0.065;
 
 /** Pre-position every word so revealing text never changes its wrapping. */
 function layoutWords(text: string, palette: ExplainerTheme) {

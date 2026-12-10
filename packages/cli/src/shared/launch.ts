@@ -7,7 +7,8 @@ import {
   type Quiz,
 } from '@code-comprehension/quiz-contract';
 import open from 'open';
-import { CliError, cliErrorCodes } from './errors.js';
+import { cliErrorCodes } from './constants.js';
+import { CliError } from './errors.js';
 import { loadQuiz } from './load-quiz.js';
 import { messages } from './locales/en.js';
 import { startServer } from './server.js';

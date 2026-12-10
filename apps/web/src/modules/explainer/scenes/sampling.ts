@@ -2,10 +2,10 @@ import { sceneKinds, type ExplainerScene } from '@code-comprehension/quiz-contra
 import { Rect, Txt } from '@motion-canvas/2d';
 import { all, easeOutCubic, tween } from '@motion-canvas/core';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
+import { travelSeconds } from '../constants.ts';
 import type { ExplainerTheme } from '../types.ts';
 import { type SceneBeat } from '../types.ts';
 
-const travelSeconds = 0.65;
 const homePosition = (index: number): [number, number] => [
   -440 + (index % 4) * 120,
   -110 + Math.floor(index / 4) * 80,

@@ -1,3 +1,4 @@
+import { rowHeight } from '../constants.ts';
 import { Rect, Txt } from '@motion-canvas/2d';
 import type { ExplainerTheme } from '../types.ts';
 
@@ -23,7 +24,6 @@ export function createEditor(label: string, lines: string[], palette: ExplainerT
       fill: palette.muted,
     }),
   );
-  const rowHeight = 36;
   const rows = lines.map((text, index) => {
     const row = new Rect({
       y: -69 + index * rowHeight,

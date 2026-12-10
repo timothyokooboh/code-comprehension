@@ -1,5 +1,4 @@
-import type { diagramErrorCodes } from './diagrams/render-diagram.ts';
-import type { diagramStates } from './composables/useDiagram.ts';
+import type { diagramErrorCodes, diagramStates } from './constants.ts';
 
 export type DiagramErrorCode = (typeof diagramErrorCodes)[keyof typeof diagramErrorCodes];
 

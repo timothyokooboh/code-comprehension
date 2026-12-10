@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { connectionStates, useRuntimeConnection } from '../composables/useRuntimeConnection';
+import { connectionStates } from '../constants.ts';
+import { useRuntimeConnection } from '../composables/useRuntimeConnection';
 import { messages } from '../../../shared/locales/en';
 
 const { state } = useRuntimeConnection();

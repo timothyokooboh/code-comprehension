@@ -1,5 +1,4 @@
-import type { runtimeErrorCodes } from './api/runtime-errors.ts';
-import type { connectionStates } from './composables/useRuntimeConnection.ts';
+import type { connectionStates, runtimeErrorCodes } from './constants.ts';
 
 export type RuntimeErrorCode = (typeof runtimeErrorCodes)[keyof typeof runtimeErrorCodes];
 

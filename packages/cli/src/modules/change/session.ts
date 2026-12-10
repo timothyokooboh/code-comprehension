@@ -3,16 +3,18 @@ import { existsSync, lstatSync, readFileSync, realpathSync, rmSync } from 'node:
 import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { captureComparison } from './comparison.js';
-import { sessionVersion } from './constants.js';
+import {
+  diffName,
+  explainerName,
+  manifestName,
+  quizName,
+  sessionPrefix,
+  sessionVersion,
+} from './constants.js';
 import { manifestSchema } from './schemas.js';
-
-const sessionPrefix = 'code-comprehension-change-';
-const manifestName = 'session.json';
-const diffName = 'changes.diff';
-const quizName = 'quiz.json';
-const explainerName = 'explainer.json';
 
 export async function prepareChange(repo: string, target: string, baseline?: string) {
   const snapshot = await captureComparison(repo, target, baseline);

@@ -1,4 +1,5 @@
-import { CliError, cliErrorCodes } from '../../../shared/errors.js';
+import { cliErrorCodes } from '../../../shared/constants.js';
+import { CliError } from '../../../shared/errors.js';
 import { messages } from '../../../shared/locales/en.js';
 import { productScopeKinds } from '../../product/constants.js';
 import { projectGit } from '../../product/project.js';

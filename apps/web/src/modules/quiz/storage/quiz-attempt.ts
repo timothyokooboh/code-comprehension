@@ -7,9 +7,8 @@ import {
   reviewTimings,
   validQuestionSelection,
 } from '@code-comprehension/quiz-contract';
+import { storageKey } from '../constants.ts';
 import type { Attempt } from '../types.ts';
-
-const storageKey = 'code-comprehension:current-attempt:v1';
 
 function parseAnswers(value: unknown, quiz: Quiz): Map<string, string[]> | null {
   if (!Array.isArray(value)) return null;
