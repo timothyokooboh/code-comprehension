@@ -101,7 +101,7 @@
       ],
       "references": [
         {
-          "path": "packages/cli/src/written-review/state.ts"
+          "path": "packages/cli/src/modules/written-review/state.ts"
         }
       ]
     }
@@ -113,7 +113,7 @@
     ],
     "references": [
       {
-        "path": "packages/cli/src/server.ts"
+        "path": "packages/cli/src/shared/server.ts"
       }
     ],
     "diagram": {

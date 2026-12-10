@@ -1,29 +1,32 @@
-import { captureExplainerEvidence } from './code-evidence/capture.js';
-import { prepareProductExplainer, discardProductExplainer } from './explainer/product/session.js';
-import { loadProductExplainer } from './explainer/product/load.js';
-import { closeRecovery } from './written-review/recovery.js';
-import { requestReview } from './written-review/client.js';
+import { captureExplainerEvidence } from './modules/code-evidence/capture.js';
+import {
+  prepareProductExplainer,
+  discardProductExplainer,
+} from './modules/explainer/product/session.js';
+import { loadProductExplainer } from './modules/explainer/product/load.js';
+import { closeRecovery } from './modules/written-review/recovery.js';
+import { requestReview } from './modules/written-review/client.js';
 import { resolve } from 'node:path';
-import { projectRoot } from './product/project.js';
-import { readActiveAssessment, reviseAssessment } from './assessment/client.js';
+import { projectRoot } from './modules/product/project.js';
+import { readActiveAssessment, reviseAssessment } from './modules/assessment/client.js';
 import {
   questionFormats,
   type QuestionFormat,
   assessmentSourceKinds,
   changeSessionStatuses,
 } from '@code-comprehension/quiz-contract';
-import { loadExplainer } from './explainer/load.js';
-import { messages } from './locales/en.js';
-import { launchExplainer, launch, launchAssessment } from './launch.js';
-import { prepareChange, discardChange } from './change/session.js';
-import { loadChangeExplainer } from './change/explainer.js';
-import { loadChangeAssessment } from './change/assessment.js';
-import { CliError, cliErrorCodes } from './errors.js';
-import { loadProductBank, saveProductBank, productAssessment } from './product/bank.js';
-import { reconcileProductSetup, configureProduct } from './product/config.js';
-import { retainProductBank } from './product/review.js';
-import { cacheStatuses, inspectProductCache } from './product/cache.js';
-import { productStatuses } from './product/contract.js';
+import { loadExplainer } from './modules/explainer/load.js';
+import { messages } from './shared/locales/en.js';
+import { launchExplainer, launch, launchAssessment } from './shared/launch.js';
+import { prepareChange, discardChange } from './modules/change/session.js';
+import { loadChangeExplainer } from './modules/change/explainer.js';
+import { loadChangeAssessment } from './modules/change/assessment.js';
+import { CliError, cliErrorCodes } from './shared/errors.js';
+import { loadProductBank, saveProductBank, productAssessment } from './modules/product/bank.js';
+import { reconcileProductSetup, configureProduct } from './modules/product/config.js';
+import { retainProductBank } from './modules/product/review.js';
+import { cacheStatuses, inspectProductCache } from './modules/product/cache.js';
+import { productStatuses } from './modules/product/schemas.js';
 
 type CommandOptions = {
   prepareProductExplainer?: string;

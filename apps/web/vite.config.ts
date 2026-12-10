@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
-import { messages } from './src/locales/en.ts';
+import { messages } from './src/shared/locales/en.ts';
 
 export default defineConfig({
   plugins: [

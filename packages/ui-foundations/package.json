@@ -5,7 +5,7 @@
   "type": "module",
   "exports": {
     "./style.css": "./src/style.css",
-    "./primitives.css": "./src/primitives.css"
+    "./primitives.css": "./src/shared/primitives.css"
   },
   "sideEffects": [
     "**/*.css"

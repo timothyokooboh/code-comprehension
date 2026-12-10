@@ -1,5 +1,5 @@
 import { createApp, defineComponent, h, ref } from 'vue';
-import { BaseButton, BaseDialog } from '../src/index';
+import { BaseButton, BaseDialog } from '../src';
 
 export function mount() {
   createApp(

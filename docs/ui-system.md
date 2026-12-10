@@ -44,7 +44,7 @@ together and its APIs out of app components.
 
 ## Canvas bridge
 
-`apps/web/src/explainer/theme.ts` reads computed foundation tokens once when a
+`apps/web/src/modules/explainer/theme.ts` reads computed foundation tokens once when a
 player mounts. It passes an immutable theme into the renderer, scene, nodes, demos,
 and flow edges. Frames never call getComputedStyle, and there is no second hardcoded
 palette. A theme change takes effect when the player is recreated.

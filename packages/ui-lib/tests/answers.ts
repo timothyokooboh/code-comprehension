@@ -1,5 +1,5 @@
 import { createApp, defineComponent, h, ref } from 'vue';
-import { BaseField, BaseTextarea, BaseButton } from '../src/index';
+import { BaseField, BaseTextarea, BaseButton } from '../src';
 
 export function mount() {
   createApp(

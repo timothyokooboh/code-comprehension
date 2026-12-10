@@ -43,7 +43,7 @@ test('live UI edits and reloads preserve mixed answers and the active review att
       (window as unknown as { liveMarker: boolean }).liveMarker = true;
     });
 
-    const component = join(directory, 'src/components/WrittenAnswer.vue');
+    const component = join(directory, 'src/modules/written-review/components/WrittenAnswer.vue');
     const source = await readFile(component, 'utf8');
     await writeFile(
       component,
@@ -61,7 +61,7 @@ test('live UI edits and reloads preserve mixed answers and the active review att
     await expect(answer).toHaveValue('The payment could succeed before the response is lost.');
 
     // A catalog edit can invalidate the whole page rather than just one SFC.
-    const catalog = join(directory, 'src/locales/en.ts');
+    const catalog = join(directory, 'src/shared/locales/en.ts');
     await writeFile(
       catalog,
       (await readFile(catalog, 'utf8')).replace(
