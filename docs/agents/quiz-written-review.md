@@ -40,8 +40,8 @@ reckless or unrelated alternatives. Apply the shared generation guidance.
 ## Launch and wait
 
 1. Confirm the host can run a long-lived command, yield while it runs, and continue
-   this agent turn when output arrives. Codex has a verified live prototype; other
-   hosts need a live check. If unsupported, explain and offer MCQ-only rather than
+   this agent turn when output arrives. Verify this capability in the active host.
+   If unsupported, explain and offer MCQ-only rather than
    silently substituting it. Keep host adaptations thin.
 2. Launch normally and keep the local server alive. Capture its printed Review session
    file path and browser URL in active chat context. The private file is the reviewer

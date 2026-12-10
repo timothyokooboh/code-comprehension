@@ -97,9 +97,5 @@ work and deletes private recovery data; it never deletes reusable product banks.
 
 CLI integration and browser tests use a scripted reviewer. They establish transport
 and rendering, not the factual quality of model reviews or cross-host compatibility.
-The engineer will test Claude Code before public support claims.
-
-See [the live Codex verification](written-review-walkthrough.md) for observed results
-and the remaining Claude Code release check.
-
-See [mixed lifecycle verification and the Claude Code release checklist](mixed-review-verification.md).
+Verify that the active host supports long-lived waiting commands before starting a
+written-review session.
