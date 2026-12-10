@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
 import { runCommand } from './commands.js';
-import { automaticPort, parsePort, parseQuestionCount, parseQuestionFormat } from './options.js';
-import { formatHelp, reportFailure } from './command-output.js';
-import { messages } from './locales/en.js';
+import {
+  automaticPort,
+  parsePort,
+  parseQuestionCount,
+  parseQuestionFormat,
+} from './shared/options.js';
+import { formatHelp, reportFailure } from './shared/command-output.js';
+import { messages } from './shared/locales/en.js';
 
 await new Command()
   .name('code-comprehension')

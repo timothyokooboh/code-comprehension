@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- These mutations deliberately create invalid schema inputs. */
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { explainerSchema } from '../../packages/quiz-contract/src/explainer.js';
+import { explainerSchema } from '../../packages/quiz-contract/src/modules/explainer/schemas.js';
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/scene-library-explainer.json', import.meta.url), 'utf8'),
 );

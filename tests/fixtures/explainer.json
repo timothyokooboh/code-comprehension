@@ -34,7 +34,7 @@
           "activeNodes": ["runtime"]
         }
       ],
-      "references": [{ "path": "packages/cli/src/server.ts", "line": 16 }]
+      "references": [{ "path": "packages/cli/src/shared/server.ts", "line": 16 }]
     },
     {
       "id": "review",
@@ -51,7 +51,7 @@
           "activeNodes": ["agent"]
         }
       ],
-      "references": [{ "path": "packages/cli/src/written-review/state.ts" }]
+      "references": [{ "path": "packages/cli/src/modules/written-review/state.ts" }]
     }
   ],
   "companion": {
@@ -59,7 +59,7 @@
       "The coding agent generates content grounded in current code. The local runtime validates its structure and serves the browser experience.",
       "Written review requires an active agent. The runtime coordinates work and validates feedback without running a hidden model."
     ],
-    "references": [{ "path": "packages/cli/src/server.ts" }],
+    "references": [{ "path": "packages/cli/src/shared/server.ts" }],
     "diagram": { "format": "mermaid", "source": "flowchart LR\n Agent --> Runtime --> Browser" }
   }
 }

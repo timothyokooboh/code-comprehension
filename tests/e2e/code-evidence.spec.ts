@@ -88,7 +88,7 @@ test('explainer companion and scene-only references use the shared modal', async
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${app.url}/explainer`);
     const reference = page.getByRole('button', {
-      name: 'View supporting code in packages/cli/src/server.ts:16',
+      name: 'View supporting code in packages/cli/src/shared/server.ts:16',
       exact: true,
     });
     await reference.click();

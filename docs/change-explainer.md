@@ -29,11 +29,11 @@ Runtime expiry also cleans up the change content. No product configuration or ca
 For this implementation, the real branch walkthrough focuses on the new change explainer
 workflow. Check each generated claim against these source operations before launch:
 
-- `packages/cli/src/change/session.ts`: prepared output paths and captured source metadata.
-- `packages/cli/src/change/evidence.ts`: comparison recapture and fingerprint rejection.
-- `packages/cli/src/change/explainer.ts`: validation against preparation metadata.
+- `packages/cli/src/modules/change/session.ts`: prepared output paths and captured source metadata.
+- `packages/cli/src/modules/change/evidence.ts`: comparison recapture and fingerprint rejection.
+- `packages/cli/src/modules/change/explainer.ts`: validation against preparation metadata.
 - `packages/cli/src/commands.ts`: independent explainer validation/launch dispatch.
-- `packages/cli/src/server.ts`: close-time cleanup, also used by expiry.
+- `packages/cli/src/shared/server.ts`: close-time cleanup, also used by expiry.
 
 Distinguish this focused scope from unrelated pre-existing working-tree edits included
 in the comparison. Check that the text does not claim validation proves factual

@@ -52,3 +52,15 @@ to a cleanup ticket.
 - Reuse the answer, dialog, select and slider primitives as well as buttons. See
   `docs/ui-system.md` for the inventory, extension rules, renderer token bridge and
   intentional application-owned visual exceptions.
+
+## Source layout
+
+Keep feature-owned code under `src/modules/<feature>/`. Place validation schemas
+and their inferred types in that module's `schemas.ts`; use focused submodules when
+a feature has distinct contracts. Components, composables, API clients, and storage
+belong beside the feature they serve. Keep cross-feature code under `src/shared/`.
+App bootstrapping and package public entry points stay at the source root.
+
+Reuse shared package contracts rather than copying schemas into consuming apps.
+Packages containing only shared controls or design tokens need no empty feature
+modules. VitePress keeps its framework-required `.vitepress/` entry structure.

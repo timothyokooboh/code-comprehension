@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { quizSchema } from '../../packages/quiz-contract/src/quiz.js';
-import { scoreQuiz } from '../../packages/quiz-contract/src/scoring.js';
+import { quizSchema } from '../../packages/quiz-contract/src/modules/quiz/schemas.js';
+import { scoreQuiz } from '../../packages/quiz-contract/src/modules/quiz/scoring.js';
 
 const quiz = quizSchema.parse(
   JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8')),

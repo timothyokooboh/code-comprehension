@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { explainerRoute } from '@code-comprehension/quiz-contract';
-import ExplainerSession from './components/ExplainerSession.vue';
+import ExplainerSession from './modules/explainer/components/ExplainerSession.vue';
 const isExplainer = window.location.pathname === explainerRoute;
-import QuizSession from './components/QuizSession.vue';
-import RuntimeConnection from './components/RuntimeConnection.vue';
-import { messages } from './locales/en';
+import QuizSession from './modules/quiz/components/QuizSession.vue';
+import RuntimeConnection from './modules/runtime/components/RuntimeConnection.vue';
+import { messages } from './shared/locales/en';
 </script>
 
 <template>
