@@ -1,4 +1,4 @@
-@import './shared/primitives.css';
+@import './primitives.css';
 
 /* Tokens only: the application imports Tailwind's reset once. */
 @theme static {
