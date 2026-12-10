@@ -33,7 +33,7 @@ The browser shows the comparison target, baseline commit, and inclusion of uncom
 
 ## What you will see
 
-A silent walkthrough of at most three minutes, followed by **The essentials**, a text explanation of at most 500 words. Supporting code opens in a modal.
+An explainer video of at most three minutes, followed by **The essentials**, a text explanation of at most 500 words. Supporting code opens in a modal.
 
 The agent reads surrounding implementation and tests so it can explain consequences as well as the edits.
 
