@@ -16,8 +16,6 @@ export default [
       '.codex/**',
       '.vercel/**',
       '.comprehension/**',
-      'prototypes/**',
-      'apps/web/prototypes/**',
       'playwright-report/**',
       'test-results/**',
     ],
