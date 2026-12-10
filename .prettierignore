@@ -5,8 +5,6 @@ artifacts/
 .codex/
 .vercel/
 .comprehension/
-prototypes/
-apps/web/prototypes/
 apps/docs/public/demos/
 apps/docs/.vitepress/cache/
 playwright-report/
