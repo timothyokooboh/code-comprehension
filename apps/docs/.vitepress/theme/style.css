@@ -14,6 +14,19 @@
 }
 .VPHero .text { max-width: 760px; }
 .VPHero .tagline { max-width: 660px; }
+.hero-label {
+  display: inline-flex;
+  margin-bottom: 20px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 25%, transparent);
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
 .vp-doc h1 { letter-spacing: -0.035em; }
 .vp-doc p, .vp-doc li { line-height: 1.8; }
 .learning-flow {
