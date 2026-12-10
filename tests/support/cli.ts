@@ -2,10 +2,13 @@ import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 
-const entry = fileURLToPath(new URL('../../packages/cli/dist/index.js', import.meta.url));
+export const cliNode = process.env.TEST_CLI_NODE ?? process.execPath;
+export const cliEntry =
+  process.env.TEST_CLI_ENTRY ??
+  fileURLToPath(new URL('../../packages/cli/dist/index.js', import.meta.url));
 
 export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = process.env) {
-  const child = spawn(process.execPath, [entry, '--no-open', ...args], {
+  const child = spawn(cliNode, [cliEntry, '--no-open', ...args], {
     stdio: ['ignore', 'pipe', 'pipe'],
     env,
   });
@@ -53,5 +56,5 @@ export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = pr
 }
 
 export function runCli(args: string[], env: NodeJS.ProcessEnv = process.env) {
-  return spawnSync(process.execPath, [entry, ...args], { encoding: 'utf8', timeout: 5_000, env });
+  return spawnSync(cliNode, [cliEntry, ...args], { encoding: 'utf8', timeout: 5_000, env });
 }

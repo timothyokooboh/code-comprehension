@@ -50,7 +50,7 @@ independently, in whichever order helps you.
 
 ## Requirements
 
-- Node.js **24.13.0 or newer**, with npm.
+- Node.js **18.20.0 or newer**, with npm.
 - Git and a project repository with at least one commit.
 - A coding agent that can read skills, inspect files, and run local commands.
 - A browser and internet access for the initial package downloads.
@@ -98,7 +98,7 @@ temporary. There is no score-history dashboard.
 To inspect the available commands:
 
 ```sh
-npx --yes --package=@inspiretim_24/code-comprehension@0.1.7 code-comprehension --help
+npx --yes --package=@inspiretim_24/code-comprehension@0.1.8 code-comprehension --help
 ```
 
 Normally, your agent handles preparation, generation, validation, and launch.

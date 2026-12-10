@@ -10,7 +10,7 @@ await build({
   bundle: true,
   platform: 'node',
   format: 'esm',
-  target: 'node24',
+  target: 'node18',
   external: ['open', 'commander'],
 });
 await cp(new URL('../apps/web/dist/', import.meta.url), new URL('web/', output), {

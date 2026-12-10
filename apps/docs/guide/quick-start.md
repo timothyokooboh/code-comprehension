@@ -4,7 +4,7 @@ Open the project you want to understand in your coding agent.
 
 ## 1. Check the requirements
 
-You need Node.js **24.13.0 or newer**.
+You need Node.js **18.20.0 or newer**.
 
 <div class="docs-banner">
 

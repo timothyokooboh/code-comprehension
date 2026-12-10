@@ -38,7 +38,7 @@ npm --version
 git --version
 ```
 
-Node must be at least 24.13.0. Initial npm downloads need internet access. Ask the agent to show the launch error if those checks pass.
+Node must be at least 18.20.0. Initial npm downloads need internet access. Ask the agent to show the launch error if those checks pass.
 
 ## I still see an older interface
 

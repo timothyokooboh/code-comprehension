@@ -151,3 +151,48 @@ test('supporting files cannot bypass generated-output exclusions through a direc
     repo.dispose();
   }
 });
+
+test.each([
+  ['src/**/*.ts', ['src/a.ts', 'src/nested/b.ts']],
+  ['src/*.{ts,js}', ['src/a.ts', 'src/c.js']],
+  ['src/@(a|c).*', ['src/a.ts', 'src/c.js']],
+  ['./src/', ['src/.hidden.ts', 'src/a.ts', 'src/c.js', 'src/nested/b.ts']],
+  ['src/.*.ts', ['src/.hidden.ts']],
+  ['!literal.ts', ['!literal.ts']],
+  ['#literal.ts', ['#literal.ts']],
+])('source pattern %s preserves the cached inventory', (pattern, expected) => {
+  const repo = createRepository();
+  try {
+    mkdirSync(join(repo.path, 'src/nested'), { recursive: true });
+    for (const path of [
+      'src/a.ts',
+      'src/nested/b.ts',
+      'src/c.js',
+      'src/.hidden.ts',
+      '!literal.ts',
+      '#literal.ts',
+    ])
+      repo.write(path, 'export const enabled = true;');
+    prepareBank(repo);
+    const bank = JSON.parse(readFileSync(join(repo.path, 'generated.json'), 'utf8'));
+    bank.scope.sourcePatterns = [pattern];
+    repo.write('generated.json', JSON.stringify(bank));
+    const saved = runCli([
+      '--save-product',
+      join(repo.path, 'generated.json'),
+      '--repo',
+      repo.path,
+    ]);
+    expect(saved.status, saved.stderr).toBe(0);
+    const cached = JSON.parse(
+      readFileSync(join(repo.path, '.comprehension/cache/payments.json'), 'utf8'),
+    );
+    expect(cached.sources.map((source: { path: string }) => source.path).sort()).toEqual(
+      [...expected, 'payment.ts'].sort(),
+    );
+    repo.write(expected[0]!, 'export const enabled = false;');
+    expect(check(repo.path).changedFiles).toEqual([expected[0]]);
+  } finally {
+    repo.dispose();
+  }
+});

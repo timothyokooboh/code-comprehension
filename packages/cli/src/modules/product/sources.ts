@@ -1,9 +1,10 @@
+import { minimatch } from 'minimatch';
 import { createHash } from 'node:crypto';
 import { lstat, readFile, realpath } from 'node:fs/promises';
-import { isAbsolute, join, matchesGlob, relative, sep } from 'node:path';
+import { isAbsolute, join, relative, sep } from 'node:path';
 import { cliErrorCodes } from '../../shared/constants.js';
 import { CliError } from '../../shared/errors.js';
-import { excludedDirectories } from './constants.js';
+import { excludedDirectories, sourceGlobOptions } from './constants.js';
 import { projectGit } from './project.js';
 import type { ProductSourceScope } from './types.js';
 
@@ -47,7 +48,9 @@ export async function captureSourceInventory(
       !isExcluded(path) &&
       patterns.some(
         (pattern) =>
-          pattern === '.' || matchesGlob(path, pattern) || path.startsWith(`${pattern}/`),
+          pattern === '.' ||
+          minimatch(path, pattern, sourceGlobOptions) ||
+          path.startsWith(`${pattern}/`),
       ),
   );
   const supporting = [...scope.supportingFiles, ...references].map(normalise);

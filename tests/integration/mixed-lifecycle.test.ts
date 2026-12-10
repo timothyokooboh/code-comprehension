@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { launchCli, runCli } from '../support/cli.js';
+import { cliNode, cliEntry, launchCli, runCli } from '../support/cli.js';
 
 const fixture = fileURLToPath(new URL('../fixtures/mixed-quiz.json', import.meta.url));
 
@@ -166,11 +166,7 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
   const app = await launchCli(['--quiz', fixture]);
   const children: ReturnType<typeof spawn>[] = [];
   function wait() {
-    const child = spawn(process.execPath, [
-      fileURLToPath(new URL('../../packages/cli/dist/index.js', import.meta.url)),
-      '--wait-review',
-      app.reviewSession!,
-    ]);
+    const child = spawn(cliNode, [cliEntry, '--wait-review', app.reviewSession!]);
     children.push(child);
     let output = '';
     child.stdout!.on('data', (chunk) => {
