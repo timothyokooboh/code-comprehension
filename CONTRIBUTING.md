@@ -2,6 +2,9 @@
 
 ## Local checks
 
+Use Node.js 24.13.0+ for repository tooling. The published runtime supports Node.js
+18.20.0+; archive compatibility tests exercise it separately from the test runner.
+
 Run `pnpm install` to install dependencies and enable Husky. Before each commit,
 lint-staged fixes lint and formatting issues in staged files. CI checks the whole
 maintained codebase, so local hooks are a convenience rather than the merge gate.

@@ -1,5 +1,4 @@
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { test, expect } from 'vitest';
 import { quizSchema, scoreQuiz } from '../../packages/quiz-contract/src/index.js';
 import fixture from '../fixtures/quiz.json' with { type: 'json' };
@@ -39,7 +38,7 @@ test('version two accepts written questions without options and scores only MCQs
   expect(invalid.success).toBe(false);
 });
 
-import { launchCli, runCli } from '../support/cli.js';
+import { cliNode, cliEntry, launchCli, runCli } from '../support/cli.js';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -161,15 +160,10 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
     expect(
       runCli(['--review-feedback', feedbackPath, '--review-session', app.reviewSession!]).status,
     ).toBe(0);
-    const idle = spawnSync(
-      process.execPath,
-      [
-        fileURLToPath(new URL('../../packages/cli/dist/index.js', import.meta.url)),
-        '--wait-review',
-        app.reviewSession!,
-      ],
-      { encoding: 'utf8', timeout: 700 },
-    );
+    const idle = spawnSync(cliNode, [cliEntry, '--wait-review', app.reviewSession!], {
+      encoding: 'utf8',
+      timeout: 700,
+    });
     expect(idle.stdout).toBe('');
     expect(idle.signal).toBe('SIGTERM');
   } finally {

@@ -17,8 +17,8 @@ env:
   HUSKY: '0'
 
 jobs:
-  quality:
-    name: Quality checks
+  checks:
+    name: Build and tests
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -37,6 +37,13 @@ jobs:
         run: pnpm typecheck
       - name: Build runtime and docs
         run: pnpm build && pnpm docs:build
+      - name: Pack runtime
+        run: pnpm --dir packages/cli pack --out ../../artifacts/code-comprehension.tgz
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: runtime-archive
+          path: artifacts/code-comprehension.tgz
+          retention-days: 1
       - name: Unit and integration tests
         run: pnpm test:unit
       - name: Install browser
@@ -53,3 +60,50 @@ jobs:
             playwright-report/
           if-no-files-found: ignore
           retention-days: 7
+
+  runtime-compatibility:
+    name: Runtime Node ${{ matrix.node }}
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18.20.0', '20', '22', '24']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.13.0'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: runtime-archive
+          path: artifacts
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install archive with consumer Node version
+        run: |
+          npm install --prefix "$RUNNER_TEMP/runtime" --engine-strict --no-audit --no-fund ./artifacts/code-comprehension.tgz
+          echo "TEST_CLI_NODE=$(command -v node)" >> "$GITHUB_ENV"
+          echo "TEST_CLI_ENTRY=$RUNNER_TEMP/runtime/node_modules/@inspiretim_24/code-comprehension/dist/index.js" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.13.0'
+      - name: Exercise installed runtime with consumer Node version
+        run: pnpm test:unit
+
+  quality:
+    name: Quality checks
+    if: always()
+    needs: [checks, runtime-compatibility]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require build and every supported runtime
+        env:
+          BUILD_RESULT: ${{ needs.checks.result }}
+          RUNTIME_RESULT: ${{ needs.runtime-compatibility.result }}
+        run: test "$BUILD_RESULT" = success && test "$RUNTIME_RESULT" = success

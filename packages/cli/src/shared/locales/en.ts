@@ -30,7 +30,8 @@ export const messages = {
     start: 'launch a silent explainer from validated JSON',
     valid: 'Explainer data is valid.',
   },
-  developmentUi: 'Serve a local Vite UI workspace with live updates (development only).',
+  developmentUi:
+    'Serve a local Vite UI workspace with live updates (development only; Node.js 24.13.0+).',
   questionFormat: 'Question format for product checks/launch: mcq (default), written, or mixed.',
   writtenCount: 'Number of written questions in a mixed product sitting.',
 
@@ -145,7 +146,7 @@ export const messages = {
     [cliErrorCodes.explainerUnreadable]:
       'Unable to read explainer JSON. Check its path, size, permissions and JSON syntax.',
     [cliErrorCodes.developmentUiUnavailable]:
-      'Could not start the development UI. Provide the apps/web directory from a checkout with dependencies installed (pnpm install), then retry.',
+      'Could not start the development UI. Use Node.js 24.13.0+ and provide the apps/web directory from a checkout with dependencies installed (pnpm install), then retry.',
     [cliErrorCodes.questionFormatInvalid]:
       'Use --format mcq, written, or mixed with --check-product or --product-bank. --written-questions requires a mixed product launch and must leave at least one MCQ.',
     [cliErrorCodes.questionFormatUnavailable]:

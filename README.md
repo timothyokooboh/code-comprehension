@@ -9,7 +9,7 @@ agents write. Explanations and answers point back to supporting code you can ins
 
 ## Install
 
-Requires Node.js **24.13.0 or newer**. Run this in your project:
+Requires Node.js **18.20.0 or newer**. Run this in your project:
 
 ```sh
 npx skills add timothyokooboh/code-comprehension

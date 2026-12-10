@@ -52,3 +52,14 @@ export const trackingConflicts = {
   cacheIgnored: 'cache_ignored',
   cacheTracked: 'cache_tracked',
 } as const;
+
+// Preserve Node's path.matchesGlob behaviour for repository source patterns.
+export const sourceGlobOptions = {
+  nocase: process.platform === 'darwin' || process.platform === 'win32',
+  windowsPathsNoEscape: true,
+  nonegate: true,
+  nocomment: true,
+  optimizationLevel: 2,
+  platform: process.platform,
+  nocaseMagicOnly: true,
+} as const;
