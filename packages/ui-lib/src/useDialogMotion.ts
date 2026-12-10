@@ -12,16 +12,26 @@ export function useDialogMotion(update: (open: boolean) => Promise<void>) {
       await update(open);
     }
     const animate = event instanceof MouseEvent && event.detail > 0;
-    if (!animate || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      !animate ||
+      !document.startViewTransition ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       await apply();
       return;
     }
     const transition = startViewTransition(apply);
     active = transition;
-    try { await transition.finished; }
-    finally { if (active === transition) active = undefined; }
+    try {
+      await transition.finished;
+    } finally {
+      if (active === transition) active = undefined;
+    }
   }
-  function dispose() { revision++; active?.skipTransition(); }
+  function dispose() {
+    revision++;
+    active?.skipTransition();
+  }
   onScopeDispose(dispose);
   return { change };
 }

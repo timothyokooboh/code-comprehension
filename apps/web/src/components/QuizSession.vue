@@ -8,8 +8,13 @@ const { state } = useQuizLoader();
 </script>
 
 <template>
-  <p v-if="state.status === quizLoadStates.loading" class="mt-10" role="status">{{ messages.quiz.loading }}</p>
-  <AssessmentEmptyState v-else-if="state.status === quizLoadStates.failed" :error-code="state.errorCode" />
+  <p v-if="state.status === quizLoadStates.loading" class="mt-10" role="status">
+    {{ messages.quiz.loading }}
+  </p>
+  <AssessmentEmptyState
+    v-else-if="state.status === quizLoadStates.failed"
+    :error-code="state.errorCode"
+  />
   <template v-else>
     <template v-if="state.quiz">
       <header class="px-6 py-7 lg:px-10">

@@ -34,7 +34,9 @@ test('CLI help and port validation provide readable catalog messages', () => {
 test('unknown CLI options use catalog-backed recovery guidance', () => {
   const result = runCli(['--unknown']);
   expect(result.status).toBe(1);
-  expect(result.stderr.trim()).toBe('Invalid command arguments. Run with --help to see available options.');
+  expect(result.stderr.trim()).toBe(
+    'Invalid command arguments. Run with --help to see available options.',
+  );
 });
 
 test('an unavailable development UI gives actionable setup guidance', () => {

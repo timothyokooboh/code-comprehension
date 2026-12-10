@@ -28,13 +28,13 @@ No inference request was made. Account eligibility, usage billing, actual tool p
 
 ## Options and tradeoffs (design assessment)
 
-| Approach | Benefit | Limit |
-| --- | --- | --- |
-| Existing session with channel/event adapter | Keeps conversation context and current agent | Host/version-specific delivery, busy-session conflicts, lifecycle coupling |
-| Instruction-directed waiting tool | Can use existing shell/MCP capabilities without a separate model API | Agent must keep the turn alive; tool timeouts, cancellation, and polling vary; not universal background delivery |
-| Dedicated CLI/SDK review worker | Browser submits automatically; runtime owns jobs, cancellation, output and retries | Supported provider executable/auth required; additional inference usage and maintenance per adapter |
-| Direct model API reviewer | Decouples grading from every coding agent; can grade a bounded evidence package without tools | Separate credentials/provider setup and usage; needs enough evidence to avoid brittle grading |
-| Write then reveal evidence/self-review | Works with every generator; no live reviewer or additional inference | No independent personalized assessment; label it self-review |
+| Approach                                    | Benefit                                                                                       | Limit                                                                                                            |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Existing session with channel/event adapter | Keeps conversation context and current agent                                                  | Host/version-specific delivery, busy-session conflicts, lifecycle coupling                                       |
+| Instruction-directed waiting tool           | Can use existing shell/MCP capabilities without a separate model API                          | Agent must keep the turn alive; tool timeouts, cancellation, and polling vary; not universal background delivery |
+| Dedicated CLI/SDK review worker             | Browser submits automatically; runtime owns jobs, cancellation, output and retries            | Supported provider executable/auth required; additional inference usage and maintenance per adapter              |
+| Direct model API reviewer                   | Decouples grading from every coding agent; can grade a bounded evidence package without tools | Separate credentials/provider setup and usage; needs enough evidence to avoid brittle grading                    |
+| Write then reveal evidence/self-review      | Works with every generator; no live reviewer or additional inference                          | No independent personalized assessment; label it self-review                                                     |
 
 A dedicated worker is a modification of the proposed browser → CLI → agent approach: replace the user's active chat with a reviewer process controlled by the runtime. A direct API reviewer removes coding-agent integration altogether. For the API approach, keep credentials server-side and pass bounded source evidence, not unrestricted browser-selected files. Neither approach guarantees semantic accuracy merely by returning valid JSON.
 

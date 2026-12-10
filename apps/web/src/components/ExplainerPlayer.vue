@@ -22,10 +22,13 @@ const currentChapter = computed(
     chapters.findLast((chapter) => seconds.value >= chapter.start)?.scene.id ??
     chapters[0]!.scene.id,
 );
-const chapterOptions = chapters.map(chapter => ({ value: chapter.scene.id, label: chapter.scene.title }));
+const chapterOptions = chapters.map((chapter) => ({
+  value: chapter.scene.id,
+  label: chapter.scene.title,
+}));
 const seekStepSeconds = 0.1;
 function seekChapter(id: string) {
-  const chapter = chapters.find(chapter => chapter.scene.id === id);
+  const chapter = chapters.find((chapter) => chapter.scene.id === id);
   if (chapter) seek(chapter.start);
 }
 </script>
@@ -36,29 +39,67 @@ function seekChapter(id: string) {
       {{ copy.loading }}
     </p>
     <div v-if="status === explainerStates.failed" role="alert">
-      {{ copy.renderFailed }} <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
+      {{ copy.renderFailed }}
+      <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
     </div>
     <div class="controls">
-      <BaseButton class="playback-button" variant="secondary" :aria-label="playing ? copy.pause : copy.play" :title="playing ? copy.pause : copy.play" :disabled="status !== explainerStates.ready" @click="toggle">
+      <BaseButton
+        class="playback-button"
+        variant="secondary"
+        :aria-label="playing ? copy.pause : copy.play"
+        :title="playing ? copy.pause : copy.play"
+        :disabled="status !== explainerStates.ready"
+        @click="toggle"
+      >
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
           <path v-if="playing" d="M6 4h4v16H6zM14 4h4v16h-4z" />
           <path v-else d="m7 4 14 8-14 8z" />
         </svg>
         <span class="button-label">{{ playing ? copy.pause : copy.play }}</span>
       </BaseButton>
-      <BaseButton class="playback-button" variant="secondary" :aria-label="copy.replay" :title="copy.replay" :disabled="status !== explainerStates.ready" @click="replay">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <BaseButton
+        class="playback-button"
+        variant="secondary"
+        :aria-label="copy.replay"
+        :title="copy.replay"
+        :disabled="status !== explainerStates.ready"
+        @click="replay"
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
         </svg>
         <span class="button-label">{{ copy.replay }}</span>
       </BaseButton>
-      <BaseSlider class="timeline" :label="copy.position" :min="0" :max="duration" :step="seekStepSeconds"
-        :model-value="seconds" :disabled="status !== explainerStates.ready" @update:model-value="seek" />
+      <BaseSlider
+        class="timeline"
+        :label="copy.position"
+        :min="0"
+        :max="duration"
+        :step="seekStepSeconds"
+        :model-value="seconds"
+        :disabled="status !== explainerStates.ready"
+        @update:model-value="seek"
+      />
       <output>{{ copy.time(seconds, duration) }}</output>
     </div>
     <div class="chapters">
-      <BaseSelect :label="copy.chapters" :model-value="currentChapter" :options="chapterOptions"
-        :disabled="status !== explainerStates.ready" @update:model-value="seekChapter" />
+      <BaseSelect
+        :label="copy.chapters"
+        :model-value="currentChapter"
+        :options="chapterOptions"
+        :disabled="status !== explainerStates.ready"
+        @update:model-value="seekChapter"
+      />
     </div>
   </section>
 </template>

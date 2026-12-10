@@ -43,15 +43,12 @@ export function useHighlightedCode(
       highlighted.value = null;
       if (!expanded.value) return;
       try {
-        const { default: highlighter } =
-          await import('highlight.js/lib/common');
+        const { default: highlighter } = await import('highlight.js/lib/common');
         const language = languages[path().split('.').pop() ?? ''];
         if (!active || !language || !highlighter.getLanguage(language)) return;
         // Highlight lines independently so every HTML fragment has balanced tags.
         highlighted.value = lines().map(
-          (line) =>
-            highlighter.highlight(line, { language, ignoreIllegals: true })
-              .value,
+          (line) => highlighter.highlight(line, { language, ignoreIllegals: true }).value,
         );
       } catch {
         /* Escaped plain text remains readable if highlighting cannot load. */

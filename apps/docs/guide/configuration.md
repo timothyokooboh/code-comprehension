@@ -32,12 +32,12 @@ Use product-quiz to keep this project's generated question banks local.
 
 ## Where things live
 
-| Data | Location and lifetime |
-| --- | --- |
-| Product settings | `.comprehension/config.json` in the project. |
-| Product question banks | `.comprehension/cache/` in the project; retained for reuse. |
+| Data                          | Location and lifetime                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Product settings              | `.comprehension/config.json` in the project.                                                            |
+| Product question banks        | `.comprehension/cache/` in the project; retained for reuse.                                             |
 | Change quizzes and explainers | Temporary session files; cleaned up on graceful shutdown. A crash can leave files for explicit cleanup. |
-| Current quiz answers | Browser storage for reload recovery; not saved into question banks. |
-| Runtime and compiled UI | npm's execution cache when launched by the skills. |
+| Current quiz answers          | Browser storage for reload recovery; not saved into question banks.                                     |
+| Runtime and compiled UI       | npm's execution cache when launched by the skills.                                                      |
 
 Installing skills globally does not move `.comprehension/` out of the project. There is no shared server for scores or assessment history.

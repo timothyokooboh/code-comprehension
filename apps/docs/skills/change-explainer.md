@@ -5,12 +5,15 @@ Understand what changed on your branch, how it affects behaviour, and which code
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $change-explainer
 ```
+
 ```sh [Claude Code]
 /change-explainer
 ```
+
 :::
 
 Or ask naturally

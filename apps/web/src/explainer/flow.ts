@@ -14,8 +14,7 @@ export function createFlow(
     const to = placements.get(edge.to)!;
     const direction = Math.sign(to.x - from.x);
     const intervening = [...placements.values()].some(
-      (node) =>
-        node.x > Math.min(from.x, to.x) && node.x < Math.max(from.x, to.x),
+      (node) => node.x > Math.min(from.x, to.x) && node.x < Math.max(from.x, to.x),
     );
     const routeY = 90 + index * 4;
     const line = new Line({
@@ -45,9 +44,7 @@ export function createFlow(
   });
   function* animate(beat: SceneBeat, reducedMotion: boolean): ThreadGenerator {
     const active = paths.filter((path) =>
-      beat.activeEdges?.some(
-        (edge) => edge.from === path.edge.from && edge.to === path.edge.to,
-      ),
+      beat.activeEdges?.some((edge) => edge.from === path.edge.from && edge.to === path.edge.to),
     );
     paths.forEach((path) => {
       path.line.stroke(active.includes(path) ? palette.accent : palette.line);
@@ -58,9 +55,7 @@ export function createFlow(
       ...active.map((path) =>
         tween(beat.durationSeconds, (progress) => {
           path.marker.opacity(reducedMotion || progress === 1 ? 0 : 1);
-          path.marker.position(
-            path.line.getPointAtPercentage(progress).position,
-          );
+          path.marker.position(path.line.getPointAtPercentage(progress).position);
         }),
       ),
     );

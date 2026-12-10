@@ -1,23 +1,14 @@
 import { captureExplainerEvidence } from '../../code-evidence/capture.js';
-import {
-  assessmentTypes,
-  type QuizValidationIssue,
-} from '@code-comprehension/quiz-contract';
+import { assessmentTypes, type QuizValidationIssue } from '@code-comprehension/quiz-contract';
 import { loadExplainer, ExplainerValidationError } from '../load.js';
 import { readProductExplainerSession } from './session.js';
-import {
-  captureProductExplainerEvidence,
-  productExplainerScope,
-} from './evidence.js';
+import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
 import { productExplainerIssues } from './contract.js';
 import { CliError, cliErrorCodes } from '../../errors.js';
 
 export async function loadProductExplainer(path: string) {
   const { manifest, explainerPath } = await readProductExplainerSession(path);
-  const current = await captureProductExplainerEvidence(
-    manifest.repo,
-    manifest.plan,
-  );
+  const current = await captureProductExplainerEvidence(manifest.repo, manifest.plan);
   if (
     current.revision !== manifest.snapshot.revision ||
     current.includesUncommitted !== manifest.snapshot.includesUncommitted ||
@@ -31,8 +22,7 @@ export async function loadProductExplainer(path: string) {
   }
   if (
     data.type !== assessmentTypes.product ||
-    JSON.stringify(data.scope) !==
-      JSON.stringify(productExplainerScope(manifest.plan))
+    JSON.stringify(data.scope) !== JSON.stringify(productExplainerScope(manifest.plan))
   )
     issue(['scope'], productExplainerIssues.scope);
   if (
@@ -51,6 +41,7 @@ export async function loadProductExplainer(path: string) {
   if (issues.length) throw new ExplainerValidationError(issues);
   const captured = await captureExplainerEvidence(data, manifest.repo);
   const verified = await captureProductExplainerEvidence(manifest.repo, manifest.plan);
-  if (JSON.stringify(verified) !== JSON.stringify(current)) throw new CliError(cliErrorCodes.productExplainerChanged);
+  if (JSON.stringify(verified) !== JSON.stringify(current))
+    throw new CliError(cliErrorCodes.productExplainerChanged);
   return captured;
 }

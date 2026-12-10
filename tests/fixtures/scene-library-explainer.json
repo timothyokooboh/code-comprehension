@@ -3,9 +3,7 @@
   "id": "scene-library-tour",
   "type": "product",
   "title": "From code to comprehension",
-  "scope": [
-    "General system architecture"
-  ],
+  "scope": ["General system architecture"],
   "snapshot": {
     "revision": "0123456789012345678901234567890123456789",
     "capturedAt": "2026-11-26T12:00:00Z",
@@ -192,12 +190,7 @@
           "activeNodes": [],
           "visual": {
             "kind": "sampling",
-            "selectedIds": [
-              "q1",
-              "q4",
-              "q7",
-              "q10"
-            ],
+            "selectedIds": ["q1", "q4", "q7", "q10"],
             "annotation": "A four-question sitting"
           }
         },
@@ -207,12 +200,7 @@
           "activeNodes": [],
           "visual": {
             "kind": "sampling",
-            "selectedIds": [
-              "q2",
-              "q5",
-              "q8",
-              "q11"
-            ],
+            "selectedIds": ["q2", "q5", "q8", "q11"],
             "annotation": "Fresh questions first"
           }
         }

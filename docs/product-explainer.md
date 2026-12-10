@@ -46,18 +46,18 @@ use `--discard-product-explainer DIRECTORY`; retain the path for cleanup after c
 These are agent-instruction review cases, not claims of automated model conformance.
 The public CLI tests exercise the resulting explicit plans and runtime behaviour.
 
-| Current request | Required decision |
-| --- | --- |
-| `/product-explainer` after any previous selection | Ask again and wait; no inherited scope |
-| “Explain this codebase” | Ask; do not silently choose architecture |
-| “Explain caching” with an evident module | State resolved module and proceed |
-| “Payment integration & cart” | One combined walkthrough for both modules |
-| “Identity and access management” matching one module | Preserve the compound module name |
-| “General system architecture” | One dedicated architecture scope |
-| “Architecture and cart” | Clarify; architecture cannot be mixed with module scopes |
-| Multiple matching meanings of “payments” | Clarify the actual ambiguity |
-| “Replay the current explainer” | Continue the existing presentation |
-| Fresh unscoped `/product-quiz` after an explainer | Ask independently; do not inherit scope |
+| Current request                                      | Required decision                                        |
+| ---------------------------------------------------- | -------------------------------------------------------- |
+| `/product-explainer` after any previous selection    | Ask again and wait; no inherited scope                   |
+| “Explain this codebase”                              | Ask; do not silently choose architecture                 |
+| “Explain caching” with an evident module             | State resolved module and proceed                        |
+| “Payment integration & cart”                         | One combined walkthrough for both modules                |
+| “Identity and access management” matching one module | Preserve the compound module name                        |
+| “General system architecture”                        | One dedicated architecture scope                         |
+| “Architecture and cart”                              | Clarify; architecture cannot be mixed with module scopes |
+| Multiple matching meanings of “payments”             | Clarify the actual ambiguity                             |
+| “Replay the current explainer”                       | Continue the existing presentation                       |
+| Fresh unscoped `/product-quiz` after an explainer    | Ask independently; do not inherit scope                  |
 
 Genuine interactive multi-select is preferred. Tools offering only a single choice
 must fall back to a numbered chat list accepting multiple numbers/names. A selection

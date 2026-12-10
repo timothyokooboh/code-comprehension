@@ -2,9 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRepository } from '../support/repository.js';
 import { launchCli, runCli } from '../support/cli.js';
-const fixture = JSON.parse(
-  readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
-);
+const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
 
 test('quiz code references expand with highlighted lines, escape code, and restore keyboard focus', async ({
   page,
@@ -34,15 +32,9 @@ test('quiz code references expand with highlighted lines, escape code, and resto
     const app = await launchCli(['--change-session', session.directory]);
     try {
       await page.goto(app.url);
-      await page
-        .getByLabel('Retry with the same payment key', { exact: true })
-        .check();
-      await page
-        .getByLabel('Reuse the idempotency key', { exact: true })
-        .check();
-      await page
-        .getByLabel('Record the provider response', { exact: true })
-        .check();
+      await page.getByLabel('Retry with the same payment key', { exact: true }).check();
+      await page.getByLabel('Reuse the idempotency key', { exact: true }).check();
+      await page.getByLabel('Record the provider response', { exact: true }).check();
       await page.getByRole('button', { name: 'Submit answers' }).click();
       const trigger = page.getByRole('button', {
         name: 'View supporting code in source.ts:2–3',
@@ -55,9 +47,7 @@ test('quiz code references expand with highlighted lines, escape code, and resto
       await expect(dialog.locator('.hljs-keyword').first()).toBeVisible();
       await expect(dialog).toContainText('<img src=x onerror=alert(1)>');
       await expect(page.locator('img[src=x]')).toHaveCount(0);
-      await expect(
-        dialog.getByRole('link', { name: 'Open on GitHub' }),
-      ).toHaveCount(0);
+      await expect(dialog.getByRole('link', { name: 'Open on GitHub' })).toHaveCount(0);
       await page.screenshot({
         path: testInfo.outputPath('code-reference.png'),
       });
@@ -67,7 +57,9 @@ test('quiz code references expand with highlighted lines, escape code, and resto
       repo.write('source.ts', 'changed source');
       await page.reload();
       await page.evaluate(() => {
-        document.startViewTransition = () => { throw new Error('Code dialogs must not start a View Transition'); };
+        document.startViewTransition = () => {
+          throw new Error('Code dialogs must not start a View Transition');
+        };
       });
       await trigger.click();
       await expect(dialog).toContainText('export const retries = 3;');
@@ -79,9 +71,9 @@ test('quiz code references expand with highlighted lines, escape code, and resto
         .click();
       await expect(dialog).toContainText('A code snapshot is unavailable');
       await page.setViewportSize({ width: 390, height: 844 });
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth),
-      ).toBeLessThanOrEqual(390);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
     } finally {
       await app.stop();
     }
@@ -90,9 +82,7 @@ test('quiz code references expand with highlighted lines, escape code, and resto
   }
 });
 
-test('explainer companion and scene-only references use the shared modal', async ({
-  page,
-}) => {
+test('explainer companion and scene-only references use the shared modal', async ({ page }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -102,9 +92,7 @@ test('explainer companion and scene-only references use the shared modal', async
       exact: true,
     });
     await reference.click();
-    await expect(page.getByRole('dialog')).toContainText(
-      'Captured source snapshot',
-    );
+    await expect(page.getByRole('dialog')).toContainText('Captured source snapshot');
     await page.keyboard.press('Escape');
     await expect(reference).toBeFocused();
   } finally {
@@ -124,10 +112,7 @@ test('written feedback uses the question snapshot even when the reviewer omits t
       runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']).stdout,
     );
     const quiz = JSON.parse(
-      readFileSync(
-        new URL('../fixtures/mixed-quiz.json', import.meta.url),
-        'utf8',
-      ),
+      readFileSync(new URL('../fixtures/mixed-quiz.json', import.meta.url), 'utf8'),
     );
     quiz.type = 'change';
     quiz.questions = quiz.questions.filter(
@@ -142,9 +127,7 @@ test('written feedback uses the question snapshot even when the reviewer omits t
         .getByRole('textbox', { name: 'Your explanation' })
         .fill('Old feedback belongs to an earlier attempt.');
       await page.getByRole('button', { name: 'Submit answers' }).click();
-      const job = JSON.parse(
-        runCli(['--wait-review', app.reviewSession!]).stdout,
-      );
+      const job = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
       const { answers, questionIds, ...identity } = job.submission;
       const path = `${repo.path}/feedback.json`;
       writeFileSync(
@@ -164,19 +147,10 @@ test('written feedback uses the question snapshot even when the reviewer omits t
           ],
         }),
       );
-      const response = runCli([
-        '--review-feedback',
-        path,
-        '--review-session',
-        app.reviewSession!,
-      ]);
+      const response = runCli(['--review-feedback', path, '--review-session', app.reviewSession!]);
       expect(response.status, response.stderr).toBe(0);
-      await page
-        .getByRole('button', { name: 'View supporting code in review.ts:1–2' })
-        .click();
-      await expect(page.getByRole('dialog')).toContainText(
-        'const rejectOld = true;',
-      );
+      await page.getByRole('button', { name: 'View supporting code in review.ts:1–2' }).click();
+      await expect(page.getByRole('dialog')).toContainText('const rejectOld = true;');
     } finally {
       await app.stop();
     }

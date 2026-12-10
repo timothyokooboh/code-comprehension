@@ -6,7 +6,21 @@ import { createServer } from 'node:http';
 import { constants as httpStatus } from 'node:http2';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
-import { explainerPath, explainerRoute, type Explainer, applicationName, runtimeStatusPath, runtimeReadyStatus, type RuntimeStatus, quizPath, type Quiz, type AssessmentSource, assessmentPaths, assessmentSourceKinds, runtimeLoopbackHost } from '@code-comprehension/quiz-contract';
+import {
+  explainerPath,
+  explainerRoute,
+  type Explainer,
+  applicationName,
+  runtimeStatusPath,
+  runtimeReadyStatus,
+  type RuntimeStatus,
+  quizPath,
+  type Quiz,
+  type AssessmentSource,
+  assessmentPaths,
+  assessmentSourceKinds,
+  runtimeLoopbackHost,
+} from '@code-comprehension/quiz-contract';
 import { loadAssets } from './assets.js';
 import { startDevelopmentUi } from './development-ui.js';
 import { CliError, cliErrorCodes } from './errors.js';
@@ -14,7 +28,15 @@ import { messages } from './locales/en.js';
 
 import { handleAssessmentRequest, sendJson } from './assessment/http.js';
 
-export async function startServer(port: number, quiz: Quiz | null = null, source: AssessmentSource = { kind: assessmentSourceKinds.file }, resumeFile?: string, devUi?: string, explainer: Explainer | null = null, onClose: () => Promise<void> = async () => {}) {
+export async function startServer(
+  port: number,
+  quiz: Quiz | null = null,
+  source: AssessmentSource = { kind: assessmentSourceKinds.file },
+  resumeFile?: string,
+  devUi?: string,
+  explainer: Explainer | null = null,
+  onClose: () => Promise<void> = async () => {},
+) {
   const assets = devUi ? null : await loadAssets(fileURLToPath(new URL('./web/', import.meta.url)));
   let developmentUi: Awaited<ReturnType<typeof startDevelopmentUi>> | undefined;
   const status: RuntimeStatus = { name: applicationName, status: runtimeReadyStatus };
@@ -23,32 +45,58 @@ export async function startServer(port: number, quiz: Quiz | null = null, source
   const server = createServer((request, response) => {
     if (Date.now() >= session.expiresAt) {
       sendJson(response, { code: reviewErrors.expired }, httpStatus.HTTP_STATUS_GONE);
-      response.once('finish', () => { void close().catch(reportCloseFailure); });
+      response.once('finish', () => {
+        void close().catch(reportCloseFailure);
+      });
       return;
     }
     const pathname = (request.url ?? '/').split('?')[0];
     if (pathname === explainerPath) {
       const address = server.address();
-      const origin = address && typeof address !== 'string' ? `http://${runtimeLoopbackHost}:${address.port}` : null;
-      if (`http://${request.headers.host}` !== origin || (request.headers.origin && request.headers.origin !== origin)) {
+      const origin =
+        address && typeof address !== 'string'
+          ? `http://${runtimeLoopbackHost}:${address.port}`
+          : null;
+      if (
+        `http://${request.headers.host}` !== origin ||
+        (request.headers.origin && request.headers.origin !== origin)
+      ) {
         response.writeHead(httpStatus.HTTP_STATUS_FORBIDDEN).end();
       } else if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(httpStatus.HTTP_STATUS_METHOD_NOT_ALLOWED).end();
       } else sendJson(response, explainer, httpStatus.HTTP_STATUS_OK, request.method === 'HEAD');
       return;
     }
-    if (explainer && [...Object.values(reviewPaths), ...Object.values(assessmentPaths)].some(path => path === pathname)) {
+    if (
+      explainer &&
+      [...Object.values(reviewPaths), ...Object.values(assessmentPaths)].some(
+        (path) => path === pathname,
+      )
+    ) {
       response.writeHead(httpStatus.HTTP_STATUS_NOT_FOUND).end();
       return;
     }
-    if (Object.values(reviewPaths).some(path => path === pathname)) {
+    if (Object.values(reviewPaths).some((path) => path === pathname)) {
       const address = server.address();
-      if (address && typeof address !== 'string') void handleReviewRequest(request, response, review, `http://${runtimeLoopbackHost}:${address.port}`, tokens);
+      if (address && typeof address !== 'string')
+        void handleReviewRequest(
+          request,
+          response,
+          review,
+          `http://${runtimeLoopbackHost}:${address.port}`,
+          tokens,
+        );
       return;
     }
     if (Object.values(assessmentPaths).some((path) => path === pathname)) {
       const address = server.address();
-      if (address && typeof address !== 'string') void handleAssessmentRequest(request, response, state, `http://${runtimeLoopbackHost}:${address.port}`);
+      if (address && typeof address !== 'string')
+        void handleAssessmentRequest(
+          request,
+          response,
+          state,
+          `http://${runtimeLoopbackHost}:${address.port}`,
+        );
       else response.writeHead(httpStatus.HTTP_STATUS_SERVICE_UNAVAILABLE).end();
       return;
     }
@@ -57,8 +105,15 @@ export async function startServer(port: number, quiz: Quiz | null = null, source
       return;
     }
     if (pathname === runtimeStatusPath || pathname === quizPath) {
-      response.writeHead(httpStatus.HTTP_STATUS_OK, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-      response.end(request.method === 'HEAD' ? undefined : JSON.stringify(pathname === quizPath ? state.snapshot().quiz : status));
+      response.writeHead(httpStatus.HTTP_STATUS_OK, {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      });
+      response.end(
+        request.method === 'HEAD'
+          ? undefined
+          : JSON.stringify(pathname === quizPath ? state.snapshot().quiz : status),
+      );
       return;
     }
     if (developmentUi) {
@@ -67,12 +122,15 @@ export async function startServer(port: number, quiz: Quiz | null = null, source
       });
       return;
     }
-    const asset = assets?.get(pathname === explainerRoute ? '/' : pathname ?? '/');
+    const asset = assets?.get(pathname === explainerRoute ? '/' : (pathname ?? '/'));
     if (!asset) {
       response.writeHead(httpStatus.HTTP_STATUS_NOT_FOUND).end(messages.notFound);
       return;
     }
-    response.writeHead(httpStatus.HTTP_STATUS_OK, { 'Content-Type': asset.contentType, 'X-Content-Type-Options': 'nosniff' });
+    response.writeHead(httpStatus.HTTP_STATUS_OK, {
+      'Content-Type': asset.contentType,
+      'X-Content-Type-Options': 'nosniff',
+    });
     response.end(request.method === 'HEAD' ? undefined : asset.body);
   });
 
@@ -92,7 +150,8 @@ export async function startServer(port: number, quiz: Quiz | null = null, source
   if (!address || typeof address === 'string') throw new CliError(cliErrorCodes.addressUnavailable);
 
   const url = `http://${runtimeLoopbackHost}:${address.port}`;
-  try { session.bind(url);
+  try {
+    session.bind(url);
   } catch (error) {
     await developmentUi?.close();
     server.closeAllConnections();
@@ -102,15 +161,27 @@ export async function startServer(port: number, quiz: Quiz | null = null, source
   }
   const reportCloseFailure = () => console.error(messages.errors[cliErrorCodes.shutdownFailed]);
   let closing: Promise<void> | undefined;
-  const expiry = setTimeout(() => { void close().catch(reportCloseFailure); }, Math.max(0, session.expiresAt - Date.now()));
+  const expiry = setTimeout(
+    () => {
+      void close().catch(reportCloseFailure);
+    },
+    Math.max(0, session.expiresAt - Date.now()),
+  );
   function close() {
     clearTimeout(expiry);
     closing ??= (async () => {
-      try { await developmentUi?.close(); }
-      finally {
+      try {
+        await developmentUi?.close();
+      } finally {
         await new Promise<void>((resolve, reject) => {
-          server.close(error => {
-            try { session.remove(); error ? reject(error) : resolve(); } catch (error) { reject(error); }
+          server.close((error) => {
+            try {
+              session.remove();
+              if (error) reject(error);
+              else resolve();
+            } catch (error) {
+              reject(error);
+            }
           });
           server.closeAllConnections();
         });

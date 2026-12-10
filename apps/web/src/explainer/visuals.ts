@@ -20,8 +20,7 @@ export function placeNodes(scene: ExplainerScene): Map<string, NodePlacement> {
       height: 110,
     }),
   );
-  if (scene.demo)
-    placements.set(scene.demo.nodeId, { x: -330, width: 500, height: 250 });
+  if (scene.demo) placements.set(scene.demo.nodeId, { x: -330, width: 500, height: 250 });
   return placements;
 }
 export function createNode(label: string, placement: NodePlacement, palette: ExplainerTheme) {
@@ -37,14 +36,19 @@ export function createNode(label: string, placement: NodePlacement, palette: Exp
     new Txt({
       text: label,
       width: placement.width - 24,
-      textWrap: true, textAlign: 'center',
+      textWrap: true,
+      textAlign: 'center',
       fontSize: palette.nodeSize,
       fill: palette.ink,
     }),
   );
   return box;
 }
-export function createDemo(scene: ExplainerScene, placement: NodePlacement, palette: ExplainerTheme) {
+export function createDemo(
+  scene: ExplainerScene,
+  placement: NodePlacement,
+  palette: ExplainerTheme,
+) {
   const box = new Rect({
     ...placement,
     y: -50,

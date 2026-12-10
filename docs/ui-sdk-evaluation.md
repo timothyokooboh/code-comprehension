@@ -18,6 +18,7 @@ such as complex focus management or popups. If adopted, pin the evaluated versio
 and test its keyboard behaviour through the browser interface.
 
 Sources:
+
 - https://ui-sdk.dev/docs
 - https://ui-sdk.dev/docs/core/behaviors/selection
 - Published metadata: `npm view @ui-sdk/vue version exports --json`

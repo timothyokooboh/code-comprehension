@@ -28,11 +28,8 @@ export async function publishedRepository(repo: string, commit: string) {
     const tips = (await git(repo, ['ls-remote', '--heads', '--tags', 'origin']))
       .split('\n')
       .map((line) => line.split('\t')[0])
-      .filter((value): value is string =>
-        Boolean(value && /^[a-f0-9]{40,64}$/.test(value)),
-      );
-    if (tips.includes(commit))
-      return `https://github.com/${match[1]}/${match[2]}`;
+      .filter((value): value is string => Boolean(value && /^[a-f0-9]{40,64}$/.test(value)));
+    if (tips.includes(commit)) return `https://github.com/${match[1]}/${match[2]}`;
     for (const tip of [...new Set(tips)].slice(0, maximumReachabilityChecks)) {
       try {
         await git(repo, ['merge-base', '--is-ancestor', commit, tip!]);

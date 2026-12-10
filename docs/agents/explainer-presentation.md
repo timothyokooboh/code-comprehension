@@ -9,15 +9,30 @@ Write one JSON object, with no extra fields or executable code:
   "type": "product",
   "title": "A brief description of the actual change",
   "scope": ["Affected module"],
-  "snapshot": { "revision": "COPY_PREPARATION_HEAD", "capturedAt": "COPY_PREPARATION_TIMESTAMP", "includesUncommitted": false },
-  "scenes": [{
-    "id": "changed-behaviour",
-    "title": "What happens now",
-    "nodes": [{ "id": "entry", "label": "Actual entry point" }, { "id": "result", "label": "Actual outcome" }],
-    "edges": [{ "from": "entry", "to": "result" }],
-    "beats": [{ "text": "Replace with a concise, evidence-grounded explanation.", "durationSeconds": 4, "activeNodes": ["entry", "result"] }],
-    "references": [{ "path": "src/actual-file.ts", "line": 1 }]
-  }],
+  "snapshot": {
+    "revision": "COPY_PREPARATION_HEAD",
+    "capturedAt": "COPY_PREPARATION_TIMESTAMP",
+    "includesUncommitted": false
+  },
+  "scenes": [
+    {
+      "id": "changed-behaviour",
+      "title": "What happens now",
+      "nodes": [
+        { "id": "entry", "label": "Actual entry point" },
+        { "id": "result", "label": "Actual outcome" }
+      ],
+      "edges": [{ "from": "entry", "to": "result" }],
+      "beats": [
+        {
+          "text": "Replace with a concise, evidence-grounded explanation.",
+          "durationSeconds": 4,
+          "activeNodes": ["entry", "result"]
+        }
+      ],
+      "references": [{ "path": "src/actual-file.ts", "line": 1 }]
+    }
+  ],
   "companion": {
     "paragraphs": ["Replace with concise, self-contained prose about the actual change."],
     "references": [{ "path": "src/actual-file.ts", "line": 1 }],
@@ -35,6 +50,7 @@ Choose real, repository-relative references. Never represent an inferred intent 
 unexecuted test as a verified fact.
 
 Limits enforced by the runtime:
+
 - IDs: 1–64 letters/numbers/underscores/hyphens; scene and node IDs are unique.
 - Overall title: 120 characters; scope: 1–12 labels, up to 120 characters each.
 - Scenes: 1–24; scene title: up to 80 characters.

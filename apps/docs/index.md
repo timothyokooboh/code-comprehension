@@ -41,12 +41,15 @@ Understand your changes before a PR, including committed and uncommitted work. [
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $change-explainer
 ```
+
 ```sh [Claude Code]
 /change-explainer
 ```
+
 :::
 
 Or ask naturally
@@ -66,12 +69,15 @@ Check your understanding of a change before opening a PR. [More →](/skills/cha
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $change-quiz
 ```
+
 ```sh [Claude Code]
 /change-quiz
 ```
+
 :::
 
 Or ask naturally
@@ -91,12 +97,15 @@ Learn how a module or the whole system works. [More →](/skills/product-explain
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $product-explainer
 ```
+
 ```sh [Claude Code]
 /product-explainer
 ```
+
 :::
 
 Or ask naturally
@@ -116,12 +125,15 @@ Test your understanding of one or more modules, or the system architecture. [Mor
 Direct skill invocation
 
 ::: code-group
+
 ```sh [Codex]
 $product-quiz
 ```
+
 ```sh [Claude Code]
 /product-quiz
 ```
+
 :::
 
 Or ask naturally

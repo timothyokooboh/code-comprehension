@@ -9,8 +9,7 @@ export const sourceReferenceSchema = z
   })
   .refine(
     (value) =>
-      value.endLine === undefined ||
-      (value.line !== undefined && value.endLine >= value.line),
+      value.endLine === undefined || (value.line !== undefined && value.endLine >= value.line),
     { path: ['endLine'] },
   );
 export type SourceReference = z.infer<typeof sourceReferenceSchema>;
@@ -26,11 +25,7 @@ export const evidenceLimits = {
   focusLines: 40,
 } as const;
 export const evidenceKey = (reference: SourceReference) =>
-  JSON.stringify([
-    reference.path,
-    reference.line ?? null,
-    reference.endLine ?? null,
-  ]);
+  JSON.stringify([reference.path, reference.line ?? null, reference.endLine ?? null]);
 export const codeEvidenceSchema = z.strictObject({
   key: z.string(),
   status: z.enum(evidenceStates),
@@ -49,7 +44,5 @@ export const codeEvidenceSchema = z.strictObject({
     )
     .optional(),
 });
-export const evidenceListSchema = z
-  .array(codeEvidenceSchema)
-  .max(evidenceLimits.references);
+export const evidenceListSchema = z.array(codeEvidenceSchema).max(evidenceLimits.references);
 export type CodeEvidence = z.infer<typeof codeEvidenceSchema>;

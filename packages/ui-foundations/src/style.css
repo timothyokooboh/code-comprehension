@@ -1,4 +1,4 @@
-@import "./primitives.css";
+@import './primitives.css';
 
 /* Tokens only: the application imports Tailwind's reset once. */
 @theme static {
@@ -6,7 +6,7 @@
   --color-inverse-action: var(--color-neutral-700);
   --color-inverse-action-hover: var(--color-neutral-600);
   --text-empty-title: clamp(1.75rem, 4vw, 2.5rem);
-  --text-body-small: .9375rem;
+  --text-body-small: 0.9375rem;
   --text-section-title: 1.6rem;
   --text-section-subtitle: 1.15rem;
   --color-flow-background: var(--color-brand-100);
@@ -35,8 +35,8 @@
   --color-warning-soft: var(--color-warning-100);
   --color-warning-border: var(--color-warning-700);
   --font-flow: system-ui, sans-serif;
-  --text-code: .8rem;
-  --text-caption: .6875rem;
+  --text-code: 0.8rem;
+  --text-caption: 0.6875rem;
   --font-weight-heading: 550;
   --radius-player: 1rem;
   --radius-pill: 999px;
@@ -45,7 +45,7 @@
   --shadow-selected: inset 3px 0 var(--color-brand-500);
   --shadow-code-highlight: inset 3px 0 var(--color-code-marker);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --color-success: var(--color-success-900);
   --color-success-soft: var(--color-success-100);
@@ -63,33 +63,32 @@
   --color-muted: var(--color-neutral-500);
   --color-action: var(--color-brand-500);
   --color-action-hover: var(--color-brand-600);
-  --text-control: .875rem;
+  --text-control: 0.875rem;
   --font-weight-control: 600;
-  --spacing-control-gap: .75rem;
+  --spacing-control-gap: 0.75rem;
   --spacing-control-x: 1rem;
-  --spacing-control-y: .5rem;
+  --spacing-control-y: 0.5rem;
   --text-icon-close: 1.4rem;
   --spacing-control-primary-gap: 1rem;
   --spacing-control-primary-x: 1.1rem;
-  --spacing-control-primary-y: .85rem;
+  --spacing-control-primary-y: 0.85rem;
   --spacing-control-secondary-x: 12px;
   --spacing-control-secondary-y: 7px;
-  --spacing-control-panel-x: .8rem;
-  --spacing-control-panel-y: .7rem;
+  --spacing-control-panel-x: 0.8rem;
+  --spacing-control-panel-y: 0.7rem;
   --spacing-control-icon: 2.5rem;
   --spacing-control-icon-compact: 2rem;
   --spacing-control-glyph: 1.25rem;
   --radius-dialog: 1rem;
   --color-backdrop: #0008;
   --spacing-dialog: clamp(1rem, 3vw, 1.5rem);
-  --radius-control: .65rem;
-  --radius-control-soft: .65rem;
-  --radius-panel: .85rem;
-  --radius-editor: .875rem;
+  --radius-control: 0.65rem;
+  --radius-control-soft: 0.65rem;
+  --radius-panel: 0.85rem;
+  --radius-editor: 0.875rem;
   --shadow-editor: 0 2px 4px rgb(0 0 0 / 4%), 0 8px 24px -12px rgb(0 0 0 / 16%);
   --shadow-dialog: 0 1.5rem 5rem #0003;
 }
-
 
 :root {
   --flow-editor-size: 14;
@@ -102,11 +101,11 @@
   --editor-height: 10rem;
   --editor-line-height: 1.75;
   --editor-accessory-space: 4.25rem;
-  --choice-size: .875rem;
-  --spacing-select: .375rem;
+  --choice-size: 0.875rem;
+  --spacing-select: 0.375rem;
   --select-max-height: 20rem;
   --slider-min-width: 90px;
-  --slider-track-height: .375rem;
+  --slider-track-height: 0.375rem;
   --slider-thumb-size: 1rem;
   --motion-view-duration: 240ms;
   --motion-review-cycle-duration: 1s;
@@ -126,8 +125,8 @@
   --focus-offset: 4px;
   --motion-control-duration: 150ms;
   --motion-reduced-duration: 100ms;
-  --motion-press-easing: cubic-bezier(.23, 1, .32, 1);
-  --control-disabled-opacity: .45;
-  --control-press-scale: .98;
-  --control-round-press-scale: .97;
+  --motion-press-easing: cubic-bezier(0.23, 1, 0.32, 1);
+  --control-disabled-opacity: 0.45;
+  --control-press-scale: 0.98;
+  --control-round-press-scale: 0.97;
 }

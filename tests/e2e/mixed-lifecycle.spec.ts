@@ -33,17 +33,32 @@ test('retake during written review clears the current UI and survives reload', a
     const second = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
     expect(second.submission.attemptId).not.toBe(first.submission.attemptId);
     expect(second.submission.answers.explain).toEqual(['My new explanation.']);
-  } finally { await app.stop(); }
+  } finally {
+    await app.stop();
+  }
 });
 
-test('mixed product retakes draw fresh questions and reconcile a lost retake acknowledgement', async ({ page }) => {
+test('mixed product retakes draw fresh questions and reconcile a lost retake acknowledgement', async ({
+  page,
+}) => {
   const { mkdtemp, readFile, writeFile, rm } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
   const directory = await mkdtemp(join(tmpdir(), 'mixed-draw-'));
   const original = JSON.parse(await readFile(fixture, 'utf8'));
-  const quiz = { ...original, selectionSize: 2, selectionFormat: 'mixed', writtenCount: 1,
-    questions: [original.questions[0], original.questions[2]].flatMap(question => [0, 1].map(index => ({ ...question, id: `${question.id}-${index}`, prompt: `${question.prompt} Scenario ${index + 1}.` }))) };
+  const quiz = {
+    ...original,
+    selectionSize: 2,
+    selectionFormat: 'mixed',
+    writtenCount: 1,
+    questions: [original.questions[0], original.questions[2]].flatMap((question) =>
+      [0, 1].map((index) => ({
+        ...question,
+        id: `${question.id}-${index}`,
+        prompt: `${question.prompt} Scenario ${index + 1}.`,
+      })),
+    ),
+  };
   const path = join(directory, 'quiz.json');
   await writeFile(path, JSON.stringify(quiz));
   const app = await launchCli(['--quiz', path]);
@@ -57,27 +72,42 @@ test('mixed product retakes draw fresh questions and reconcile a lost retake ack
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByRole('button', { name: 'Retake quiz' })).toBeVisible();
     let nextIds: string[] = [];
-    await page.route('**/api/review/retake', async route => {
-      nextIds = route.request().postDataJSON().questionIds;
-      await route.fetch();
-      await route.abort();
-    }, { times: 1 });
+    await page.route(
+      '**/api/review/retake',
+      async (route) => {
+        nextIds = route.request().postDataJSON().questionIds;
+        await route.fetch();
+        await route.abort();
+      },
+      { times: 1 },
+    );
     await page.getByRole('button', { name: 'Retake quiz' }).click();
     await expect.poll(() => nextIds.length).toBe(2);
     await page.reload();
     await expect(page.getByRole('textbox')).toHaveValue('');
     await expect(page.getByRole('button', { name: 'Submit answers' })).toBeVisible();
-    await expect.poll(async () => (await active()).displayed.map((item: { id: string }) => item.id)).toEqual(nextIds);
-    expect(nextIds.some(id => first.displayed.some((item: { id: string }) => item.id === id))).toBe(false);
+    await expect
+      .poll(async () => (await active()).displayed.map((item: { id: string }) => item.id))
+      .toEqual(nextIds);
+    expect(
+      nextIds.some((id) => first.displayed.some((item: { id: string }) => item.id === id)),
+    ).toBe(false);
     expect((await active()).displayToken).not.toBe(first.displayToken);
     await expect(page.locator('fieldset')).toHaveCount(1);
     await expect(page.getByRole('textbox')).toHaveCount(1);
     await page.reload();
-    await expect.poll(async () => (await active()).displayed.map((item: { id: string }) => item.id)).toEqual(nextIds);
-  } finally { await app.stop(); await rm(directory, { recursive: true, force: true }); }
+    await expect
+      .poll(async () => (await active()).displayed.map((item: { id: string }) => item.id))
+      .toEqual(nextIds);
+  } finally {
+    await app.stop();
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
-test('identical mixed replacement waits for reload and starts an empty attempt', async ({ page }) => {
+test('identical mixed replacement waits for reload and starts an empty attempt', async ({
+  page,
+}) => {
   const { mkdtemp, writeFile, rm } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
@@ -92,7 +122,14 @@ test('identical mixed replacement waits for reload and starts an empty attempt',
     await expect(page.getByRole('button', { name: 'Retake quiz' })).toBeVisible();
     const current = await (await fetch(app.url + '/api/assessment')).json();
     const receipt = join(directory, 'receipt.json');
-    await writeFile(receipt, JSON.stringify({ revision: current.revision, displayToken: current.displayToken, input: { quizPath: fixture } }));
+    await writeFile(
+      receipt,
+      JSON.stringify({
+        revision: current.revision,
+        displayToken: current.displayToken,
+        input: { quizPath: fixture },
+      }),
+    );
     expect(runCli(['--revise-assessment', receipt, '--runtime', app.url]).status).toBe(0);
     await expect(page.getByRole('textbox')).toHaveValue('Keep this answer until I reload.');
     await expect(page.getByRole('alert')).toContainText('Reload');
@@ -103,10 +140,15 @@ test('identical mixed replacement waits for reload and starts an empty attempt',
     await page.getByRole('textbox').fill('My replacement answer.');
     await page.reload();
     await expect(page.getByRole('textbox')).toHaveValue('My replacement answer.');
-  } finally { await app.stop(); await rm(directory, { recursive: true, force: true }); }
+  } finally {
+    await app.stop();
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
-test('a queued submit cannot attach an old draft to a concurrently retaken attempt', async ({ page }) => {
+test('a queued submit cannot attach an old draft to a concurrently retaken attempt', async ({
+  page,
+}) => {
   const app = await launchCli(['--quiz', fixture]);
   let release: (() => void) | undefined;
   try {
@@ -116,17 +158,36 @@ test('a queued submit cannot attach an old draft to a concurrently retaken attem
     await page.getByRole('checkbox').first().check();
     await page.getByRole('textbox').fill('This belongs only to the old attempt.');
     let polling = false;
-    const blocked = new Promise<void>(resolve => { release = resolve; });
-    await page.route('**/api/review/state', async route => {
-      polling = true;
-      await blocked;
-      await route.continue();
-    }, { times: 1 });
+    const blocked = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(
+      '**/api/review/state',
+      async (route) => {
+        polling = true;
+        await blocked;
+        await route.continue();
+      },
+      { times: 1 },
+    );
     await expect.poll(() => polling).toBe(true);
-    const headers = { Authorization: 'Bearer ' + session.token, 'Content-Type': 'application/json' };
+    const headers = {
+      Authorization: 'Bearer ' + session.token,
+      'Content-Type': 'application/json',
+    };
     const { randomUUID } = await import('node:crypto');
-    const changed = await fetch(app.url + '/api/review/retake', { method: 'POST', headers, body: JSON.stringify({ protocolVersion: 1, sessionId: session.sessionId, revision: session.revision,
-      attemptId: session.attemptId, nextAttemptId: randomUUID(), questionIds: ['retry', 'guarantees', 'explain'] }) });
+    const changed = await fetch(app.url + '/api/review/retake', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        protocolVersion: 1,
+        sessionId: session.sessionId,
+        revision: session.revision,
+        attemptId: session.attemptId,
+        nextAttemptId: randomUUID(),
+        questionIds: ['retry', 'guarantees', 'explain'],
+      }),
+    });
     expect(changed.ok).toBe(true);
     await page.getByRole('button', { name: 'Submit answers' }).click();
     release!();
@@ -134,5 +195,8 @@ test('a queued submit cannot attach an old draft to a concurrently retaken attem
     await expect(page.getByRole('alert')).toContainText('changed');
     const current = await (await fetch(app.url + '/api/review/state', { headers })).json();
     expect(current.submission).toBeNull();
-  } finally { release?.(); await app.stop(); }
+  } finally {
+    release?.();
+    await app.stop();
+  }
 });

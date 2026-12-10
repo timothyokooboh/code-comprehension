@@ -1,4 +1,8 @@
-import { runtimeReadyStatus, runtimeStatusPath, type RuntimeStatus } from '@code-comprehension/quiz-contract';
+import {
+  runtimeReadyStatus,
+  runtimeStatusPath,
+  type RuntimeStatus,
+} from '@code-comprehension/quiz-contract';
 import { RuntimeConnectionError, runtimeErrorCodes } from './runtime-errors';
 
 const connectionTimeoutMs = 5_000;
@@ -23,9 +27,14 @@ async function readRuntime(response: Response): Promise<RuntimeStatus> {
   } catch (cause) {
     throw new RuntimeConnectionError(runtimeErrorCodes.invalidResponse, { cause });
   }
-  if (typeof runtime !== 'object' || runtime === null ||
-      !('name' in runtime) || typeof runtime.name !== 'string' ||
-      !('status' in runtime) || typeof runtime.status !== 'string') {
+  if (
+    typeof runtime !== 'object' ||
+    runtime === null ||
+    !('name' in runtime) ||
+    typeof runtime.name !== 'string' ||
+    !('status' in runtime) ||
+    typeof runtime.status !== 'string'
+  ) {
     throw new RuntimeConnectionError(runtimeErrorCodes.invalidResponse);
   }
   if (runtime.status !== runtimeReadyStatus) {

@@ -25,8 +25,7 @@ export async function readExplainerJson(path: string) {
         if (!read.bytesRead) break;
         size += read.bytesRead;
       }
-      if (size > explainerLimits.inputBytes)
-        throw new CliError(cliErrorCodes.explainerUnreadable);
+      if (size > explainerLimits.inputBytes) throw new CliError(cliErrorCodes.explainerUnreadable);
       input = JSON.parse(buffer.subarray(0, size).toString('utf8'));
     } finally {
       await file.close();
@@ -40,5 +39,5 @@ export async function readExplainerJson(path: string) {
 export async function loadExplainer(path: string) {
   const parsed = explainerSchema.safeParse(await readExplainerJson(path));
   if (!parsed.success) throw new ExplainerValidationError(parsed.error.issues);
-  return {...parsed.data, codeEvidence: undefined};
+  return { ...parsed.data, codeEvidence: undefined };
 }

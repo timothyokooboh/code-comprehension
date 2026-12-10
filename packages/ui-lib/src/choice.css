@@ -1,12 +1,51 @@
 @layer components {
-  .base-choice-input { display: inline-grid; place-items: center; flex-shrink: 0; width: var(--choice-size); height: var(--choice-size); margin-top: .25rem; padding: 0; border: 1px solid var(--color-muted); background: var(--color-canvas); color: var(--color-action); }
-  .base-choice-input:enabled { cursor: pointer; }
-  .base-choice-input:disabled { opacity: var(--control-disabled-opacity); }
-  .base-choice-input:focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
-  .base-radio, .base-radio-dot { border-radius: 50%; }
-  .base-radio-dot { width: 65%; height: 65%; background: currentColor; }
-  .base-checkbox { border-radius: 2px; }
-  .base-checkbox[data-checked] { background: var(--color-action); color: var(--color-canvas); }
-  .base-checkbox-mark { display: grid; place-items: center; width: 100%; height: 100%; }
-  .base-checkbox-mark svg { display: block; width: 100%; height: 100%; }
+  .base-choice-input {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--choice-size);
+    height: var(--choice-size);
+    margin-top: 0.25rem;
+    padding: 0;
+    border: 1px solid var(--color-muted);
+    background: var(--color-canvas);
+    color: var(--color-action);
+  }
+  .base-choice-input:enabled {
+    cursor: pointer;
+  }
+  .base-choice-input:disabled {
+    opacity: var(--control-disabled-opacity);
+  }
+  .base-choice-input:focus-visible {
+    outline: var(--focus-width) solid var(--color-ink);
+    outline-offset: var(--focus-offset);
+  }
+  .base-radio,
+  .base-radio-dot {
+    border-radius: 50%;
+  }
+  .base-radio-dot {
+    width: 65%;
+    height: 65%;
+    background: currentColor;
+  }
+  .base-checkbox {
+    border-radius: 2px;
+  }
+  .base-checkbox[data-checked] {
+    background: var(--color-action);
+    color: var(--color-canvas);
+  }
+  .base-checkbox-mark {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  .base-checkbox-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 }

@@ -4,10 +4,7 @@ import { tmpdir } from 'node:os';
 import { readExplainerJson, ExplainerValidationError } from '../load.js';
 import { CliError, cliErrorCodes } from '../../errors.js';
 import { projectRoot } from '../../product/project.js';
-import {
-  captureProductExplainerEvidence,
-  productExplainerScope,
-} from './evidence.js';
+import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
 import {
   productExplainerFiles as files,
   productExplainerManifestSchema,
@@ -16,15 +13,10 @@ import {
 } from './contract.js';
 
 export async function prepareProductExplainer(repo: string, inputPath: string) {
-  const parsed = productExplainerPlanSchema.safeParse(
-    await readExplainerJson(inputPath),
-  );
+  const parsed = productExplainerPlanSchema.safeParse(await readExplainerJson(inputPath));
   if (!parsed.success) throw new ExplainerValidationError(parsed.error.issues);
   const root = await projectRoot(repo);
-  const { sources, ...revision } = await captureProductExplainerEvidence(
-    root,
-    parsed.data,
-  );
+  const { sources, ...revision } = await captureProductExplainerEvidence(root, parsed.data);
   const snapshot = { ...revision, capturedAt: new Date().toISOString() };
   const manifest = {
     version: 1,

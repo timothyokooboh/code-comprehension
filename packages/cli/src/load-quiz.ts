@@ -26,5 +26,7 @@ export async function readQuizData(path: string): Promise<unknown> {
 export async function loadQuiz(path: string, repo?: string) {
   const result = quizSchema.safeParse(await readQuizData(path));
   if (!result.success) throw new QuizValidationError(result.error.issues);
-  return repo ? captureQuizEvidence(result.data, repo) : { ...result.data, codeEvidence: undefined };
+  return repo
+    ? captureQuizEvidence(result.data, repo)
+    : { ...result.data, codeEvidence: undefined };
 }

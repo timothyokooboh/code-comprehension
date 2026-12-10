@@ -6,15 +6,21 @@ const entry = fileURLToPath(new URL('../../packages/cli/dist/index.js', import.m
 
 export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = process.env) {
   const child = spawn(process.execPath, [entry, '--no-open', ...args], {
-    stdio: ['ignore', 'pipe', 'pipe'], env,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env,
   });
   const exited = once(child, 'exit');
   let output = '';
-  child.stderr.on('data', (chunk) => { output += chunk.toString(); });
+  child.stderr.on('data', (chunk) => {
+    output += chunk.toString();
+  });
 
   try {
     const url = await new Promise<string>((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error(`CLI startup timed out: ${output}`)), 5_000);
+      const timeout = setTimeout(
+        () => reject(new Error(`CLI startup timed out: ${output}`)),
+        5_000,
+      );
       child.once('error', reject);
       child.once('exit', () => {
         clearTimeout(timeout);
@@ -31,7 +37,9 @@ export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = pr
     });
     return {
       url,
-      get reviewSession() { return output.match(/Review session: (.+)/)?.[1]; },
+      get reviewSession() {
+        return output.match(/Review session: (.+)/)?.[1];
+      },
       async stop(signal: NodeJS.Signals = 'SIGTERM') {
         child.kill(signal);
         await exited;

@@ -18,6 +18,7 @@ opinions, jokes, or certainty to make the writing sound human. Leave clear prose
 alone. The aim is understanding, not passing an AI-text detector.
 
 For example, when supported by the implementation:
+
 - Draft: “The runtime facilitates the orchestration of assessment delivery.”
 - Edited: “The runtime checks the quiz data and opens it in your browser.”
 
@@ -41,6 +42,7 @@ to shorten a sentence. Add context only when the evidence supports it; flag unre
 claims for correction before launch. Schema validation cannot check these facts.
 
 For quizzes:
+
 - Preserve what the question tests and the exact set of correct answers. Re-evaluate
   every option after rewriting so no distractor becomes correct or ambiguous.
 - Keep distractors plausible for this codebase, with comparable specificity, length,
@@ -52,6 +54,7 @@ For quizzes:
   the verdict and evidence-supported gaps; do not soften an error into approval.
 
 For explainers:
+
 - Keep captions readable alongside their visual. Preserve technical diagram labels
   where simplifying them would change meaning.
 - Recheck scene reading time after editing. Adjust beat durations only as needed

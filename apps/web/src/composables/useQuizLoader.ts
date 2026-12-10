@@ -18,10 +18,11 @@ export function useQuizLoader() {
       const quiz = await requestQuiz(controller.signal);
       if (!controller.signal.aborted) state.value = { status: quizLoadStates.loaded, quiz };
     } catch (error) {
-      if (!controller.signal.aborted) state.value = {
-        status: quizLoadStates.failed,
-        errorCode: error instanceof QuizLoadError ? error.code : quizLoadErrorCodes.unavailable,
-      };
+      if (!controller.signal.aborted)
+        state.value = {
+          status: quizLoadStates.failed,
+          errorCode: error instanceof QuizLoadError ? error.code : quizLoadErrorCodes.unavailable,
+        };
     }
   }
 
