@@ -1,6 +1,6 @@
 {
   "name": "@inspiretim_24/code-comprehension",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "license": "MIT",
   "description": "Local runtime for code-grounded quizzes and visual explainers",
   "type": "module",
