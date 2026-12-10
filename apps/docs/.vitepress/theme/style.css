@@ -123,7 +123,7 @@
   }
 }
 
-/* The live walkthrough occupies the hero's media slot, after its copy on phones. */
+/* The launch video occupies the hero's media slot, after its copy on phones. */
 .VPHero.has-image .container {
   gap: 32px;
 }

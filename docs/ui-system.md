@@ -57,8 +57,7 @@ question-index layout and review-spinner geometry are domain visuals; their colo
 radii, shadows and motion settings use foundations. Code syntax/highlight colours
 and the explainer's deliberate palette have their own semantic tokens. Motion Canvas
 scene coordinates, line widths, timing dictated by learning content, and node layout
-stay with the renderer; typography and node radii come from tokens. Archived
-prototypes are outside the production migration.
+stay with the renderer; typography and node radii come from tokens.
 
 ## Distribution
 

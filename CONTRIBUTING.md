@@ -13,8 +13,8 @@ maintained codebase, so local hooks are a convenience rather than the merge gate
 - `pnpm docs:test` builds the docs and checks both interactive demos.
 
 Work on a feature branch and open a PR. The `Quality checks` workflow runs on PRs
-and pushes to `main`; it must pass before merging. Imported agent skills, archived
-prototypes, generated files, and build output are excluded from lint/format checks.
+and pushes to `main`; it must pass before merging. Imported agent skills, generated
+files, and build output are excluded from lint/format checks.
 After editing shared skill references, run `pnpm sync:skill-references`.
 
 Apply these standards in each implementation ticket and review; do not defer them
