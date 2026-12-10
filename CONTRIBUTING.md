@@ -55,10 +55,13 @@ to a cleanup ticket.
 
 ## Source layout
 
-Keep feature-owned code under `src/modules/<feature>/`. Place validation schemas
-and their inferred types in that module's `schemas.ts`; use focused submodules when
-a feature has distinct contracts. Components, composables, API clients, and storage
-belong beside the feature they serve. Keep cross-feature code under `src/shared/`.
+Keep feature-owned code under `src/modules/<feature>/`. Put validation schemas in
+`schemas.ts`, types (including schema-inferred types) in `types.ts`, and named
+constants in `constants.ts`. Use type-only schema imports for inferred types. Keep
+schema composition and refinement helpers beside the schemas. Put cross-module
+types and constants in `src/shared/types.ts` and `src/shared/constants.ts` when
+they have shared ownership. Use focused submodules for distinct contracts.
+Components, composables, API clients, and storage belong beside the feature they serve. Keep cross-feature code under `src/shared/`.
 App bootstrapping and package public entry points stay at the source root.
 
 Reuse shared package contracts rather than copying schemas into consuming apps.

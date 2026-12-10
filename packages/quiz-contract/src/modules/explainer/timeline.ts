@@ -1,4 +1,4 @@
-import type { Explainer, ExplainerScene } from './schemas.ts';
+import type { Explainer, ExplainerScene } from './types.ts';
 function sceneDuration(scene: ExplainerScene) {
   return scene.beats.reduce((total, beat) => total + beat.durationSeconds, 0);
 }

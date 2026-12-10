@@ -1,32 +1,32 @@
-import { captureExplainerEvidence } from './modules/code-evidence/capture.js';
 import {
-  prepareProductExplainer,
-  discardProductExplainer,
-} from './modules/explainer/product/session.js';
-import { loadProductExplainer } from './modules/explainer/product/load.js';
-import { closeRecovery } from './modules/written-review/recovery.js';
-import { requestReview } from './modules/written-review/client.js';
-import { resolve } from 'node:path';
-import { projectRoot } from './modules/product/project.js';
-import { readActiveAssessment, reviseAssessment } from './modules/assessment/client.js';
-import {
-  questionFormats,
-  type QuestionFormat,
   assessmentSourceKinds,
   changeSessionStatuses,
+  questionFormats,
+  type QuestionFormat,
 } from '@code-comprehension/quiz-contract';
-import { loadExplainer } from './modules/explainer/load.js';
-import { messages } from './shared/locales/en.js';
-import { launchExplainer, launch, launchAssessment } from './shared/launch.js';
-import { prepareChange, discardChange } from './modules/change/session.js';
-import { loadChangeExplainer } from './modules/change/explainer.js';
+import { resolve } from 'node:path';
+import { readActiveAssessment, reviseAssessment } from './modules/assessment/client.js';
 import { loadChangeAssessment } from './modules/change/assessment.js';
-import { CliError, cliErrorCodes } from './shared/errors.js';
-import { loadProductBank, saveProductBank, productAssessment } from './modules/product/bank.js';
-import { reconcileProductSetup, configureProduct } from './modules/product/config.js';
-import { retainProductBank } from './modules/product/review.js';
+import { loadChangeExplainer } from './modules/change/explainer.js';
+import { discardChange, prepareChange } from './modules/change/session.js';
+import { captureExplainerEvidence } from './modules/code-evidence/capture.js';
+import { loadExplainer } from './modules/explainer/load.js';
+import { loadProductExplainer } from './modules/explainer/product/load.js';
+import {
+  discardProductExplainer,
+  prepareProductExplainer,
+} from './modules/explainer/product/session.js';
+import { loadProductBank, productAssessment, saveProductBank } from './modules/product/bank.js';
 import { cacheStatuses, inspectProductCache } from './modules/product/cache.js';
-import { productStatuses } from './modules/product/schemas.js';
+import { configureProduct, reconcileProductSetup } from './modules/product/config.js';
+import { productStatuses } from './modules/product/constants.js';
+import { projectRoot } from './modules/product/project.js';
+import { retainProductBank } from './modules/product/review.js';
+import { requestReview } from './modules/written-review/client.js';
+import { closeRecovery } from './modules/written-review/recovery.js';
+import { CliError, cliErrorCodes } from './shared/errors.js';
+import { launch, launchAssessment, launchExplainer } from './shared/launch.js';
+import { messages } from './shared/locales/en.js';
 
 type CommandOptions = {
   prepareProductExplainer?: string;

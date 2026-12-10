@@ -1,9 +1,9 @@
-import { readFile, lstat, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { join, matchesGlob, relative, isAbsolute, sep } from 'node:path';
-import { projectGit } from './project.js';
-import type { ProductSourceScope } from './schemas.js';
+import { lstat, readFile, realpath } from 'node:fs/promises';
+import { isAbsolute, join, matchesGlob, relative, sep } from 'node:path';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { projectGit } from './project.js';
+import type { ProductSourceScope } from './types.js';
 
 const excludedDirectories = new Set([
   '.git',

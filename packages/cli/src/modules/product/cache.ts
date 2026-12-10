@@ -1,21 +1,17 @@
-import { isProductQuiz } from './validation.js';
 import {
   questionFormats,
   questionTypes,
   type QuestionFormat,
 } from '@code-comprehension/quiz-contract';
-import { createReviewToken } from './review-token.js';
 import { join } from 'node:path';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { reconcileProductSetup } from './config.js';
-import {
-  architectureFocus,
-  productScopeKinds,
-  bankIdentifier,
-  cachedBankSchema,
-} from './schemas.js';
+import { architectureFocus, productScopeKinds } from './constants.js';
 import { productPaths, readOptional } from './project.js';
+import { createReviewToken } from './review-token.js';
+import { bankIdentifier, cachedBankSchema } from './schemas.js';
 import { captureSources } from './sources.js';
+import { isProductQuiz } from './validation.js';
 
 export const cacheStatuses = {
   reviewRequired: 'review_required',

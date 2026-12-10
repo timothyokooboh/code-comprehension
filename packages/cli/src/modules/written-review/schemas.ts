@@ -1,10 +1,10 @@
-import { z } from 'zod';
 import {
   activeAssessmentSchema,
-  reviewSubmissionSchema,
   reviewFeedbackSchema,
+  reviewSubmissionSchema,
   runtimeLoopbackHost,
 } from '@code-comprehension/quiz-contract';
+import { z } from 'zod';
 export const recoveryDirectoryIdSchema = z.uuid();
 export const recoverySchema = z.strictObject({
   attemptId: z.uuid().optional(),
@@ -35,4 +35,3 @@ export const recoverySchema = z.strictObject({
   feedback: reviewFeedbackSchema.nullable(),
   failed: z.boolean().default(false),
 });
-export type RecoveryData = z.infer<typeof recoverySchema>;

@@ -1,17 +1,17 @@
-import { isProductQuiz } from './validation.js';
-import { captureQuizEvidence } from '../code-evidence/capture.js';
 import { questionFormats, type ProductSelectionOptions } from '@code-comprehension/quiz-contract';
-import { formatProductAssessment } from './format.js';
 import { join } from 'node:path';
-import { composeProductBanks } from './composition.js';
-import { QuizValidationError, readQuizData } from '../../shared/load-quiz.js';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
-import { bankSchema, cacheFormatVersion } from './schemas.js';
-import { configuredProject, inspectProductCache, cacheStatuses } from './cache.js';
-import { captureSources } from './sources.js';
-import { productStatuses } from './schemas.js';
-import { ensureProductDirectory, productPaths, writeAtomic } from './project.js';
+import { QuizValidationError, readQuizData } from '../../shared/load-quiz.js';
+import { captureQuizEvidence } from '../code-evidence/capture.js';
+import { cacheStatuses, configuredProject, inspectProductCache } from './cache.js';
+import { composeProductBanks } from './composition.js';
+import { cacheFormatVersion, productStatuses } from './constants.js';
+import { formatProductAssessment } from './format.js';
 import { inspectTracking } from './ignore.js';
+import { ensureProductDirectory, productPaths, writeAtomic } from './project.js';
+import { bankSchema } from './schemas.js';
+import { captureSources } from './sources.js';
+import { isProductQuiz } from './validation.js';
 
 export async function loadProductBank(path: string) {
   const result = bankSchema.safeParse(await readQuizData(path));

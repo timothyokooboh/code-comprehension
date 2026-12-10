@@ -1,22 +1,14 @@
 import { z } from 'zod';
-import type { SourceReference } from '../../code-evidence/schemas.ts';
-
-export const sceneKinds = { code: 'code', repair: 'repair', sampling: 'sampling' } as const;
-export const repairStates = { before: 'before', after: 'after' } as const;
-export const sceneVisualIssue = 'explainer_visual';
-export const sceneVisualLimits = {
-  codeLines: 6,
-  codeCharacters: 160,
-  items: 12,
-  selected: 4,
-} as const;
+import type { SourceReference } from '../../code-evidence/types.ts';
+import { repairStates, sceneKinds, sceneVisualLimits } from './constants.ts';
+import type { BeatVisual, SceneVisual } from './types.ts';
 const label = z.string().trim().min(1).max(60);
 const identifier = z
   .string()
   .min(1)
   .max(64)
   .regex(/^[a-zA-Z0-9_-]+$/);
-const codeLines = z
+export const codeLines = z
   .array(z.string().max(sceneVisualLimits.codeCharacters))
   .min(1)
   .max(sceneVisualLimits.codeLines);
@@ -58,10 +50,6 @@ export const beatVisualSchema = z.discriminatedUnion('kind', [
     annotation: label,
   }),
 ]);
-export type SceneVisual = z.infer<typeof sceneVisualSchema>;
-export type BeatVisual = z.infer<typeof beatVisualSchema>;
-
-/** Return the invalid field relative to a scene, so CLI feedback stays actionable. */
 export function visualIssues(scene: {
   visual?: SceneVisual;
   nodes: unknown[];

@@ -1,4 +1,5 @@
-import { questionTypes, type Question } from './schemas.ts';
+import { questionTypes } from './constants.ts';
+import { type Question } from './types.ts';
 
 function fullCoverage(
   questions: readonly Question[],

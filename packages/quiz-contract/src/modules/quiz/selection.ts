@@ -1,5 +1,6 @@
+import { assessmentTypes, questionTypes } from './constants.ts';
 import { reserveMixedCoverage } from './selection-coverage.ts';
-import { assessmentTypes, questionTypes, type Quiz, type Question } from './schemas.ts';
+import { type Question, type Quiz } from './types.ts';
 
 export const defaultProductQuestionCount = 10;
 

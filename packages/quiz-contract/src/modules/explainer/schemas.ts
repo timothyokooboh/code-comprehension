@@ -1,37 +1,12 @@
-import {
-  sceneVisualSchema,
-  beatVisualSchema,
-  visualIssues,
-  sceneVisualIssue,
-} from './visuals/schemas.ts';
 import { z } from 'zod';
-import { sourceReferenceSchema, evidenceListSchema } from '../code-evidence/schemas.ts';
-import { assessmentTypes } from '../quiz/schemas.ts';
 import { changeComparisonSchema } from '../change/schemas.ts';
-
-export const explainerPath = '/api/explainer';
-export const explainerRoute = '/explainer';
-export const explainerLimits = {
-  durationSeconds: 180,
-  companionWords: 500,
-  inputBytes: 256 * 1024,
-  scenes: 24,
-  beats: 3,
-  nodes: 4,
-  edges: 6,
-} as const;
-export const explainerIssueCodes = {
-  visual: sceneVisualIssue,
-  duration: 'explainer_duration',
-  words: 'explainer_words',
-  reference: 'explainer_reference',
-  demo: 'explainer_demo',
-  flow: 'explainer_flow',
-  comparison: 'explainer_comparison',
-} as const;
+import { evidenceListSchema, sourceReferenceSchema } from '../code-evidence/schemas.ts';
+import { assessmentTypes } from '../quiz/constants.ts';
+import { explainerIssueCodes, explainerLimits } from './constants.ts';
+import { beatVisualSchema, sceneVisualSchema, visualIssues } from './visuals/schemas.ts';
 const text = z.string().trim().min(1);
 const identifier = text.max(64).regex(/^[a-zA-Z0-9_-]+$/);
-const reference = sourceReferenceSchema.refine(
+export const reference = sourceReferenceSchema.refine(
   (value) =>
     value.path.length <= 512 &&
     /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/.test(value.path),
@@ -71,7 +46,6 @@ const sceneSchema = z.strictObject({
 function sceneDuration(scene: z.infer<typeof sceneSchema>) {
   return scene.beats.reduce((total, beat) => total + beat.durationSeconds, 0);
 }
-
 export const explainerSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
@@ -152,5 +126,3 @@ export const explainerSchema = z
       });
     });
   });
-export type Explainer = z.infer<typeof explainerSchema>;
-export type ExplainerScene = Explainer['scenes'][number];
