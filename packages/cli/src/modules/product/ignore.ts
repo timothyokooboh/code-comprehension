@@ -1,20 +1,18 @@
 import { lstat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { messages } from '../../shared/locales/en.js';
-import { bankTracking } from './constants.js';
-import { productPaths, projectGit, readOptional, writeAtomic } from './project.js';
+import {
+  bankTracking,
+  managedPattern,
+  managedRule,
+  productPaths,
+  trackingConflicts,
+} from './constants.js';
+import { projectGit, readOptional, writeAtomic } from './project.js';
 import type { ConflictCode, TrackingConflict } from './types.js';
 import { type ProductConfig } from './types.js';
-
-const managedRule = `\n# code-comprehension managed cache\n/${productPaths.cache}/\n# end code-comprehension managed cache\n`;
-const escapedRule = managedRule.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const managedPattern = new RegExp(escapedRule.replace(/\n/g, '\\r?\\n'), 'g');
-export const trackingConflicts = {
-  configIgnored: 'config_ignored',
-  cacheIgnored: 'cache_ignored',
-  cacheTracked: 'cache_tracked',
-} as const;
 
 export async function reconcileIgnore(root: string, config: ProductConfig) {
   const path = join(root, '.gitignore');

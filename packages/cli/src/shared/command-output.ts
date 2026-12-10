@@ -1,17 +1,12 @@
-import { ReviewError } from '../modules/written-review/state.js';
 import { reviewErrors } from '@code-comprehension/quiz-contract';
 import { CommanderError, type Command, type Help } from 'commander';
-import { CliError, cliErrorCodes } from './errors.js';
-import { messages } from './locales/en.js';
 import { ExplainerValidationError } from '../modules/explainer/load.js';
+import { ReviewError } from '../modules/written-review/state.js';
+import { cliErrorCodes, commanderErrorCodes, maximumPort } from './constants.js';
+import { CliError } from './errors.js';
 import { QuizValidationError } from './load-quiz.js';
+import { messages } from './locales/en.js';
 import { formatQuizIssues } from './quiz-diagnostics.js';
-import { maximumPort } from './options.js';
-
-const commanderErrorCodes = {
-  invalidArgument: 'commander.invalidArgument',
-  missingOptionArgument: 'commander.optionMissingArgument',
-} as const;
 
 export function formatHelp(command: Command, helper: Help) {
   const options = helper

@@ -1,6 +1,5 @@
-import type { quizLoadErrorCodes } from './api/quiz-errors.ts';
 import type { Quiz } from '@code-comprehension/quiz-contract';
-import type { quizLoadStates } from './composables/useQuizLoader.ts';
+import type { quizLoadErrorCodes, quizLoadStates } from './constants.ts';
 
 export type QuizLoadErrorCode = (typeof quizLoadErrorCodes)[keyof typeof quizLoadErrorCodes];
 

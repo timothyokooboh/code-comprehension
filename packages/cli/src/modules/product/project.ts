@@ -1,17 +1,13 @@
 import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { readFile, mkdir, writeFile, rename, rm, lstat } from 'node:fs/promises';
-import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
+import { gitTimeoutMs, productPaths } from './constants.js';
 
 const execute = promisify(execFile);
-const gitTimeoutMs = 15_000;
-export const productPaths = {
-  directory: '.comprehension',
-  config: '.comprehension/config.json',
-  cache: '.comprehension/cache',
-} as const;
 
 export async function projectGit(repo: string, args: string[], allowedExitCode?: number) {
   try {

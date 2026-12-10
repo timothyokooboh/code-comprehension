@@ -4,29 +4,21 @@ import {
   type QuestionFormat,
 } from '@code-comprehension/quiz-contract';
 import { join } from 'node:path';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { reconcileProductSetup } from './config.js';
-import { architectureFocus, productScopeKinds } from './constants.js';
-import { productPaths, readOptional } from './project.js';
+import {
+  architectureFocus,
+  cacheReasons,
+  cacheStatuses,
+  productPaths,
+  productScopeKinds,
+} from './constants.js';
+import { readOptional } from './project.js';
 import { createReviewToken } from './review-token.js';
 import { bankIdentifier, cachedBankSchema } from './schemas.js';
 import { captureSources } from './sources.js';
 import { isProductQuiz } from './validation.js';
-
-export const cacheStatuses = {
-  reviewRequired: 'review_required',
-  reusable: 'reusable',
-  generationRequired: 'generation_required',
-} as const;
-export const cacheReasons = {
-  architecture: 'architecture_focus',
-  format: 'question_format',
-  missing: 'missing',
-  incompatible: 'incompatible',
-  changed: 'changed',
-  refresh: 'refresh',
-  unavailable: 'sources_unavailable',
-} as const;
 
 export async function configuredProject(repo: string) {
   const status = await reconcileProductSetup(repo);

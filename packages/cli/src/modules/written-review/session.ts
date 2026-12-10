@@ -5,12 +5,13 @@ import {
   type Quiz,
 } from '@code-comprehension/quiz-contract';
 import { randomUUID } from 'node:crypto';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { loadRevision } from '../assessment/source.js';
 import { createAssessmentState } from '../assessment/state.js';
 import { openRecovery } from './recovery.js';
-import type { RecoveryData } from './types.js';
 import { createWrittenReview } from './state.js';
+import type { RecoveryData } from './types.js';
 import { type SavedReview } from './types.js';
 
 /** Owns the atomic boundary between assessment identity, accepted work, and recovery. */

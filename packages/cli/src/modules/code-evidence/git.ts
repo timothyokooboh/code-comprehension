@@ -1,9 +1,8 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { gitOutputBytes, gitTimeoutMs, maximumReachabilityChecks } from './constants.js';
 const execute = promisify(execFile);
-const gitTimeoutMs = 2000;
-const maximumReachabilityChecks = 32;
-const gitOutputBytes = 4 * 1024 * 1024;
+
 export async function git(repo: string, args: string[]) {
   const result = await execute('git', ['-C', repo, ...args], {
     timeout: gitTimeoutMs,

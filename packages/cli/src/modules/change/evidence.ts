@@ -1,6 +1,7 @@
-import { readSession } from './session.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { captureComparison } from './comparison.js';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { readSession } from './session.js';
 
 export async function readCurrentChangeEvidence(directory: string) {
   const session = await readSession(directory);

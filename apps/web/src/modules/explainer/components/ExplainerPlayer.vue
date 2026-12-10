@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { seekStepSeconds } from '../constants.ts';
+
 import { BaseButton, BaseSelect, BaseSlider } from '@code-comprehension/ui-lib';
-import { explainerStates } from '../state';
+import { explainerStates } from '../constants.ts';
 import { computed, ref } from 'vue';
 import {
   explainerChapters,
@@ -26,7 +28,7 @@ const chapterOptions = chapters.map((chapter) => ({
   value: chapter.scene.id,
   label: chapter.scene.title,
 }));
-const seekStepSeconds = 0.1;
+
 function seekChapter(id: string) {
   const chapter = chapters.find((chapter) => chapter.scene.id === id);
   if (chapter) seek(chapter.start);

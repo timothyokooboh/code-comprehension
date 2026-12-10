@@ -1,6 +1,7 @@
-import { inject, provide, computed, type ComputedRef, type InjectionKey } from 'vue';
 import type { CodeEvidence } from '@code-comprehension/quiz-contract';
-const evidenceContext: InjectionKey<ComputedRef<readonly CodeEvidence[]>> = Symbol('code-evidence');
+import { computed, inject, provide } from 'vue';
+import { evidenceContext } from './constants.ts';
+
 export function provideCodeEvidence(getEvidence: () => readonly CodeEvidence[] | undefined) {
   provide(
     evidenceContext,

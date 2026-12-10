@@ -1,9 +1,7 @@
+import { projectRoot, output } from './constants.ts';
 import { build } from 'esbuild';
 import { chmod, cp, rm } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 
-const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const output = new URL('../packages/cli/dist/', import.meta.url);
 await rm(output, { recursive: true, force: true });
 await build({
   absWorkingDir: projectRoot,

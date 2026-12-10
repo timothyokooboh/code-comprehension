@@ -2,14 +2,19 @@ import type { Quiz } from '@code-comprehension/quiz-contract';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { z } from 'zod';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { readQuizData } from '../../shared/load-quiz.js';
-import { cacheReasons, cacheStatuses, configuredProject, inspectProductCache } from './cache.js';
-import { architectureFocus } from './constants.js';
-import { productPaths, writeAtomic } from './project.js';
+import { configuredProject, inspectProductCache } from './cache.js';
+import {
+  architectureFocus,
+  cacheReasons,
+  cacheStatuses,
+  productPaths,
+  reviewStatuses,
+} from './constants.js';
+import { writeAtomic } from './project.js';
 import { reviewSchema } from './schemas.js';
-
-export const reviewStatuses = { retained: 'retained' } as const;
 
 function correctReferences(quiz: Quiz, updates: z.infer<typeof reviewSchema>['references']) {
   const questions = structuredClone(quiz.questions);

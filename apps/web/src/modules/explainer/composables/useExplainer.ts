@@ -1,7 +1,7 @@
 import { type Explainer } from '@code-comprehension/quiz-contract';
 import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import { requestExplainer } from '../api/explainer';
-import { explainerStates } from '../state';
+import { explainerStates } from '../constants.ts';
 import { type ExplainerState } from '../types.ts';
 export function useExplainer() {
   const data = shallowRef<Explainer>();

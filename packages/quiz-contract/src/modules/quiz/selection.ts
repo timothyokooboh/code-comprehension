@@ -2,8 +2,6 @@ import { assessmentTypes, questionTypes } from './constants.ts';
 import { reserveMixedCoverage } from './selection-coverage.ts';
 import { type Question, type Quiz } from './types.ts';
 
-export const defaultProductQuestionCount = 10;
-
 function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index--) {

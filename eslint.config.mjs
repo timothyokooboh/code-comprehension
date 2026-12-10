@@ -4,6 +4,44 @@ import vue from 'eslint-plugin-vue';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
+function isFixedValue(node) {
+  if (!node) return false;
+  if (node.type === 'TSAsExpression' || node.type === 'TSSatisfiesExpression')
+    return isFixedValue(node.expression);
+  if (node.type === 'Literal') return true;
+  if (node.type === 'UnaryExpression') return isFixedValue(node.argument);
+  if (node.type === 'BinaryExpression') return isFixedValue(node.left) && isFixedValue(node.right);
+  if (node.type === 'ArrayExpression')
+    return node.elements.length > 0 && node.elements.every(isFixedValue);
+  if (node.type === 'ObjectExpression')
+    return (
+      node.properties.length > 0 &&
+      node.properties.every(
+        (property) =>
+          property.type === 'Property' && !property.computed && isFixedValue(property.value),
+      )
+    );
+  return false;
+}
+
+const constantOwnershipRule = {
+  meta: {
+    type: 'suggestion',
+    schema: [],
+    messages: {
+      misplaced: 'Move fixed values to the owning module constants.ts or shared/constants.ts.',
+    },
+  },
+  create(context) {
+    return {
+      VariableDeclarator(node) {
+        if (node.parent.kind === 'const' && isFixedValue(node.init))
+          context.report({ node, messageId: 'misplaced' });
+      },
+    };
+  },
+};
+
 export default [
   {
     ignores: [
@@ -60,6 +98,12 @@ export default [
         },
       ],
     },
+  },
+  {
+    files: ['apps/*/src/**/*.{ts,vue}', 'packages/*/src/**/*.{ts,vue}'],
+    ignores: ['**/constants.ts', '**/schemas.ts', '**/locales/**'],
+    plugins: { layout: { rules: { 'constant-ownership': constantOwnershipRule } } },
+    rules: { 'layout/constant-ownership': 'error' },
   },
   prettier,
 ];

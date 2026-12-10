@@ -1,4 +1,4 @@
-export const diagramErrorCodes = { renderFailed: 'diagram_render_failed' } as const;
+import { diagramErrorCodes } from '../constants.ts';
 
 export class DiagramError extends Error {
   readonly code = diagramErrorCodes.renderFailed;

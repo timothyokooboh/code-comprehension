@@ -4,7 +4,8 @@ import {
   type Question,
   type Quiz,
 } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import { messages } from '../../shared/locales/en.js';
 import { productScopeKinds } from './constants.js';
 import type { AssessmentBank } from './types.js';

@@ -3,9 +3,8 @@ import {
   runtimeStatusPath,
   type RuntimeStatus,
 } from '@code-comprehension/quiz-contract';
-import { RuntimeConnectionError, runtimeErrorCodes } from './runtime-errors';
-
-const connectionTimeoutMs = 5_000;
+import { connectionTimeoutMs, runtimeErrorCodes } from '../constants.ts';
+import { RuntimeConnectionError } from './runtime-errors';
 
 async function fetchRuntime(signal: AbortSignal) {
   let response: Response;

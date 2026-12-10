@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useDiagram, diagramStates } from '../composables/useDiagram';
+import { useDiagram } from '../composables/useDiagram';
+import { diagramStates } from '../constants.ts';
 import DiagramViewer from './DiagramViewer.vue';
 import { messages } from '../locales/en';
 

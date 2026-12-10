@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useQuizLoader, quizLoadStates } from '../composables/useQuizLoader';
+import { useQuizLoader } from '../composables/useQuizLoader';
+import { quizLoadStates } from '../constants.ts';
 import { messages } from '../../../shared/locales/en';
 import QuizForm from './QuizForm.vue';
 import AssessmentEmptyState from '../../../shared/components/AssessmentEmptyState.vue';

@@ -1,8 +1,10 @@
-const sampleCount = 64;
-const waveformSize = 48;
-const sampleIntervalMs = 60;
-const unsignedSampleMidpoint = 128;
-const displayGain = 4;
+import {
+  displayGain,
+  sampleCount,
+  sampleIntervalMs,
+  unsignedSampleMidpoint,
+  waveformSize,
+} from './constants.ts';
 
 export function createAudioMeter(stream: MediaStream, update: (levels: number[]) => void) {
   const context = new AudioContext();

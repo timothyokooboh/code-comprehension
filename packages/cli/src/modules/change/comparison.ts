@@ -1,12 +1,13 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { createHash } from 'node:crypto';
+import { remotePrefix } from './constants.js';
 import type { ChangeComparison } from '@code-comprehension/quiz-contract';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { promisify } from 'node:util';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
+import { gitTimeoutMs, maximumDiffBytes } from './constants.js';
 
 const execute = promisify(execFile);
-const gitTimeoutMs = 15_000;
-const maximumDiffBytes = 16 * 1024 * 1024;
 
 async function git(repo: string, args: string[], allowedExitCode?: number) {
   try {
@@ -44,7 +45,6 @@ async function isTargetBranch(repo: string, target: string) {
   ).trim();
   if (!branchRef) return false;
   if (targetRef.startsWith('refs/heads/')) return targetRef === branchRef;
-  const remotePrefix = 'refs/remotes/';
   if (!targetRef.startsWith(remotePrefix)) return false;
   const remotePath = targetRef.slice(remotePrefix.length);
   const remotes = (await git(repo, ['remote'])).trim().split('\n').filter(Boolean);

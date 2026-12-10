@@ -1,14 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-import { CliError, cliErrorCodes } from './errors.js';
-
-const contentTypes: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
-};
+import { cliErrorCodes, contentTypes } from './constants.js';
+import { CliError } from './errors.js';
 
 export async function loadAssets(directory: string) {
   const assets = new Map<string, { body: Buffer; contentType: string }>();

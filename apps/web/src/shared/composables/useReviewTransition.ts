@@ -1,7 +1,6 @@
 import { interruptViewTransition, startViewTransition } from '@code-comprehension/ui-lib';
 import { nextTick, onScopeDispose } from 'vue';
-
-const reviewLayoutQuery = '(min-width: 1280px) and (prefers-reduced-motion: no-preference)';
+import { reviewLayoutQuery } from '../constants.ts';
 
 export function useReviewTransition() {
   let active: ViewTransition | undefined;

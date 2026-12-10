@@ -1,3 +1,4 @@
+import { loadingTimeoutMs, presentation } from './constants.ts';
 import type { Explainer } from '@code-comprehension/quiz-contract';
 import {
   bootstrap,
@@ -10,7 +11,7 @@ import {
   type FullSceneDescription,
   type LogPayload,
 } from '@motion-canvas/core';
-import { createWalkthrough, presentation } from './scene';
+import { createWalkthrough } from './scene';
 import { readExplainerTheme } from './theme';
 import type { PlayerEvents } from './types.ts';
 
@@ -46,7 +47,6 @@ export function mountPlayer(container: HTMLElement, data: Explainer, events: Pla
   );
   let disposed = false;
   let failed = false;
-  const loadingTimeoutMs = 15_000;
   const timer = window.setTimeout(fail, loadingTimeoutMs);
   function fail() {
     if (!disposed && !failed) {

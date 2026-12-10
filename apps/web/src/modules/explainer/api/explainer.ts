@@ -1,8 +1,6 @@
 import { explainerPath, explainerSchema } from '@code-comprehension/quiz-contract';
-export const explainerErrors = {
-  unavailable: 'explainer_unavailable',
-  invalid: 'explainer_invalid',
-} as const;
+import { explainerErrors, requestTimeoutMs } from '../constants.ts';
+
 export class ExplainerRequestError extends Error {
   constructor(
     readonly code: (typeof explainerErrors)[keyof typeof explainerErrors],
@@ -11,7 +9,7 @@ export class ExplainerRequestError extends Error {
     super(code, options);
   }
 }
-const requestTimeoutMs = 5_000;
+
 export async function requestExplainer(signal: AbortSignal) {
   let response: Response;
   try {

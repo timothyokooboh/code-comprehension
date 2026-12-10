@@ -1,20 +1,12 @@
 import { createHash } from 'node:crypto';
 import { lstat, readFile, realpath } from 'node:fs/promises';
 import { isAbsolute, join, matchesGlob, relative, sep } from 'node:path';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
+import { excludedDirectories } from './constants.js';
 import { projectGit } from './project.js';
 import type { ProductSourceScope } from './types.js';
 
-const excludedDirectories = new Set([
-  '.git',
-  '.comprehension',
-  'node_modules',
-  'dist',
-  'build',
-  'coverage',
-  '.next',
-  '.nuxt',
-]);
 const isExcluded = (path: string) => path.split('/').some((part) => excludedDirectories.has(part));
 const normalise = (path: string) => path.replace(/^\.\//, '').replace(/\/$/, '');
 

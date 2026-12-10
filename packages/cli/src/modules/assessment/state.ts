@@ -9,7 +9,8 @@ import {
 } from '@code-comprehension/quiz-contract';
 import { randomUUID } from 'node:crypto';
 import type { z } from 'zod';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
 import type { AssessmentLifecycle, RevisionLoader } from './types.js';
 
 export function createAssessmentState(

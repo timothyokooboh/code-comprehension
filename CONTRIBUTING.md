@@ -57,7 +57,10 @@ to a cleanup ticket.
 
 Keep feature-owned code under `src/modules/<feature>/`. Put validation schemas in
 `schemas.ts`, types (including schema-inferred types) in `types.ts`, and named
-constants in `constants.ts`. Use type-only schema imports for inferred types. Keep
+constants in `constants.ts`. This includes settings, limits, identifiers, lookup
+tables, injection keys, and fixed paths, even when only one file uses them.
+Runtime state, function results, and function implementations stay with their
+behavior; message catalogs and schema definitions keep their dedicated files. Use type-only schema imports for inferred types. Keep
 schema composition and refinement helpers beside the schemas. Put cross-module
 types and constants in `src/shared/types.ts` and `src/shared/constants.ts` when
 they have shared ownership. Keep `schemas.ts`, `types.ts`, and `constants.ts` at the module
@@ -65,7 +68,7 @@ root, with at most one of each per module. Subdirectories import from those file
 instead of defining their own. Create only the files the module needs. Declare and export all named types and
 interfaces from `types.ts`, including types used by a single implementation file.
 Implementation files import those types directly; package entry points may
-re-export them. Keep UI library components, CSS, and `types.ts` directly in
+re-export them. Keep UI library components, CSS, `types.ts`, and `constants.ts` directly in
 `packages/ui-lib/src/`, without a redundant `shared/` directory.
 Components, composables, API clients, and storage belong beside the feature they serve. Keep cross-feature code under `src/shared/`.
 App bootstrapping and package public entry points stay at the source root.

@@ -16,14 +16,15 @@ import {
   prepareProductExplainer,
 } from './modules/explainer/product/session.js';
 import { loadProductBank, productAssessment, saveProductBank } from './modules/product/bank.js';
-import { cacheStatuses, inspectProductCache } from './modules/product/cache.js';
+import { inspectProductCache } from './modules/product/cache.js';
 import { configureProduct, reconcileProductSetup } from './modules/product/config.js';
-import { productStatuses } from './modules/product/constants.js';
+import { cacheStatuses, productStatuses } from './modules/product/constants.js';
 import { projectRoot } from './modules/product/project.js';
 import { retainProductBank } from './modules/product/review.js';
 import { requestReview } from './modules/written-review/client.js';
 import { closeRecovery } from './modules/written-review/recovery.js';
-import { CliError, cliErrorCodes } from './shared/errors.js';
+import { cliErrorCodes } from './shared/constants.js';
+import { CliError } from './shared/errors.js';
 import { launch, launchAssessment, launchExplainer } from './shared/launch.js';
 import { messages } from './shared/locales/en.js';
 import type { CommandOptions } from './shared/types.js';

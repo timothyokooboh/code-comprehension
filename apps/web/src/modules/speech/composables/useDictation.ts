@@ -1,15 +1,9 @@
 import { computed, onScopeDispose, ref } from 'vue';
 import { createAudioMeter } from '../audio-meter';
-import {
-  recognitionConstructor,
-  recognitionError,
-  speechErrors,
-  speechStates,
-} from '../recognition';
+import { finishTimeoutMs, speechErrors, speechStates, startupTimeoutMs } from '../constants.ts';
+import { recognitionConstructor, recognitionError } from '../recognition';
 import { type Recognition, type SpeechError, type SpeechState } from '../types.ts';
 
-const finishTimeoutMs = 5_000;
-const startupTimeoutMs = 15_000;
 let cancelActive: (() => void) | undefined;
 
 export function useDictation(commit: (text: string) => void) {

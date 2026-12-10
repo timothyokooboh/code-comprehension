@@ -1,14 +1,9 @@
 import { join } from 'node:path';
-import { CliError, cliErrorCodes } from '../../shared/errors.js';
-import { productStatuses } from './constants.js';
+import { cliErrorCodes } from '../../shared/constants.js';
+import { CliError } from '../../shared/errors.js';
+import { productPaths, productStatuses } from './constants.js';
 import { inspectTracking, reconcileIgnore } from './ignore.js';
-import {
-  ensureProductDirectory,
-  productPaths,
-  projectRoot,
-  readOptional,
-  writeAtomic,
-} from './project.js';
+import { ensureProductDirectory, projectRoot, readOptional, writeAtomic } from './project.js';
 import { configSchema } from './schemas.js';
 import { type ProductConfig } from './types.js';
 
