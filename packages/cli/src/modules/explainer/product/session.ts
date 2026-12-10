@@ -6,7 +6,7 @@ import { projectRoot } from '../../product/project.js';
 import { ExplainerValidationError, readExplainerJson } from '../load.js';
 import { productExplainerFiles as files, productExplainerStatuses } from './constants.js';
 import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
-import { productExplainerManifestSchema, productExplainerPlanSchema } from './schemas.js';
+import { productExplainerManifestSchema, productExplainerPlanSchema } from '../schemas.js';
 
 export async function prepareProductExplainer(repo: string, inputPath: string) {
   const parsed = productExplainerPlanSchema.safeParse(await readExplainerJson(inputPath));

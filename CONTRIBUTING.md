@@ -60,7 +60,8 @@ Keep feature-owned code under `src/modules/<feature>/`. Put validation schemas i
 constants in `constants.ts`. Use type-only schema imports for inferred types. Keep
 schema composition and refinement helpers beside the schemas. Put cross-module
 types and constants in `src/shared/types.ts` and `src/shared/constants.ts` when
-they have shared ownership. Use focused submodules for distinct contracts.
+they have shared ownership. Each module has one `schemas.ts` at its top level;
+subdirectories reuse that file instead of defining additional schema files.
 Components, composables, API clients, and storage belong beside the feature they serve. Keep cross-feature code under `src/shared/`.
 App bootstrapping and package public entry points stay at the source root.
 
