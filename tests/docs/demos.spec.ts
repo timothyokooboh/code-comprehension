@@ -1,5 +1,25 @@
 import { test, expect } from '@playwright/test';
 
+test('mobile playback keeps controls compact and accessible', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  const demo = page.frameLocator('iframe');
+  const play = demo.getByRole('button', { name: 'Play', exact: true });
+  await expect(play).toBeEnabled();
+  await expect(play.locator('span')).toBeHidden();
+  const controls = await demo.locator('.controls').boundingBox();
+  const frame = await demo.locator('.frame').boundingBox();
+  const chapters = await demo.locator('.chapters').boundingBox();
+  expect(frame!.height).toBeGreaterThan(controls!.height + chapters!.height);
+  expect((await play.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+  await play.click();
+  await demo.getByRole('button', { name: 'Pause', exact: true }).click();
+  await demo.getByRole('button', { name: 'Replay', exact: true }).click();
+  await expect(demo.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await demo.getByRole('combobox').click();
+  await expect(demo.getByRole('option').first()).toBeVisible();
+});
+
 test('the explainer plays, pauses and exposes chapter navigation', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
