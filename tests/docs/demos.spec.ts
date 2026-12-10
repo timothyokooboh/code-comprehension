@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('mobile playback keeps controls compact and accessible', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
+  await page.goto('/skills/product-explainer');
   const demo = page.frameLocator('iframe');
   const play = demo.getByRole('button', { name: 'Play', exact: true });
   await expect(play).toBeEnabled();
@@ -23,7 +23,7 @@ test('mobile playback keeps controls compact and accessible', async ({ page }) =
 test('the explainer plays, pauses and exposes chapter navigation', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/skills/product-explainer');
   const demo = page.frameLocator('iframe');
   const play = demo.getByRole('button', { name: 'Play', exact: true });
   await expect(play).toBeEnabled();
@@ -69,3 +69,33 @@ test('the static quiz scores answers, opens evidence and retakes without an API'
   expect(apiRequests).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+for (const width of [1440, 390]) {
+  test(`homepage launch video plays and seeks at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/');
+    const video = page.locator('video');
+    await expect(video).toHaveAttribute('controls', '');
+    await expect(video).toHaveAttribute('playsinline', '');
+    await expect(video).toHaveAttribute('poster', /code-comprehension-intro\.png$/);
+    await expect
+      .poll(() => video.evaluate((el: HTMLVideoElement) => el.duration))
+      .toBeGreaterThan(47);
+    expect(await video.evaluate((el: HTMLVideoElement) => el.duration)).toBeLessThanOrEqual(50);
+    await video.evaluate((el: HTMLVideoElement) => el.play());
+    await expect
+      .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
+      .toBeGreaterThan(0);
+    await video.evaluate((el: HTMLVideoElement) => {
+      el.pause();
+      el.currentTime = 8;
+    });
+    await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.seeking)).toBe(false);
+    expect(await video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeCloseTo(8, 1);
+    await page.getByText('Read the video transcript', { exact: true }).click();
+    await expect(page.getByText(/Your agent wrote it. Now make it yours./)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  });
+}
