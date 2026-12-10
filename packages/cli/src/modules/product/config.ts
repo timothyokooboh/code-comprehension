@@ -1,5 +1,7 @@
 import { join } from 'node:path';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { productStatuses } from './constants.js';
+import { inspectTracking, reconcileIgnore } from './ignore.js';
 import {
   ensureProductDirectory,
   productPaths,
@@ -7,8 +9,8 @@ import {
   readOptional,
   writeAtomic,
 } from './project.js';
-import { inspectTracking, reconcileIgnore } from './ignore.js';
-import { configSchema, productStatuses, type ProductConfig } from './schemas.js';
+import { configSchema } from './schemas.js';
+import { type ProductConfig } from './types.js';
 
 export async function readConfig(root: string): Promise<ProductConfig | undefined> {
   const content = await readOptional(join(root, productPaths.config));

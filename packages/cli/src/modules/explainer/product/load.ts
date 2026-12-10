@@ -1,10 +1,10 @@
-import { captureExplainerEvidence } from '../../code-evidence/capture.js';
 import { assessmentTypes, type QuizValidationIssue } from '@code-comprehension/quiz-contract';
-import { loadExplainer, ExplainerValidationError } from '../load.js';
-import { readProductExplainerSession } from './session.js';
-import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
-import { productExplainerIssues } from './schemas.js';
 import { CliError, cliErrorCodes } from '../../../shared/errors.js';
+import { captureExplainerEvidence } from '../../code-evidence/capture.js';
+import { ExplainerValidationError, loadExplainer } from '../load.js';
+import { productExplainerIssues } from './constants.js';
+import { captureProductExplainerEvidence, productExplainerScope } from './evidence.js';
+import { readProductExplainerSession } from './session.js';
 
 export async function loadProductExplainer(path: string) {
   const { manifest, explainerPath } = await readProductExplainerSession(path);

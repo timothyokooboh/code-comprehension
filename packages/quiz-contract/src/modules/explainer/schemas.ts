@@ -1,37 +1,134 @@
-import {
-  sceneVisualSchema,
-  beatVisualSchema,
-  visualIssues,
-  sceneVisualIssue,
-} from './visuals/schemas.ts';
 import { z } from 'zod';
-import { sourceReferenceSchema, evidenceListSchema } from '../code-evidence/schemas.ts';
-import { assessmentTypes } from '../quiz/schemas.ts';
 import { changeComparisonSchema } from '../change/schemas.ts';
+import { evidenceListSchema, sourceReferenceSchema } from '../code-evidence/schemas.ts';
+import { assessmentTypes } from '../quiz/constants.ts';
+import { explainerIssueCodes, explainerLimits } from './constants.ts';
+import type { SourceReference } from '../code-evidence/types.ts';
+import { repairStates, sceneKinds, sceneVisualLimits } from './visuals/constants.ts';
+import type { BeatVisual, SceneVisual } from './visuals/types.ts';
+const label = z.string().trim().min(1).max(60);
+const visualIdentifier = z
+  .string()
+  .min(1)
+  .max(64)
+  .regex(/^[a-zA-Z0-9_-]+$/);
+export const codeLines = z
+  .array(z.string().max(sceneVisualLimits.codeCharacters))
+  .min(1)
+  .max(sceneVisualLimits.codeLines);
+export const sceneVisualSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal(sceneKinds.code), referenceIndex: z.number().int().min(0) }),
+  z.strictObject({
+    kind: z.literal(sceneKinds.repair),
+    label,
+    before: codeLines,
+    after: codeLines,
+    changedLine: z.number().int().min(1).max(sceneVisualLimits.codeLines),
+    beforeLabel: label,
+    afterLabel: label,
+  }),
+  z.strictObject({
+    kind: z.literal(sceneKinds.sampling),
+    bankLabel: label,
+    selectionLabel: label,
+    items: z
+      .array(z.strictObject({ id: visualIdentifier, label: label.max(16) }))
+      .min(1)
+      .max(sceneVisualLimits.items),
+  }),
+]);
+export const beatVisualSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal(sceneKinds.code),
+    line: z.number().int().positive(),
+    annotation: label,
+  }),
+  z.strictObject({
+    kind: z.literal(sceneKinds.repair),
+    state: z.enum(repairStates),
+    annotation: label,
+  }),
+  z.strictObject({
+    kind: z.literal(sceneKinds.sampling),
+    selectedIds: z.array(visualIdentifier).max(sceneVisualLimits.selected),
+    annotation: label,
+  }),
+]);
+export function visualIssues(scene: {
+  visual?: SceneVisual;
+  nodes: unknown[];
+  edges: unknown[];
+  demo?: unknown;
+  references: SourceReference[];
+  beats: { visual?: BeatVisual; activeNodes: unknown[]; activeEdges?: unknown[]; demo?: unknown }[];
+}): (string | number)[][] {
+  const issues: (string | number)[][] = [];
+  const visual = scene.visual;
+  if (!visual) {
+    if (!scene.nodes.length) issues.push(['nodes']);
+    scene.beats.forEach((beat, i) => {
+      if (beat.visual) issues.push(['beats', i, 'visual']);
+    });
+    return issues;
+  }
+  if (scene.nodes.length || scene.edges.length || scene.demo) issues.push(['visual']);
+  if (visual.kind === sceneKinds.code) {
+    const reference = scene.references[visual.referenceIndex];
+    if (
+      !reference?.line ||
+      !reference.endLine ||
+      reference.endLine - reference.line + 1 > sceneVisualLimits.codeLines
+    )
+      issues.push(['visual', 'referenceIndex']);
+  }
+  if (
+    visual.kind === sceneKinds.repair &&
+    (visual.changedLine > visual.before.length ||
+      visual.changedLine > visual.after.length ||
+      visual.before[visual.changedLine - 1] === visual.after[visual.changedLine - 1])
+  )
+    issues.push(['visual', 'changedLine']);
+  if (
+    visual.kind === sceneKinds.sampling &&
+    new Set(visual.items.map((item) => item.id)).size !== visual.items.length
+  )
+    issues.push(['visual', 'items']);
+  scene.beats.forEach((beat, i) => {
+    const state = beat.visual;
+    if (
+      !state ||
+      state.kind !== visual.kind ||
+      beat.activeNodes.length ||
+      beat.activeEdges?.length ||
+      beat.demo
+    ) {
+      issues.push(['beats', i, 'visual']);
+      return;
+    }
+    if (state.kind === sceneKinds.code && visual.kind === sceneKinds.code) {
+      const reference = scene.references[visual.referenceIndex];
+      if (
+        !reference?.line ||
+        !reference.endLine ||
+        state.line < reference.line ||
+        state.line > reference.endLine
+      )
+        issues.push(['beats', i, 'visual', 'line']);
+    }
+    if (
+      state.kind === sceneKinds.sampling &&
+      visual.kind === sceneKinds.sampling &&
+      (new Set(state.selectedIds).size !== state.selectedIds.length ||
+        state.selectedIds.some((id) => !visual.items.some((item) => item.id === id)))
+    )
+      issues.push(['beats', i, 'visual', 'selectedIds']);
+  });
+  return issues;
+}
 
-export const explainerPath = '/api/explainer';
-export const explainerRoute = '/explainer';
-export const explainerLimits = {
-  durationSeconds: 180,
-  companionWords: 500,
-  inputBytes: 256 * 1024,
-  scenes: 24,
-  beats: 3,
-  nodes: 4,
-  edges: 6,
-} as const;
-export const explainerIssueCodes = {
-  visual: sceneVisualIssue,
-  duration: 'explainer_duration',
-  words: 'explainer_words',
-  reference: 'explainer_reference',
-  demo: 'explainer_demo',
-  flow: 'explainer_flow',
-  comparison: 'explainer_comparison',
-} as const;
 const text = z.string().trim().min(1);
 const identifier = text.max(64).regex(/^[a-zA-Z0-9_-]+$/);
-const reference = sourceReferenceSchema.refine(
+export const reference = sourceReferenceSchema.refine(
   (value) =>
     value.path.length <= 512 &&
     /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/.test(value.path),
@@ -71,7 +168,6 @@ const sceneSchema = z.strictObject({
 function sceneDuration(scene: z.infer<typeof sceneSchema>) {
   return scene.beats.reduce((total, beat) => total + beat.durationSeconds, 0);
 }
-
 export const explainerSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
@@ -152,5 +248,3 @@ export const explainerSchema = z
       });
     });
   });
-export type Explainer = z.infer<typeof explainerSchema>;
-export type ExplainerScene = Explainer['scenes'][number];

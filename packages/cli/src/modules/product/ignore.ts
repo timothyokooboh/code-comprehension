@@ -1,9 +1,10 @@
-import { join } from 'node:path';
 import { lstat } from 'node:fs/promises';
+import { join } from 'node:path';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { messages } from '../../shared/locales/en.js';
+import { bankTracking } from './constants.js';
 import { productPaths, projectGit, readOptional, writeAtomic } from './project.js';
-import { bankTracking, type ProductConfig } from './schemas.js';
+import { type ProductConfig } from './types.js';
 
 const managedRule = `\n# code-comprehension managed cache\n/${productPaths.cache}/\n# end code-comprehension managed cache\n`;
 const escapedRule = managedRule.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

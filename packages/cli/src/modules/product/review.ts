@@ -1,13 +1,13 @@
-import { readFile } from 'node:fs/promises';
 import type { Quiz } from '@code-comprehension/quiz-contract';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { z } from 'zod';
-import { reviewSchema } from './schemas.js';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
 import { readQuizData } from '../../shared/load-quiz.js';
-import { architectureFocus } from './schemas.js';
 import { cacheReasons, cacheStatuses, configuredProject, inspectProductCache } from './cache.js';
+import { architectureFocus } from './constants.js';
 import { productPaths, writeAtomic } from './project.js';
+import { reviewSchema } from './schemas.js';
 
 export const reviewStatuses = { retained: 'retained' } as const;
 

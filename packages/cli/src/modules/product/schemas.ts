@@ -1,17 +1,20 @@
-import { z } from 'zod';
 import {
   defaultProductQuestionCount,
   questionCountSchema,
   quizSchema,
 } from '@code-comprehension/quiz-contract';
-
+import { z } from 'zod';
+import {
+  architectureFocus,
+  bankTracking,
+  cacheFormatVersion,
+  productScopeKinds,
+} from './constants.js';
 export const bankIdentifier = z.string().regex(/^[a-zA-Z0-9_-]+$/);
 const text = z.string().trim().min(1);
 export const relativeSourcePath = text.regex(
   /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/,
 );
-export const productScopeKinds = { module: 'module', general: 'general' } as const;
-export const architectureFocus = 'system_architecture_v1' as const;
 const scopeFields = {
   name: text,
   description: text,
@@ -24,8 +27,7 @@ const architectureScope = z.strictObject({
   kind: z.literal(productScopeKinds.general),
   focus: z.literal(architectureFocus),
 });
-// Older caches remain readable so an agent can review their meaning before reuse.
-const cachedScope = z.discriminatedUnion('kind', [
+export const cachedScope = z.discriminatedUnion('kind', [
   moduleScope,
   architectureScope.extend({ focus: z.literal(architectureFocus).optional() }),
 ]);
@@ -35,8 +37,6 @@ export const bankSchema = z.strictObject({
   scope: z.discriminatedUnion('kind', [moduleScope, architectureScope]),
   quiz: quizSchema,
 });
-export type ProductBank = z.infer<typeof bankSchema>;
-export const cacheFormatVersion = 2;
 export const cachedBankSchema = bankSchema.extend({
   version: z.literal(cacheFormatVersion),
   scope: cachedScope,
@@ -44,24 +44,11 @@ export const cachedBankSchema = bankSchema.extend({
     .array(z.strictObject({ path: relativeSourcePath, hash: z.string().regex(/^[a-f0-9]{64}$/) }))
     .min(1),
 });
-
-export type CachedProductBank = z.infer<typeof cachedBankSchema>;
-export type ProductSourceScope = Pick<ProductBank, 'quiz'> & { scope: z.infer<typeof cachedScope> };
-
-export const bankTracking = { git: 'git', local: 'local' } as const;
-export const productStatuses = {
-  setupRequired: 'setup_required',
-  ready: 'ready',
-  valid: 'valid',
-  saved: 'saved',
-} as const;
 export const configSchema = z.strictObject({
   version: z.literal(1),
   bankTracking: z.enum(bankTracking),
   questionsPerSession: questionCountSchema.default(defaultProductQuestionCount),
 });
-export type ProductConfig = z.infer<typeof configSchema>;
-
 export const reviewSchema = z.strictObject({
   bankId: bankIdentifier,
   reviewToken: z.string().regex(/^[a-f0-9]{64}$/),

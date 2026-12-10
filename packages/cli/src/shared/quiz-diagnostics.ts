@@ -1,9 +1,9 @@
-import { productExplainerIssues } from '../modules/explainer/product/schemas.js';
 import {
   explainerIssueCodes,
   quizIssueCodes,
   type QuizValidationIssue,
 } from '@code-comprehension/quiz-contract';
+import { productExplainerIssues } from '../modules/explainer/product/constants.js';
 import { messages } from './locales/en.js';
 
 function describeIssue(issue: QuizValidationIssue) {

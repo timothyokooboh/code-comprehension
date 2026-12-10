@@ -1,4 +1,5 @@
-import { questionTypes, type Quiz, type McqQuestion } from './schemas.ts';
+import { questionTypes } from './constants.ts';
+import { type McqQuestion, type Quiz } from './types.ts';
 
 export type Answers = ReadonlyMap<string, readonly string[]>;
 const percentageScale = 100;

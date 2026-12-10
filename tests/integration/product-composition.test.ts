@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { quizSchema } from '../../packages/quiz-contract/src/modules/quiz/schemas.js';
-import { createRepository } from '../support/repository.js';
 import { launchCli, runCli } from '../support/cli.js';
+import { createRepository } from '../support/repository.js';
 
 const fixture = quizSchema.parse(
   JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8')),

@@ -1,12 +1,13 @@
 import {
-  writtenQuizSchemaVersion,
   questionTypes,
+  writtenQuizSchemaVersion,
   type Question,
   type Quiz,
 } from '@code-comprehension/quiz-contract';
-import { messages } from '../../shared/locales/en.js';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
-import { productScopeKinds, type CachedProductBank } from './schemas.js';
+import { messages } from '../../shared/locales/en.js';
+import { productScopeKinds } from './constants.js';
+import { type CachedProductBank } from './types.js';
 
 type AssessmentBank = Pick<CachedProductBank, 'id' | 'scope' | 'quiz'>;
 

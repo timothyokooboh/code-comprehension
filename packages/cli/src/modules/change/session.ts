@@ -1,11 +1,12 @@
-import { readFileSync, realpathSync, lstatSync, rmSync, existsSync } from 'node:fs';
-import { mkdtemp, writeFile, realpath, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, dirname, basename, resolve } from 'node:path';
-import { manifestSchema, sessionVersion } from './schemas.js';
 import { changeSessionStatuses } from '@code-comprehension/quiz-contract';
-import { captureComparison } from './comparison.js';
+import { existsSync, lstatSync, readFileSync, realpathSync, rmSync } from 'node:fs';
+import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
 import { CliError, cliErrorCodes } from '../../shared/errors.js';
+import { captureComparison } from './comparison.js';
+import { sessionVersion } from './constants.js';
+import { manifestSchema } from './schemas.js';
 
 const sessionPrefix = 'code-comprehension-change-';
 const manifestName = 'session.json';
