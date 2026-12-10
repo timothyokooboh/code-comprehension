@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress';
 import { onBeforeUnmount, ref, useTemplateRef } from 'vue';
 import { demoCopy } from '../demo-copy';
-const props = defineProps<{ kind: 'quiz' | 'explainer'; hero?: boolean }>();
+const props = defineProps<{ kind: 'quiz' | 'explainer' }>();
 const frame = useTemplateRef<HTMLIFrameElement>('frame');
 const contentHeight = ref<number>();
 let observer: ResizeObserver | undefined;
@@ -23,7 +23,7 @@ function fitWalkthrough() {
 onBeforeUnmount(() => observer?.disconnect());
 </script>
 <template>
-  <figure class="product-demo" :class="{ 'hero-demo': hero }">
+  <figure class="product-demo">
     <iframe
       ref="frame"
       :style="contentHeight ? { height: `${contentHeight}px` } : undefined"
@@ -31,7 +31,7 @@ onBeforeUnmount(() => observer?.disconnect());
       :src="withBase(`/demos/index.html?kind=${kind}`)"
       :title="demoCopy[kind].title"
       :class="kind"
-      :loading="hero ? 'eager' : 'lazy'"
+      loading="lazy"
       allow="fullscreen"
     />
     <figcaption>
@@ -44,9 +44,6 @@ onBeforeUnmount(() => observer?.disconnect());
         >{{ demoCopy.open }}</a
       >
     </figcaption>
-    <a v-if="hero" class="try-quiz" :href="withBase('/guide/quizzes#try-a-quiz')">{{
-      demoCopy.tryQuiz
-    }}</a>
   </figure>
 </template>
 <style scoped>
@@ -76,19 +73,5 @@ figcaption {
   .explainer {
     height: 420px;
   }
-}
-.hero-demo {
-  margin: 0;
-  text-align: left;
-}
-.hero-demo .explainer {
-  height: 460px;
-}
-.try-quiz {
-  display: inline-block;
-  margin-top: 0.75rem;
-  color: var(--vp-c-brand-1);
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 </style>
