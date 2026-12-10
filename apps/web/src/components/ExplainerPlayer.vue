@@ -34,10 +34,12 @@ function seekChapter(id: string) {
 </script>
 <template>
   <section class="player" :aria-label="copy.silent">
-    <div ref="container" class="frame" role="img" :aria-label="copy.canvas" />
-    <p v-if="status === explainerStates.loading" role="status">
-      {{ copy.loading }}
-    </p>
+    <div class="player-visual">
+      <div ref="container" class="frame" role="img" :aria-label="copy.canvas" />
+      <p v-if="status === explainerStates.loading" class="player-loading" role="status">
+        {{ copy.loading }}
+      </p>
+    </div>
     <div v-if="status === explainerStates.failed" role="alert">
       {{ copy.renderFailed }}
       <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
@@ -110,6 +112,18 @@ function seekChapter(id: string) {
   border-radius: var(--radius-player);
   overflow: hidden;
   background: var(--color-flow-background);
+}
+.player-visual {
+  position: relative;
+}
+.player-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
 }
 .frame {
   aspect-ratio: 8 / 3;

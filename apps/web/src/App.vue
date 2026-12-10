@@ -8,7 +8,7 @@ import { messages } from './locales/en';
 </script>
 
 <template>
-  <main class="mx-auto min-h-screen max-w-[1460px]">
+  <main class="mx-auto flex min-h-dvh max-w-[1460px] flex-col">
     <header
       class="flex flex-wrap items-center justify-between gap-4 border-t-4 border-t-action border-b border-line bg-canvas px-6 py-5 lg:px-9"
     >
