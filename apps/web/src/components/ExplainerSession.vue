@@ -27,7 +27,10 @@ const references = computed(() =>
 );
 </script>
 <template>
-  <article class="walkthrough">
+  <article
+    class="walkthrough"
+    :class="{ 'walkthrough-loading': status === explainerStates.loading }"
+  >
     <p v-if="status === explainerStates.loading" role="status">
       {{ copy.loading }}
     </p>
@@ -94,9 +97,19 @@ const references = computed(() =>
 </template>
 <style scoped>
 .walkthrough {
+  width: 100%;
   max-width: 1460px;
   padding: 28px 24px;
   margin-inline: auto;
+}
+.walkthrough-loading {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.walkthrough-loading > p {
+  margin: 0;
 }
 .scope {
   white-space: nowrap;
