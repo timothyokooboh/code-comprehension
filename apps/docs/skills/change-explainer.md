@@ -22,10 +22,6 @@ Or ask naturally
 Use the change-explainer skill to explain this branch against origin/main.
 ```
 
-```sh
-Walk me through what changed on this branch compared with origin/main.
-```
-
 Use your intended base in the prompt, such as `origin/develop` if that is where the branch will merge.
 
 ## You can commit before running it

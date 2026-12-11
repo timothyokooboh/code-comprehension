@@ -22,10 +22,6 @@ Or ask naturally
 Use the product-explainer skill to teach me about the product.
 ```
 
-```sh
-Explain how the auth module works.
-```
-
 ## See a walkthrough
 
 <ProductDemo kind="explainer" />

@@ -22,10 +22,6 @@ Or ask naturally
 Use the change-quiz skill to quiz me on this branch against origin/main.
 ```
 
-```sh
-Test my understanding of the changes I made before I open a PR.
-```
-
 ## Questions follow the change
 
 The agent can ask about behaviour, affected modules, failure cases, assumptions, or testing gaps, depending on what the evidence supports. The quiz stays proportionate to the work.

@@ -1,9 +1,35 @@
 ---
 name: product-quiz
-description: Generate and launch a code-grounded quiz about one or more product modules or general system architecture. Use for product knowledge practice, scope refinement, reconnecting a written review, or changing product bank tracking preferences; not for assessing a change diff.
+description: Assess understanding of product modules or system architecture. Use for broad requests such as "Test my understanding of this project"; clarify chat versus a browser quiz before launching. Also handles active quiz refinement, written-review reconnects, and product bank tracking preferences. Not for change diffs or running software tests.
 ---
 
 # Product comprehension quiz
+
+## Resolve chat or browser first
+
+For a fresh broad request such as "Test my understanding of this project" or "Quiz me on authentication", ask:
+**“A quiz here in chat, or an assessment in your browser?”** Offer **Quiz here in chat** and
+**Assessment in the browser** in the agent's interactive question UI when available,
+or ask in chat. Wait for the choice before runtime commands, setup, scope/format
+questions, evidence preparation, or content generation.
+
+- An explicit invocation (`/product-quiz`, `$product-quiz`, or “use the
+  product-quiz skill”) selects the browser workflow unless the engineer explicitly
+  asks to stay in chat. An explicit browser request also skips this choice.
+- An explicit chat request needs no clarification. Read relevant code and provide
+  the requested quiz in chat, with supporting references. Do not launch a runtime,
+  create session/cache files, or continue the browser-only steps below.
+- A browser choice continues the existing workflow below, including any required
+  scope or question-format choices. Keep the engineer's supplied scope, base,
+  question count, and format; do not ask again for information already provided.
+- Retakes, reconnects, active-session revisions, and replies to pending questions
+  continue that session or choice. Do not restart presentation selection or reuse
+  an old session's presentation preference for a fresh ambiguous request.
+
+Use this branch for requests to learn or assess understanding, not ordinary factual
+code questions, implementation work, code reviews, or requests to run tests. If the
+subject could mean either current product behaviour or branch changes, clarify that
+subject together with presentation; do not launch multiple skills to guess.
 
 Use the existing agent to read code and generate questions. The runtime validates,
 stores, and presents them without calling a model. Keep scope selection and feedback

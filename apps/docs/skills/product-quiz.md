@@ -22,10 +22,6 @@ Or ask naturally
 Use the product-quiz skill to test my understanding of the product.
 ```
 
-```sh
-Quiz me on authentication and payments with 5 mixed questions.
-```
-
 ## Try it first
 
 <ProductDemo kind="quiz" />
