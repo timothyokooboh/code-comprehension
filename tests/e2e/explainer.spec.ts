@@ -24,7 +24,7 @@ test('silent explainer supports playback, chapters and a readable companion', as
     expect(bounds!.y + bounds!.height).toBeLessThan(768);
     await page.getByRole('button', { name: 'Replay', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
-    await expect(page.getByText('The essentials', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The essentials', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Source snapshot' })).toHaveCount(0);
   } finally {
     await app.stop();
@@ -299,6 +299,68 @@ test('playback icons and slider thumb remain aligned at both ends and midpoint',
         .toBeLessThan(1);
     }
     await expect(page.locator('.player')).toHaveCSS('background-color', 'rgb(240, 241, 255)');
+  } finally {
+    await app.stop();
+  }
+});
+
+test('essentials expands and dismisses on the backdrop without dismissing on content clicks', async ({
+  page,
+}) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    const expand = page.getByRole('button', { name: 'Expand essentials' });
+    await expand.click();
+    const dialog = page.getByRole('dialog', { name: 'The essentials', exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.essentials-content')).toContainText('agent');
+    await dialog.getByRole('heading', { name: 'The essentials' }).click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(2, 2);
+    await expect(dialog).not.toBeVisible();
+    await expect(expand).toBeFocused();
+    await expand.click();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+  } finally {
+    await app.stop();
+  }
+});
+
+test('playback speed changes timeline pace and survives replay and chapter seeking', async ({
+  page,
+}) => {
+  const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+  try {
+    await page.goto(`${app.url}/explainer`);
+    const speed = page.getByRole('combobox', { name: 'Speed', exact: true });
+    await expect(speed).toBeEnabled();
+    const position = page.getByLabel('Playback position');
+    async function measurePace(rate: string) {
+      await speed.click();
+      await page.getByRole('option', { name: rate, exact: true }).click();
+      await position.fill('0');
+      await expect(position).toHaveValue('0');
+      await page.getByRole('button', { name: 'Play', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+      const start = Number(await position.inputValue());
+      // Measure wall-clock playback, not just the selected label.
+      await page.waitForTimeout(1200);
+      await page.getByRole('button', { name: 'Pause', exact: true }).click();
+      return Number(await position.inputValue()) - start;
+    }
+    const slow = await measurePace('0.5×');
+    const fast = await measurePace('2×');
+    expect(slow).toBeGreaterThan(0);
+    expect(fast).toBeGreaterThan(slow * 2);
+    await page.getByRole('button', { name: 'Replay', exact: true }).click();
+    await expect(speed).toContainText('2×');
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.getByRole('combobox', { name: 'Chapters' }).click();
+    await page.getByRole('option', { name: 'Reasoning stays with the agent', exact: true }).click();
+    await expect(position).toHaveValue('6');
+    await expect(speed).toContainText('2×');
   } finally {
     await app.stop();
   }

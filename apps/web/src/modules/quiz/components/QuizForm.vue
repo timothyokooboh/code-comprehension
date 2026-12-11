@@ -164,7 +164,7 @@ async function submitReview() {
 }
 @media (min-width: 1024px) {
   .quiz-workspace {
-    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-columns: minmax(0, 1fr) 390px;
     gap: 2.5rem;
     margin-inline: 2.5rem;
   }

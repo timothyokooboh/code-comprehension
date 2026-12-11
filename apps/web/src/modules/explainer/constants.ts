@@ -65,3 +65,6 @@ export const explainerStates = {
 export const loadingTimeoutMs = 15_000;
 
 export const rowHeight = 36;
+
+export const playbackSpeeds = [0.5, 1, 1.5, 2];
+export const defaultPlaybackSpeed = 1;

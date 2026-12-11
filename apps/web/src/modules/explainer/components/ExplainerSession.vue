@@ -3,14 +3,12 @@ import { BaseButton } from '@code-comprehension/ui-lib';
 import { computed } from 'vue';
 import { evidenceKey } from '@code-comprehension/quiz-contract';
 import { provideCodeEvidence } from '../../code-evidence/context';
-import CodeReferences from '../../code-evidence/components/CodeReferences.vue';
+import ExplainerEssentials from './ExplainerEssentials.vue';
 import { explainerStates } from '../constants.ts';
 import { useExplainer } from '../composables/useExplainer';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
 import ExplainerVisualTranscript from './ExplainerVisualTranscript.vue';
 import ExplainerPlayer from './ExplainerPlayer.vue';
-import QuestionDiagram from '../../../shared/components/QuestionDiagram.vue';
-import ChangeComparison from '../../change/components/ChangeComparison.vue';
 const { data, status, load } = useExplainer();
 provideCodeEvidence(() => data.value?.codeEvidence);
 const references = computed(() =>
@@ -47,13 +45,7 @@ const references = computed(() =>
       <div class="explainer-workbench">
         <ExplainerPlayer class="walkthrough-player" :data="data" />
         <section class="reading">
-          <h2>{{ copy.companion }}</h2>
-          <p v-for="paragraph in data.companion.paragraphs" :key="paragraph">
-            {{ paragraph }}
-          </p>
-          <QuestionDiagram v-if="data.companion.diagram" :source="data.companion.diagram.source" />
-          <CodeReferences :references="references" />
-          <ChangeComparison v-if="data.comparison" :comparison="data.comparison" />
+          <ExplainerEssentials :data="data" :references="references" />
           <div class="sr-only">
             <h2>{{ copy.transcript }}</h2>
             <section v-for="scene in data.scenes" :key="scene.id">

@@ -84,6 +84,7 @@ export function mountPlayer(container: HTMLElement, data: Explainer, events: Pla
   player.onStateChanged.subscribe(state);
   player.onRecalculated.subscribe(ready);
   return {
+    setSpeed: (speed: number) => player.setSpeed(speed),
     toggle: () => player.togglePlayback(),
     replay: () => {
       player.requestSeek(0);

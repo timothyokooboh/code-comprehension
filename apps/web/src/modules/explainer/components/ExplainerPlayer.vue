@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { seekStepSeconds } from '../constants.ts';
+import { playbackSpeeds, seekStepSeconds } from '../constants.ts';
 
 import { BaseButton, BaseSelect, BaseSlider } from '@code-comprehension/ui-lib';
 import { explainerStates } from '../constants.ts';
@@ -13,10 +13,14 @@ import { usePlayer } from '../composables/usePlayer';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
 const props = defineProps<{ data: Explainer }>();
 const container = ref<HTMLElement | null>(null);
-const { status, seconds, playing, seek, toggle, replay, connect } = usePlayer(
+const { speed, setSpeed, status, seconds, playing, seek, toggle, replay, connect } = usePlayer(
   container,
   props.data,
 );
+const speedOptions = playbackSpeeds.map((value) => ({
+  value: String(value),
+  label: copy.speedOption(value),
+}));
 const duration = explainerDuration(props.data);
 const chapters = explainerChapters(props.data);
 const currentChapter = computed(
@@ -96,6 +100,15 @@ function seekChapter(id: string) {
       />
       <output>{{ copy.time(seconds, duration) }}</output>
     </div>
+    <div class="playback-speed">
+      <BaseSelect
+        :label="copy.speed"
+        :model-value="String(speed)"
+        :options="speedOptions"
+        :disabled="status !== explainerStates.ready"
+        @update:model-value="setSpeed"
+      />
+    </div>
     <div class="chapters">
       <BaseSelect
         :label="copy.chapters"
@@ -137,6 +150,16 @@ function seekChapter(id: string) {
   height: 100%;
   display: block;
   object-fit: contain;
+}
+.playback-speed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px;
+}
+.playback-speed :deep(.base-select-trigger) {
+  flex: 0 0 auto;
+  min-width: 5rem;
 }
 .controls,
 .chapters {
