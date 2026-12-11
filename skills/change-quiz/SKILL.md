@@ -1,9 +1,35 @@
 ---
 name: change-quiz
-description: Generate and launch a code-grounded assessment of committed and uncommitted branch changes against a base; no open PR required. Use when an engineer requests a change comprehension quiz or challenges/refines/reconnects an active one; not for general product knowledge or opening a PR.
+description: Assess understanding of branch changes against a base; no open PR required. Use for broad requests such as "Quiz me on these changes"; clarify chat versus a browser quiz before launching. Also handles active quiz refinement and written-review reconnects. Not for code review, running software tests, or opening a PR.
 ---
 
 # Change comprehension quiz
+
+## Resolve chat or browser first
+
+For a fresh broad request such as "Quiz me on these changes" or "Test my understanding of this branch", ask:
+**“A quiz here in chat, or an assessment in your browser?”** Offer **Quiz here in chat** and
+**Assessment in the browser** in the agent's interactive question UI when available,
+or ask in chat. Wait for the choice before runtime commands, setup, scope/format
+questions, evidence preparation, or content generation.
+
+- An explicit invocation (`/change-quiz`, `$change-quiz`, or “use the
+  change-quiz skill”) selects the browser workflow unless the engineer explicitly
+  asks to stay in chat. An explicit browser request also skips this choice.
+- An explicit chat request needs no clarification. Read relevant code and provide
+  the requested quiz in chat, with supporting references. Do not launch a runtime,
+  create session/cache files, or continue the browser-only steps below.
+- A browser choice continues the existing workflow below, including any required
+  scope or question-format choices. Keep the engineer's supplied scope, base,
+  question count, and format; do not ask again for information already provided.
+- Retakes, reconnects, active-session revisions, and replies to pending questions
+  continue that session or choice. Do not restart presentation selection or reuse
+  an old session's presentation preference for a fresh ambiguous request.
+
+Use this branch for requests to learn or assess understanding, not ordinary factual
+code questions, implementation work, code reviews, or requests to run tests. If the
+subject could mean either current product behaviour or branch changes, clarify that
+subject together with presentation; do not launch multiple skills to guess.
 
 Use the engineer's existing agent to generate questions. The runtime validates and
 presents them; it never calls a model. Do not open a PR, impose a merge gate, or

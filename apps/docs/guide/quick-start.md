@@ -42,10 +42,6 @@ Or ask naturally
 Use the product-explainer skill to explain the general system architecture.
 ```
 
-```sh
-Explain how the system fits together.
-```
-
 The agent reads your code and opens a browser walkthrough. Press Play, jump between chapters, or read **The essentials** alongside it. Click a code reference to inspect the supporting snippet.
 
 ## 4. Try a quiz
@@ -68,10 +64,6 @@ Or ask naturally
 
 ```sh
 Use the product-quiz skill to test my understanding of the general system architecture with 5 MCQs.
-```
-
-```sh
-Quiz me on how the system fits together with 5 MCQs.
 ```
 
 On your first product quiz, the agent asks where to keep the generated questions: save them in Git so you can reuse them across machines and share them with your team, or keep them on this machine by adding the question folder to `.gitignore`. Nothing is committed automatically.

@@ -58,10 +58,6 @@ Or ask naturally
 Use the change-explainer skill to explain this branch against origin/main.
 ```
 
-```sh
-Walk me through what changed on this branch compared with origin/main.
-```
-
 ### <span class="skill-name">change-quiz</span> skill
 
 Check your understanding of a change before opening a PR. [More →](/skills/change-quiz)
@@ -84,10 +80,6 @@ Or ask naturally
 
 ```sh
 Use the change-quiz skill to quiz me on this branch against origin/main.
-```
-
-```sh
-Test my understanding of the changes I made before I open a PR.
 ```
 
 ### <span class="skill-name">product-explainer</span> skill
@@ -114,10 +106,6 @@ Or ask naturally
 Use the product-explainer skill to teach me about the product.
 ```
 
-```sh
-Explain how the auth module works.
-```
-
 ### <span class="skill-name">product-quiz</span> skill
 
 Test your understanding of one or more modules, or the system architecture. [More →](/skills/product-quiz)
@@ -140,10 +128,6 @@ Or ask naturally
 
 ```sh
 Use the product-quiz skill to test my understanding of the product.
-```
-
-```sh
-Quiz me on authentication and payments with 5 mixed questions.
 ```
 
 <div class="docs-banner">
