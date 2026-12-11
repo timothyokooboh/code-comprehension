@@ -51,7 +51,7 @@ function restoreFocus() {
 <template>
   <Dialog
     :open="open"
-    :close-on-outside-press="false"
+    :close-on-outside-press="true"
     presentation="dialog"
     @open-change="requested"
   >

@@ -16,7 +16,7 @@ test('mobile playback keeps controls compact and accessible', async ({ page }) =
   await demo.getByRole('button', { name: 'Pause', exact: true }).click();
   await demo.getByRole('button', { name: 'Replay', exact: true }).click();
   await expect(demo.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
-  await demo.getByRole('combobox').click();
+  await demo.getByRole('combobox', { name: 'Chapters', exact: true }).click();
   await expect(demo.getByRole('option').first()).toBeVisible();
 });
 
@@ -32,7 +32,7 @@ test('the explainer plays, pauses and exposes chapter navigation', async ({ page
   await expect(demo.locator('output')).not.toHaveText('0:00 / 0:30');
   await demo.getByRole('button', { name: 'Pause', exact: true }).click();
   await expect(play).toBeVisible();
-  await expect(demo.getByRole('combobox')).toBeVisible();
+  await expect(demo.getByRole('combobox', { name: 'Chapters', exact: true })).toBeVisible();
   await demo.getByRole('button', { name: 'Replay', exact: true }).click();
   await expect(demo.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
