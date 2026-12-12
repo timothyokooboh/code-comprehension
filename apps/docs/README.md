@@ -18,7 +18,7 @@ site metadata live in `.vitepress/copy.ts`; Markdown owns page content and diagr
 labels. The default VitePress theme owns standard controls, search, and light/dark
 switching. Demo embeds load a separate static build of the production quiz and explainer
 components from `apps/web/demos`. The docs dev/build commands rebuild those assets.
-The homepage uses the approved 48-second MP4 and poster in `public/media`, with
+The homepage uses the approved 72-second MP4 and poster in `public/media`, with
 native video controls and a collapsible text transcript. It is separate from the
 interactive demos on skill pages.
 
