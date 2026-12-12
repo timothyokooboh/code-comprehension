@@ -1,14 +1,15 @@
 export const demoCopy = {
   launch: {
-    title: 'Code Comprehension: explainers and quizzes in 48 seconds',
-    caption: 'See explainers and quizzes in action in 48 seconds.',
+    title: 'Code Comprehension: explainers and quizzes in 72 seconds',
+    caption: 'See explainers and quizzes in action in 72 seconds.',
     download: 'Download the video',
     transcriptTitle: 'Read the video transcript',
     transcript: [
-      'Your agent wrote it. Now make it yours. Use change-explainer and change-quiz for your branch, or product-explainer and product-quiz for your codebase.',
-      'Watch an explanation, then inspect the supporting code. The example shows how a retake creates a new attempt and keeps old feedback out.',
-      'Try MCQs, written answers, or both. Keep your agent actively waiting for written-answer feedback, which appears beside your answer with code references.',
-      'Understand what you ship. Install with npx skills add timothyokooboh/code-comprehension.',
+      'Your agent wrote it. Can you explain it? Start in your coding agent: use the product-explainer skill to explain this project, then choose general system architecture.',
+      'The agent reads the code and supporting tests. The runtime checks the walkthrough data and opens the explainer in your browser. Watch how the system fits together, or expand The essentials to read at your own pace.',
+      'Next, ask the product-quiz skill for two MCQs on system architecture. Choose your answers and submit. Review the explanation for an incorrect answer, open the supporting code, and retake the quiz.',
+      'Use change-explainer and change-quiz for your branch, or product-explainer and product-quiz for your codebase. The chat is recreated; the browser uses the real interface. Generation waits and the retake are shortened.',
+      'Less comprehension debt. Understand what you ship. Install with npx skills add timothyokooboh/code-comprehension. Visit codecomprehension.veebox.xyz.',
     ],
   },
   tryQuiz: 'Try the two-question quiz →',

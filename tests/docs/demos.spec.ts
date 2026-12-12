@@ -80,8 +80,8 @@ for (const width of [1440, 390]) {
     await expect(video).toHaveAttribute('poster', /code-comprehension-intro\.png$/);
     await expect
       .poll(() => video.evaluate((el: HTMLVideoElement) => el.duration))
-      .toBeGreaterThan(47);
-    expect(await video.evaluate((el: HTMLVideoElement) => el.duration)).toBeLessThanOrEqual(50);
+      .toBeGreaterThan(71);
+    expect(await video.evaluate((el: HTMLVideoElement) => el.duration)).toBeLessThanOrEqual(73);
     await video.evaluate((el: HTMLVideoElement) => el.play());
     await expect
       .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
@@ -93,7 +93,7 @@ for (const width of [1440, 390]) {
     await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.seeking)).toBe(false);
     expect(await video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeCloseTo(8, 1);
     await page.getByText('Read the video transcript', { exact: true }).click();
-    await expect(page.getByText(/Your agent wrote it. Now make it yours./)).toBeVisible();
+    await expect(page.getByText(/Your agent wrote it. Can you explain it?/)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
