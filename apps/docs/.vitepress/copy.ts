@@ -1,5 +1,6 @@
 export const copy = {
   title: 'Code Comprehension',
+  socialImageAlt: 'Code Comprehension. Your agent wrote it. Can you explain it?',
   heroLabel: 'Less comprehension debt',
   description:
     'Understand the code your agents write. Short explainer videos and quizzes grounded in your codebase.',
