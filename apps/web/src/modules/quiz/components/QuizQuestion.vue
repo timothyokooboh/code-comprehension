@@ -77,7 +77,11 @@ function select(optionId: string) {
 </script>
 
 <template>
-  <div tabindex="-1" class="question-row" :class="{ 'is-review': submitted }">
+  <div
+    tabindex="-1"
+    class="question-row grid scroll-mt-8 grid-cols-1 border-b border-line py-6"
+    :class="{ 'is-review xl:grid-cols-2 xl:gap-12': submitted }"
+  >
     <fieldset
       :style="{ viewTransitionName: `quiz-answers-${inputName}` }"
       class="min-w-0"
@@ -93,7 +97,8 @@ function select(optionId: string) {
       <p :id="`${inputName}-hint`" class="mb-6 font-mono text-xs text-muted">{{ instruction }}</p>
       <component
         :is="inputType === 'radio' ? BaseRadioGroup : 'div'"
-        class="answer-options"
+        class="answer-options grid gap-3"
+        :class="{ 'xl:grid-cols-1': submitted }"
         :model-value="selected[0]"
         :name="inputName"
         :disabled="submitted || locked"
@@ -139,30 +144,3 @@ function select(optionId: string) {
     />
   </div>
 </template>
-
-<style scoped>
-.question-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--color-line);
-  scroll-margin-top: 2rem;
-}
-
-.answer-options {
-  display: grid;
-  gap: 0.75rem;
-}
-
-@media (min-width: 1280px) {
-  .is-review {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3rem;
-  }
-
-  .is-review .answer-options {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

@@ -59,9 +59,11 @@ async function restart() {
 </script>
 
 <template>
-  <aside class="workspace-sidebar">
-    <div class="sidebar-content">
-      <p class="eyebrow">
+  <aside
+    class="workspace-sidebar mt-6 min-w-0 rounded-panel bg-accent-soft p-7 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:self-start"
+  >
+    <div class="sidebar-content lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:p-1">
+      <p class="eyebrow font-mono text-(length:--text-xs) font-medium leading-[1.5] text-muted">
         {{ result ? messages.workspace.reviewMode : messages.workspace.assessmentMode }}
       </p>
       <h2
@@ -82,7 +84,7 @@ async function restart() {
           :value="answeredCount"
           :max="quiz.questions.length"
           :aria-label="messages.workspace.progress"
-          class="quiz-progress"
+          class="quiz-progress block h-1 w-full appearance-none border-0 bg-line text-ink"
         />
       </div>
       <QuizResult
@@ -100,24 +102,7 @@ async function restart() {
 </template>
 
 <style scoped>
-.workspace-sidebar {
-  background: var(--color-accent-soft);
-  border-radius: var(--radius-panel);
-  padding: 1.75rem;
-  margin-top: 1.5rem;
-  min-width: 0;
-}
-
-.quiz-progress {
-  display: block;
-  width: 100%;
-  height: 4px;
-  appearance: none;
-  border: none;
-  background: var(--color-line);
-  color: var(--color-ink);
-}
-
+/* Native progress parts cannot be styled through template classes. */
 .quiz-progress::-webkit-progress-bar {
   background: var(--color-line);
 }
@@ -128,21 +113,5 @@ async function restart() {
 
 .quiz-progress::-moz-progress-bar {
   background: var(--color-action);
-}
-
-@media (min-width: 1024px) {
-  .workspace-sidebar {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    position: sticky;
-    top: 1.5rem;
-  }
-
-  .sidebar-content {
-    max-height: calc(100vh - 4rem);
-    overflow-y: auto;
-    padding: 0.25rem;
-  }
 }
 </style>

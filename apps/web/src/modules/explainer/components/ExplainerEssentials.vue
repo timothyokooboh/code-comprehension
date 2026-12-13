@@ -10,8 +10,8 @@ const expanded = ref(false);
 </script>
 
 <template>
-  <div class="essentials-heading">
-    <h2>{{ copy.companion }}</h2>
+  <div class="essentials-heading mb-4 flex items-center justify-between gap-3">
+    <h2 class="text-section-subtitle font-heading text-ink">{{ copy.companion }}</h2>
     <BaseDialog
       v-model:open="expanded"
       :title="copy.companion"
@@ -41,19 +41,3 @@ const expanded = ref(false);
   </div>
   <ExplainerEssentialsContent :data="data" :references="references" />
 </template>
-
-<style scoped>
-.essentials-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-h2 {
-  color: var(--color-ink);
-  font-size: var(--text-section-subtitle);
-  font-weight: var(--font-weight-heading);
-}
-</style>

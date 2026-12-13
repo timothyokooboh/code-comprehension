@@ -29,10 +29,13 @@ const references = computed(() =>
 
 <template>
   <article
-    class="walkthrough"
-    :class="{ 'walkthrough-loading': status === explainerStates.loading }"
+    class="walkthrough mx-auto w-full max-w-[1460px] px-6 py-7 lg:px-10"
+    :class="{
+      'walkthrough-loading grid flex-1 place-items-center text-center':
+        status === explainerStates.loading,
+    }"
   >
-    <p v-if="status === explainerStates.loading" role="status">
+    <p v-if="status === explainerStates.loading" class="m-0" role="status">
       {{ copy.loading }}
     </p>
 
@@ -41,21 +44,26 @@ const references = computed(() =>
     </div>
 
     <template v-else-if="data">
-      <header>
-        <p class="scope" :title="data.scope.join(' · ')">
+      <header class="mb-5">
+        <p class="scope mb-3 truncate" :title="data.scope.join(' · ')">
           {{ data.scope.join(' · ') }}
         </p>
-        <h2>{{ data.title }}</h2>
+        <h2 class="mt-2 mb-4 text-section-title font-heading">{{ data.title }}</h2>
       </header>
 
-      <div class="explainer-workbench">
-        <ExplainerPlayer class="walkthrough-player" :data="data" />
-        <section class="reading">
+      <div class="explainer-workbench grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <ExplainerPlayer
+          class="walkthrough-player min-w-0 self-start lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1"
+          :data="data"
+        />
+        <section
+          class="reading min-w-0 rounded-panel bg-accent-soft p-6 text-control leading-[1.9] text-muted lg:col-start-1 lg:row-start-1 lg:self-start"
+        >
           <ExplainerEssentials :data="data" :references="references" />
           <div class="sr-only">
-            <h2>{{ copy.transcript }}</h2>
+            <h2 class="mt-2 mb-4 text-section-title font-heading">{{ copy.transcript }}</h2>
             <section v-for="scene in data.scenes" :key="scene.id">
-              <h3>{{ scene.title }}</h3>
+              <h3 class="mt-6 mb-3 text-section-subtitle font-heading">{{ scene.title }}</h3>
               <ExplainerVisualTranscript :scene="scene" :evidence="data.codeEvidence" />
               <ul>
                 <li v-for="node in scene.nodes" :key="node.id">
@@ -75,22 +83,24 @@ const references = computed(() =>
               </ul>
 
               <template v-for="beat in scene.beats" :key="beat.text">
-                <p>{{ beat.text }}</p>
+                <p class="mb-3">{{ beat.text }}</p>
 
                 <template v-if="beat.demo">
-                  <p>{{ scene.demo?.title }}</p>
+                  <p class="mb-3">{{ scene.demo?.title }}</p>
 
-                  <p>{{ beat.demo.body }}</p>
+                  <p class="mb-3">{{ beat.demo.body }}</p>
 
-                  <p v-if="beat.demo.action">{{ beat.demo.action }}</p>
+                  <p v-if="beat.demo.action" class="mb-3">{{ beat.demo.action }}</p>
 
-                  <p v-if="beat.demo.result">{{ beat.demo.result }}</p>
+                  <p v-if="beat.demo.result" class="mb-3">{{ beat.demo.result }}</p>
                 </template>
               </template>
 
               <ul>
                 <li v-for="reference in scene.references" :key="reference.path">
-                  <code>{{ copy.reference(reference.path, reference.line) }}</code>
+                  <code class="wrap-anywhere">{{
+                    copy.reference(reference.path, reference.line)
+                  }}</code>
                 </li>
               </ul>
             </section>
@@ -100,101 +110,3 @@ const references = computed(() =>
     </template>
   </article>
 </template>
-
-<style scoped>
-.walkthrough {
-  width: 100%;
-  max-width: 1460px;
-  padding: 28px 24px;
-  margin-inline: auto;
-}
-
-.walkthrough-loading {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-
-.walkthrough-loading > p {
-  margin: 0;
-}
-
-.scope {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-header {
-  margin-bottom: 20px;
-}
-
-h2 {
-  font-size: var(--text-section-title);
-  font-weight: var(--font-weight-heading);
-  margin-block: 8px 16px;
-}
-
-h3 {
-  font-size: var(--text-section-subtitle);
-  font-weight: var(--font-weight-heading);
-  margin-block: 24px 12px;
-}
-
-.reading {
-  min-width: 0;
-  padding: 24px;
-  background: var(--color-accent-soft);
-  border-radius: var(--radius-panel);
-  line-height: 1.9;
-  font-size: var(--text-control);
-  color: var(--color-muted);
-}
-
-p {
-  margin-bottom: 12px;
-}
-
-code {
-  overflow-wrap: anywhere;
-}
-
-.explainer-workbench {
-  display: grid;
-  gap: 2rem;
-}
-
-.walkthrough-player {
-  min-width: 0;
-  align-self: start;
-}
-
-.reading > h2 {
-  color: var(--color-ink);
-  font-size: var(--text-section-subtitle);
-}
-
-@media (min-width: 1024px) {
-  .walkthrough {
-    padding-inline: 40px;
-  }
-
-  .explainer-workbench {
-    grid-template-columns: 300px minmax(0, 1fr);
-  }
-
-  .reading {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-  }
-
-  .walkthrough-player {
-    grid-column: 2;
-    grid-row: 1;
-    position: sticky;
-    top: 24px;
-  }
-}
-</style>

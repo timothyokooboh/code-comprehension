@@ -27,9 +27,11 @@ function toggleExplanation() {
   <section
     :style="{ viewTransitionName: `quiz-evidence-${explanationId}` }"
     :aria-label="messages.explanation.label(number)"
-    class="explanation-panel"
+    class="explanation-panel mt-8 border-l-2 border-line pt-6 pl-6 xl:mt-0 xl:pt-0"
   >
-    <h3 class="eyebrow">{{ messages.explanation.heading }}</h3>
+    <h3 class="eyebrow font-mono text-(length:--text-xs) font-medium leading-[1.5] text-muted">
+      {{ messages.explanation.heading }}
+    </h3>
     <p :id="explanationId" class="mt-4 whitespace-pre-wrap text-base leading-7 text-ink">
       {{ explanation }}
     </p>
@@ -52,18 +54,3 @@ function toggleExplanation() {
     />
   </section>
 </template>
-
-<style scoped>
-.explanation-panel {
-  margin-top: 2rem;
-  padding: 1.5rem 0 0 1.5rem;
-  border-left: 2px solid var(--color-line);
-}
-
-@media (min-width: 1280px) {
-  .explanation-panel {
-    margin-top: 0;
-    padding-top: 0;
-  }
-}
-</style>

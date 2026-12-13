@@ -23,8 +23,14 @@ function reloadPage() {
 </script>
 
 <template>
-  <section class="empty-state" aria-labelledby="assessment-empty-title">
-    <div class="workspace-sketch" aria-hidden="true">
+  <section
+    class="empty-state mx-auto my-[clamp(2rem,7vh,5rem)] max-w-[620px] px-6 pb-8 text-center"
+    aria-labelledby="assessment-empty-title"
+  >
+    <div
+      class="workspace-sketch mx-auto mb-6 w-[220px] [@media(max-width:480px)]:mb-4 [@media(max-width:480px)]:w-[170px]"
+      aria-hidden="true"
+    >
       <svg viewBox="0 0 240 180" fill="none">
         <circle cx="120" cy="90" r="78" fill="var(--color-accent-soft)" />
         <g transform="rotate(-7 115 86)">
@@ -93,9 +99,19 @@ function reloadPage() {
       </svg>
     </div>
 
-    <p class="eyebrow">{{ copy.eyebrow }}</p>
-    <h2 id="assessment-empty-title" class="empty-title">{{ title }}</h2>
-    <p class="empty-description" :role="errorCode ? 'alert' : undefined">
+    <p class="eyebrow font-mono text-(length:--text-xs) font-medium leading-[1.5] text-muted">
+      {{ copy.eyebrow }}
+    </p>
+    <h2
+      id="assessment-empty-title"
+      class="empty-title my-3 text-empty-title leading-[1.15] font-semibold tracking-[-0.045em] text-balance"
+    >
+      {{ title }}
+    </h2>
+    <p
+      class="empty-description mx-auto max-w-[440px] text-body-small leading-[1.7] text-pretty text-muted"
+      :role="errorCode ? 'alert' : undefined"
+    >
       {{
         !errorCode
           ? messages.assessment.emptyDescription
@@ -105,18 +121,29 @@ function reloadPage() {
       }}
     </p>
 
-    <ol v-if="errorCode && !invalid" class="recovery-steps">
-      <li class="recovery-step">
-        <span class="step-number" aria-hidden="true">1</span>
+    <ol
+      v-if="errorCode && !invalid"
+      class="recovery-steps my-8 grid list-none gap-5 border-y border-line py-6 text-left [@media(max-width:480px)]:my-6"
+    >
+      <li class="recovery-step flex gap-4 text-control leading-[1.65] text-muted">
+        <span
+          class="step-number grid size-[26px] shrink-0 place-items-center rounded-full border border-line font-mono text-(length:--text-xs) text-ink"
+          aria-hidden="true"
+          >1</span
+        >
         <div>
-          <h3 class="step-title">{{ copy.restartTitle }}</h3>
+          <h3 class="step-title mb-1 font-semibold text-ink">{{ copy.restartTitle }}</h3>
           <p>{{ copy.restartDescription }}</p>
         </div>
       </li>
-      <li class="recovery-step">
-        <span class="step-number" aria-hidden="true">2</span>
+      <li class="recovery-step flex gap-4 text-control leading-[1.65] text-muted">
+        <span
+          class="step-number grid size-[26px] shrink-0 place-items-center rounded-full border border-line font-mono text-(length:--text-xs) text-ink"
+          aria-hidden="true"
+          >2</span
+        >
         <div>
-          <h3 class="step-title">{{ copy.reloadTitle }}</h3>
+          <h3 class="step-title mb-1 font-semibold text-ink">{{ copy.reloadTitle }}</h3>
           <p>{{ copy.reloadDescription }}</p>
         </div>
       </li>
@@ -126,7 +153,7 @@ function reloadPage() {
       type="button"
       variant="primary"
       press
-      class="reload-button"
+      class="reload-button min-h-11 gap-[0.65rem]"
       @click="reloadPage"
     >
       <svg
@@ -144,98 +171,6 @@ function reloadPage() {
       </svg>
       {{ copy.reload }}
     </BaseButton>
-    <p class="empty-footer">{{ copy.footer }}</p>
+    <p class="empty-footer mt-8 font-mono text-caption text-muted">{{ copy.footer }}</p>
   </section>
 </template>
-
-<style scoped>
-.empty-state {
-  max-width: 620px;
-  margin: clamp(2rem, 7vh, 5rem) auto;
-  padding: 0 1.5rem 2rem;
-  text-align: center;
-}
-
-.workspace-sketch {
-  width: 220px;
-  margin: 0 auto 1.5rem;
-}
-
-.empty-title {
-  margin: 0.75rem 0;
-  font-size: var(--text-empty-title);
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-
-.empty-description {
-  max-width: 440px;
-  margin: 0 auto;
-  font-size: var(--text-body-small);
-  line-height: 1.7;
-  color: var(--color-muted);
-  text-wrap: pretty;
-}
-
-.recovery-steps {
-  margin: 2rem 0;
-  padding: 1.5rem 0;
-  border-block: 1px solid var(--color-line);
-  list-style: none;
-  display: grid;
-  gap: 1.25rem;
-  text-align: left;
-}
-
-.recovery-step {
-  display: flex;
-  gap: 1rem;
-  font-size: var(--text-control);
-  line-height: 1.65;
-  color: var(--color-muted);
-}
-
-.step-number {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-ink);
-}
-
-.step-title {
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.reload-button {
-  min-height: 44px;
-  gap: 0.65rem;
-}
-
-.empty-footer {
-  margin-top: 2rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  color: var(--color-muted);
-}
-
-@media (max-width: 480px) {
-  .workspace-sketch {
-    width: 170px;
-    margin-bottom: 1rem;
-  }
-
-  .recovery-steps {
-    margin: 1.5rem 0;
-  }
-}
-</style>

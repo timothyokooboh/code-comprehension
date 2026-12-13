@@ -7,7 +7,9 @@ defineProps<{ comparison: ChangeComparison }>();
 
 <template>
   <section :aria-label="messages.changeComparison.label" class="mt-5 border-y border-line py-4">
-    <h3 class="eyebrow">{{ messages.changeComparison.label }}</h3>
+    <h3 class="eyebrow font-mono text-(length:--text-xs) font-medium leading-[1.5] text-muted">
+      {{ messages.changeComparison.label }}
+    </h3>
     <dl class="mt-3 space-y-3 text-xs">
       <div>
         <dt class="text-muted">{{ messages.changeComparison.target }}</dt>

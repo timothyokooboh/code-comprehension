@@ -16,12 +16,12 @@ const expanded = ref(false);
     wide
   >
     <template #trigger="{ attributes }">
-      <div class="diagram-preview mt-3">
-        <img :src="url" :alt="messages.diagram.title" class="diagram-image" />
+      <div class="diagram-preview mt-3 relative pt-11">
+        <img :src="url" :alt="messages.diagram.title" class="diagram-image block max-w-full" />
         <BaseButton
           v-bind="attributes"
           icon
-          class="expand-button"
+          class="expand-button absolute top-0 right-0"
           :aria-label="messages.diagram.expand"
           :title="messages.diagram.expand"
         >
@@ -37,31 +37,10 @@ const expanded = ref(false);
         </BaseButton>
       </div>
     </template>
-    <img :src="url" :alt="messages.diagram.title" class="expanded-diagram" />
+    <img
+      :src="url"
+      :alt="messages.diagram.title"
+      class="expanded-diagram block max-h-[calc(100dvh-10rem)] w-full object-contain"
+    />
   </BaseDialog>
 </template>
-
-<style scoped>
-.diagram-preview {
-  position: relative;
-  padding-top: 2.75rem;
-}
-
-.diagram-image {
-  display: block;
-  max-width: 100%;
-}
-
-.expand-button {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-.expanded-diagram {
-  display: block;
-  width: 100%;
-  max-height: calc(100dvh - 10rem);
-  object-fit: contain;
-}
-</style>

@@ -50,8 +50,8 @@ test('live UI edits and reloads preserve mixed answers and the active review att
     await writeFile(
       component,
       source.replace(
-        'class="answer-editor"',
-        'class="answer-editor" data-live-update="ready" style="--radius-editor: 1.125rem"',
+        '<div class="answer-editor',
+        '<div data-live-update="ready" style="--radius-editor: 1.125rem" class="answer-editor',
       ),
     );
     await expect(page.locator('[data-live-update="ready"]')).toBeVisible();

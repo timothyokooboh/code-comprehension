@@ -62,14 +62,24 @@ const recovery = computed(
 </script>
 
 <template>
-  <section class="written-question" tabindex="-1" :aria-labelledby="`${inputId}-prompt`">
+  <section
+    class="written-question scroll-mt-8 border-b border-line py-6"
+    tabindex="-1"
+    :aria-labelledby="`${inputId}-prompt`"
+  >
     <h3 :id="`${inputId}-prompt`" class="text-[1.1875rem] font-medium leading-snug tracking-tight">
       {{ messages.quiz.question(number, question.prompt) }}
     </h3>
     <div
       v-if="submitted || locked"
-      class="review-panel"
-      :class="{ 'is-complete': feedback, 'needs-recovery': !feedback && recovery }"
+      class="review-panel mt-5 rounded-control border border-l-4 p-5"
+      :class="
+        feedback
+          ? 'is-complete border-ink bg-surface'
+          : recovery
+            ? 'needs-recovery border-warning-border bg-warning-soft'
+            : 'border-ink bg-accent-soft'
+      "
       role="status"
       aria-live="polite"
     >
@@ -86,8 +96,17 @@ const recovery = computed(
 
       <template v-else>
         <div class="flex items-center gap-3 font-semibold">
-          <span v-if="reviewing" class="review-spinner" aria-hidden="true" />
-          <span v-else class="waiting-mark" aria-hidden="true">…</span>
+          <span
+            v-if="reviewing"
+            class="review-spinner size-5 shrink-0 rounded-full border-2 border-current border-r-transparent"
+            aria-hidden="true"
+          />
+          <span
+            v-else
+            class="waiting-mark grid size-6 place-items-center rounded-full border border-current"
+            aria-hidden="true"
+            >…</span
+          >
           {{ statusText }}
         </div>
 
@@ -108,47 +127,9 @@ const recovery = computed(
 </template>
 
 <style scoped>
-.written-question {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--color-line);
-  scroll-margin-top: 2rem;
-}
-
-.review-panel {
-  margin-top: 1.25rem;
-  padding: 1.25rem;
-  background: var(--color-accent-soft);
-  border: 1px solid var(--color-ink);
-  border-left-width: 4px;
-  border-radius: var(--radius-control);
-}
-
-.needs-recovery {
-  background: var(--color-warning-soft);
-  border-color: var(--color-warning-border);
-}
-
-.is-complete {
-  background: var(--color-surface);
-}
-
+/* Keep the established review timing and reduced-motion behaviour. */
 .review-spinner {
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
   animation: review-spin var(--motion-review-cycle-duration) linear infinite;
-  flex-shrink: 0;
-}
-
-.waiting-mark {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
 }
 
 @keyframes review-spin {

@@ -42,6 +42,18 @@ interaction tests at its public boundary; avoid app overrides of primitive chrom
 Prefer static utility names and foundation variables. Keep SDK versions pinned
 together and its APIs out of app components.
 
+Application templates use Tailwind for ordinary layout and presentation, including
+responsive and conditional states. Foundation theme tokens provide utilities such
+as `bg-accent-soft`, `text-muted`, and `rounded-panel`. Component classes retained
+for tests or DOM hooks do not need corresponding CSS rules.
+
+Scoped CSS remains for highlighted code emitted as HTML, the canvas inserted by
+Motion Canvas, native progress-bar parts, and specialised motion. The application
+stylesheet owns document defaults, focus rules, the Mermaid measurement surface,
+and View Transition pseudo-elements. Shared control defaults remain in `ui-lib`'s
+component layer so application utilities can override layout without changing the
+control's interaction contract.
+
 ## Canvas bridge
 
 `apps/web/src/modules/explainer/theme.ts` reads computed foundation tokens once when a
