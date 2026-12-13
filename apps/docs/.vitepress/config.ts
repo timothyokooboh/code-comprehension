@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 import { copy } from './copy';
 
-import { repository } from './constants';
+import { repository, socialPreview } from './constants';
 
 export default defineConfig({
   title: copy.title,
@@ -12,6 +12,20 @@ export default defineConfig({
   srcExclude: ['README.md'],
   base: process.env.DOCS_BASE || '/',
   head: [
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: copy.title }],
+    ['meta', { property: 'og:title', content: copy.title }],
+    ['meta', { property: 'og:description', content: copy.description }],
+    ['meta', { property: 'og:image', content: socialPreview.imageUrl }],
+    ['meta', { property: 'og:image:type', content: 'image/png' }],
+    ['meta', { property: 'og:image:width', content: String(socialPreview.imageWidth) }],
+    ['meta', { property: 'og:image:height', content: String(socialPreview.imageHeight) }],
+    ['meta', { property: 'og:image:alt', content: copy.socialImageAlt }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: copy.title }],
+    ['meta', { name: 'twitter:description', content: copy.description }],
+    ['meta', { name: 'twitter:image', content: socialPreview.imageUrl }],
+    ['meta', { name: 'twitter:image:alt', content: copy.socialImageAlt }],
     [
       'link',
       { rel: 'icon', type: 'image/svg+xml', href: `${process.env.DOCS_BASE || '/'}mark.svg` },
