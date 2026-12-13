@@ -1,6 +1,6 @@
 # product-explainer
 
-Learn how the current system works through a silent animated walkthrough and a short text explanation.
+Learn how the current system works through an explainer video and a short text explanation.
 
 Direct skill invocation
 
