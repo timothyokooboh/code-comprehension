@@ -6,7 +6,7 @@ export const demoCopy = {
     transcriptTitle: 'Read the video transcript',
     transcript: [
       'Your agent wrote it. Can you explain it? Start in your coding agent: use the product-explainer skill to explain this project, then choose general system architecture.',
-      'The agent reads the code and supporting tests. The runtime checks the walkthrough data and opens the explainer in your browser. Watch how the system fits together, or expand The essentials to read at your own pace.',
+      'The agent reads the code and supporting tests. The runtime checks the walkthrough data and opens the explainer in your browser. The animation shows questions moving from a bank into a quiz, then a fresh set being drawn for a retake. Expand The essentials to read at your own pace.',
       'Next, ask the product-quiz skill for two MCQs on system architecture. Choose your answers and submit. Review the explanation for an incorrect answer, open the supporting code, and retake the quiz.',
       'Use change-explainer and change-quiz for your branch, or product-explainer and product-quiz for your codebase. The chat is recreated; the browser uses the real interface. Generation waits and the retake are shortened.',
       'Less comprehension debt. Understand what you ship. Install with npx skills add timothyokooboh/code-comprehension. Visit codecomprehension.veebox.xyz.',
