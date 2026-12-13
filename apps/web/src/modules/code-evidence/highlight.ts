@@ -8,6 +8,7 @@ const escape = (text: string) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+
 export function useHighlightedCode(
   path: () => string,
   lines: () => readonly string[],
