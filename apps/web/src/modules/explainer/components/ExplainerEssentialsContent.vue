@@ -8,8 +8,8 @@ defineProps<{ data: Explainer; references: Explainer['companion']['references'] 
 </script>
 
 <template>
-  <div class="essentials-content">
-    <p v-for="paragraph in data.companion.paragraphs" :key="paragraph">
+  <div class="essentials-content leading-[1.9] text-muted">
+    <p class="mb-3" v-for="paragraph in data.companion.paragraphs" :key="paragraph">
       {{ paragraph }}
     </p>
     <QuestionDiagram v-if="data.companion.diagram" :source="data.companion.diagram.source" />
@@ -17,14 +17,3 @@ defineProps<{ data: Explainer; references: Explainer['companion']['references'] 
     <ChangeComparison v-if="data.comparison" :comparison="data.comparison" />
   </div>
 </template>
-
-<style scoped>
-.essentials-content {
-  line-height: 1.9;
-  color: var(--color-muted);
-}
-
-p {
-  margin-bottom: 12px;
-}
-</style>

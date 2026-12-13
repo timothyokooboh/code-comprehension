@@ -69,6 +69,14 @@ or reviewing code, then run `pnpm format`.
 - Reuse the answer, dialog, select and slider primitives as well as buttons. See
   `docs/ui-system.md` for the inventory, extension rules, renderer token bridge and
   intentional application-owned visual exceptions.
+- Prefer Tailwind utilities for application layout, spacing, typography, colours,
+  and responsive states. Use semantic foundation tokens rather than duplicating
+  colour values. Remove equivalent scoped declarations when migrating a rule;
+  unlayered CSS takes precedence over utilities.
+- Keep focused CSS for generated markup, native pseudo-elements, and specialised
+  motion where it is clearer than utility selectors. Preserve existing dimensions,
+  line heights, breakpoints, focus states, and reduced-motion behaviour during a
+  styling migration. Compare desktop and mobile rendering as well as interactions.
 
 ## Source layout
 

@@ -63,7 +63,11 @@ const lines = computed(() =>
     :animated="false"
   >
     <template #eyebrow
-      ><p class="eyebrow">{{ copy.title }}</p></template
+      ><p
+        class="eyebrow font-mono font-medium leading-[1.5] text-caption tracking-[0.12em] text-code-label uppercase"
+      >
+        {{ copy.title }}
+      </p></template
     >
 
     <template #title
@@ -75,44 +79,55 @@ const lines = computed(() =>
         v-bind="attributes"
         type="button"
         variant="panel"
-        class="reference-trigger"
+        class="reference-trigger w-full justify-start text-left"
         :aria-label="copy.open(location)"
       >
-        <span class="reference-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span class="reference-icon font-mono opacity-55" aria-hidden="true">&lt;/&gt;</span>
         <span
-          ><code>{{ location }}</code
-          ><span v-if="reference.description" class="description">{{
-            reference.description
-          }}</span></span
+          ><code class="text-code wrap-anywhere">{{ location }}</code
+          ><span
+            v-if="reference.description"
+            class="description mt-1 block text-code text-code-description"
+            >{{ reference.description }}</span
+          ></span
         >
-        <span aria-hidden="true" class="expand-icon">↗</span>
+        <span aria-hidden="true" class="expand-icon ml-auto">↗</span>
       </BaseButton>
     </template>
 
-    <p v-if="reference.description" class="code-description">
+    <p v-if="reference.description" class="code-description mx-6 my-[1.2rem]">
       {{ reference.description }}
     </p>
 
     <template v-if="available">
-      <p v-if="!reference.line" class="notice">{{ copy.opening }}</p>
+      <p v-if="!reference.line" class="notice px-6 py-4 text-control">{{ copy.opening }}</p>
 
-      <div class="snapshot-meta">
+      <div
+        class="snapshot-meta flex flex-wrap justify-between gap-2 px-6 py-4 font-mono text-caption leading-[normal] text-code-meta [@media(max-width:600px)]:px-4"
+      >
         <span>{{ copy.captured }}</span><span v-if="snapshot?.commit">{{
           copy.commit(snapshot.commit)
         }}</span>
       </div>
 
-      <div class="code-scroll" tabindex="0" :aria-label="copy.title">
-        <pre><code><span v-for="line in lines" :key="line.number" class="code-line" :class="{ focused: line.focused }"><span class="line-number" aria-hidden="true">{{ line.number }}</span><span v-html="line.html" /></span></code></pre>
+      <div
+        class="code-scroll max-h-[60dvh] overflow-auto border-y border-line bg-code-surface py-4 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-[3px]"
+        tabindex="0"
+        :aria-label="copy.title"
+      >
+        <pre
+          class="m-0 min-w-max font-mono text-code leading-[1.8] [tab-size:2] [@media(max-width:600px)]:text-(length:--text-xs)"
+        ><code><span v-for="line in lines" :key="line.number" class="code-line block min-h-[1.8em] pr-6" :class="{ 'focused bg-code-highlight shadow-code-highlight': line.focused }"><span class="line-number inline-block w-[4.5em] pr-[1.5em] text-right text-code-line-number select-none" aria-hidden="true">{{ line.number }}</span><span v-html="line.html" /></span></code></pre>
       </div>
 
-      <p v-if="snapshot?.truncated" class="notice">{{ copy.truncated }}</p>
+      <p v-if="snapshot?.truncated" class="notice px-6 py-4 text-control">{{ copy.truncated }}</p>
     </template>
 
-    <p v-else class="notice">{{ copy.unavailable }}</p>
+    <p v-else class="notice px-6 py-4 text-control">{{ copy.unavailable }}</p>
 
-    <footer v-if="available">
+    <footer v-if="available" class="px-6 py-4 text-code text-code-label">
       <a
+        class="font-semibold text-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-[3px]"
         v-if="snapshot?.githubUrl"
         :href="snapshot.githubUrl"
         target="_blank"
@@ -124,113 +139,6 @@ const lines = computed(() =>
 </template>
 
 <style scoped>
-.reference-trigger {
-  width: 100%;
-  text-align: left;
-  justify-content: flex-start;
-}
-
-.reference-trigger code {
-  font-size: var(--text-code);
-  overflow-wrap: anywhere;
-}
-
-.reference-icon {
-  font-family: var(--font-mono);
-  opacity: 0.55;
-}
-
-.expand-icon {
-  margin-left: auto;
-}
-
-.description {
-  display: block;
-  font-size: var(--text-code);
-  margin-top: 0.25rem;
-  color: var(--color-code-description);
-}
-
-.eyebrow {
-  font-size: var(--text-caption);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-code-label);
-}
-
-.code-description {
-  margin: 1.2rem 1.5rem;
-}
-
-.snapshot-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 1rem 1.5rem;
-  color: var(--color-code-meta);
-  font: var(--text-caption) var(--font-mono);
-}
-
-.code-scroll {
-  overflow: auto;
-  background: var(--color-code-surface);
-  max-height: 60dvh;
-  padding: 1rem 0;
-  border-block: 1px solid var(--color-line);
-}
-
-pre {
-  font: var(--text-code)/1.8 var(--font-mono);
-  margin: 0;
-  tab-size: 2;
-  min-width: max-content;
-}
-
-.code-line {
-  display: block;
-  padding-right: 1.5rem;
-  min-height: 1.8em;
-}
-
-.code-line.focused {
-  background: var(--color-code-highlight);
-  box-shadow: var(--shadow-code-highlight);
-}
-
-.line-number {
-  display: inline-block;
-  user-select: none;
-  width: 4.5em;
-  text-align: right;
-  padding-right: 1.5em;
-  color: var(--color-code-line-number);
-}
-
-.notice {
-  padding: 1rem 1.5rem;
-  font-size: var(--text-control);
-}
-
-footer {
-  padding: 1rem 1.5rem;
-  font-size: var(--text-code);
-  color: var(--color-code-label);
-}
-
-footer a {
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.code-scroll:focus-visible,
-footer a:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-}
-
 :deep(.hljs-keyword),
 :deep(.hljs-selector-tag) {
   color: var(--color-syntax-keyword);
@@ -254,15 +162,5 @@ footer a:focus-visible {
 :deep(.hljs-title),
 :deep(.hljs-built_in) {
   color: var(--color-syntax-title);
-}
-
-@media (max-width: 600px) {
-  .snapshot-meta {
-    padding: 1rem;
-  }
-
-  pre {
-    font-size: var(--text-xs);
-  }
 }
 </style>

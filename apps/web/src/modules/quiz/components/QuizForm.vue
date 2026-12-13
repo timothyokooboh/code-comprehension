@@ -74,7 +74,10 @@ async function submitReview() {
 </script>
 
 <template>
-  <section :aria-label="messages.assessment.label" class="quiz-workspace">
+  <section
+    :aria-label="messages.assessment.label"
+    class="quiz-workspace mx-6 mb-8 grid grid-cols-1 gap-6 border-t border-line lg:mx-10 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-10"
+  >
     <QuizSidebar
       :quiz="assessment"
       :answers="answers"
@@ -85,15 +88,20 @@ async function submitReview() {
       :retaking="reviewBusy"
       @retake="restart"
     />
-    <div class="workspace-content">
+    <div
+      class="workspace-content mx-auto w-full min-w-0 max-w-[60rem] py-6 lg:col-start-1 lg:row-start-1"
+    >
       <p v-if="displayUnavailable" role="status" class="mb-4 text-sm">
         {{ messages.quiz.displayUnavailable }}
       </p>
 
-      <div class="workspace-caption">
-        <span class="eyebrow">{{
-          result ? messages.workspace.evidence : messages.workspace.prompt
-        }}</span>
+      <div
+        class="workspace-caption flex items-center justify-between gap-4 border-b border-line pb-5"
+      >
+        <span
+          class="eyebrow font-mono text-(length:--text-xs) font-medium leading-[1.5] text-muted"
+          >{{ result ? messages.workspace.evidence : messages.workspace.prompt }}</span
+        >
         <span class="text-xs text-muted">{{
           messages.workspace.questionCount(assessment.questions.length)
         }}</span>
@@ -152,43 +160,3 @@ async function submitReview() {
     </div>
   </section>
 </template>
-
-<style scoped>
-.quiz-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  margin: 0 1.5rem 2rem;
-  border-top: 1px solid var(--color-line);
-}
-
-.workspace-content {
-  width: 100%;
-  max-width: 60rem;
-  min-width: 0;
-  margin-inline: auto;
-  padding-block: 1.5rem;
-}
-
-.workspace-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--color-line);
-}
-
-@media (min-width: 1024px) {
-  .quiz-workspace {
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 2.5rem;
-    margin-inline: 2.5rem;
-  }
-
-  .workspace-content {
-    grid-column: 1;
-    grid-row: 1;
-  }
-}
-</style>

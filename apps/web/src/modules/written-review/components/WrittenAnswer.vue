@@ -79,9 +79,17 @@ onBeforeUnmount(() => {
         : undefined
     "
   >
-    <div class="answer-editor">
-      <div v-if="active" class="recording-surface" @keydown.esc.prevent="speech.cancel">
-        <div class="recording-pill" role="group" :aria-label="messages.speech.recording">
+    <div class="answer-editor relative">
+      <div
+        v-if="active"
+        class="recording-surface flex flex-col gap-3 py-2"
+        @keydown.esc.prevent="speech.cancel"
+      >
+        <div
+          class="recording-pill flex items-center gap-4 rounded-pill bg-recording-surface p-2 text-inverse"
+          role="group"
+          :aria-label="messages.speech.recording"
+        >
           <BaseButton
             ref="cancelButton"
             type="button"
@@ -105,11 +113,14 @@ onBeforeUnmount(() => {
               <path d="m6 6 12 12M18 6 6 18" />
             </svg>
           </BaseButton>
-          <div class="waveform" aria-hidden="true">
+          <div
+            class="waveform flex h-10 min-w-0 flex-1 items-center justify-between gap-[3px] overflow-hidden"
+            aria-hidden="true"
+          >
             <span
               v-for="(level, index) in levels"
               :key="index"
-              class="wave-bar"
+              class="wave-bar h-full max-w-[3px] min-w-px flex-1 rounded-pill bg-recording-wave"
               :style="{ transform: `scaleY(${Math.max(0.08, level)})` }"
             />
           </div>
@@ -131,7 +142,9 @@ onBeforeUnmount(() => {
           </BaseButton>
         </div>
 
-        <p role="status" class="recording-status">{{ messages.speech.states[state] }}</p>
+        <p role="status" class="recording-status text-center text-(length:--text-xs) text-muted">
+          {{ messages.speech.states[state] }}
+        </p>
       </div>
 
       <template v-else>
@@ -152,7 +165,7 @@ onBeforeUnmount(() => {
           round
           press
           variant="surface"
-          class="microphone-button"
+          class="microphone-button absolute right-4 bottom-4"
           :disabled="readonly || !supported"
           :aria-label="messages.speech.start"
           :title="supported ? messages.speech.start : messages.speech.errors.unsupported"
@@ -179,59 +192,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.answer-editor {
-  position: relative;
-}
-
-.microphone-button {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-}
-
-.recording-surface {
-  display: flex;
-  flex-direction: column;
-  padding: 0.5rem 0;
-  gap: 0.75rem;
-}
-
-.recording-pill {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  border-radius: var(--radius-pill);
-  padding: 0.5rem;
-  background: var(--color-recording-surface);
-  color: var(--color-inverse);
-}
-
-.waveform {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3px;
-  overflow: hidden;
-}
-
-.wave-bar {
-  flex: 1;
-  max-width: 3px;
-  min-width: 1px;
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--color-recording-wave);
-}
-
-.recording-status {
-  text-align: center;
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
+/* Override the live amplitude only when the engineer requests reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .wave-bar {
     transform: scaleY(0.15) !important;

@@ -14,7 +14,10 @@ import { messages } from './shared/locales/en';
       class="flex flex-wrap items-center justify-between gap-4 border-t-4 border-t-action border-b border-line bg-canvas px-6 py-5 lg:px-9"
     >
       <div class="flex items-center gap-3">
-        <span aria-hidden="true" class="brand-mark">
+        <span
+          aria-hidden="true"
+          class="brand-mark grid size-[42px] shrink-0 place-items-center rounded-control border border-action bg-action text-inverse shadow-brand"
+        >
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
             <path d="M3 3h9v9H3zM14 14h9v9h-9z" fill="currentColor" />
             <path d="m15 6 3 3 5-6M3 19h8" stroke="currentColor" stroke-width="2" />
@@ -31,18 +34,3 @@ import { messages } from './shared/locales/en';
     <QuizSession v-else />
   </main>
 </template>
-
-<style scoped>
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  background: var(--color-action);
-  color: var(--color-inverse);
-  border: 1px solid var(--color-action);
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-brand);
-}
-</style>

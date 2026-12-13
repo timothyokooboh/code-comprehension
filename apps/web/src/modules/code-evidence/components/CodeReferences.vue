@@ -6,19 +6,9 @@ defineProps<{ references: readonly SourceReference[] }>();
 </script>
 
 <template>
-  <ul class="reference-list">
+  <ul class="reference-list mt-2 grid list-none gap-2 p-0">
     <li v-for="(reference, index) in references" :key="index">
       <CodeReference :reference="reference" />
     </li>
   </ul>
 </template>
-
-<style scoped>
-.reference-list {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  list-style: none;
-  padding: 0;
-}
-</style>

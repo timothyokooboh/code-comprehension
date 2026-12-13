@@ -47,11 +47,23 @@ function seekChapter(id: string) {
 </script>
 
 <template>
-  <section class="player" :aria-label="copy.silent">
-    <div class="player-visual">
-      <div ref="container" class="frame" role="img" :aria-label="copy.canvas" />
+  <section
+    class="player @container overflow-hidden rounded-player border border-line bg-flow-background"
+    :aria-label="copy.silent"
+  >
+    <div class="player-visual relative">
+      <div
+        ref="container"
+        class="frame mx-auto aspect-[8/3] max-h-[360px]"
+        role="img"
+        :aria-label="copy.canvas"
+      />
 
-      <p v-if="status === explainerStates.loading" class="player-loading" role="status">
+      <p
+        v-if="status === explainerStates.loading"
+        class="player-loading absolute inset-0 m-0 grid place-items-center p-4 text-center"
+        role="status"
+      >
         {{ copy.loading }}
       </p>
     </div>
@@ -61,9 +73,11 @@ function seekChapter(id: string) {
       <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
     </div>
 
-    <div class="controls">
+    <div
+      class="controls flex flex-wrap items-center gap-3 px-4 py-3 [@container(max-width:600px)]:grid [@container(max-width:600px)]:grid-cols-[44px_44px_minmax(0,1fr)_auto] [@container(max-width:600px)]:gap-2 [@container(max-width:600px)]:px-3 [@container(max-width:600px)]:py-1"
+    >
       <BaseButton
-        class="playback-button"
+        class="playback-button [@container(max-width:600px)]:size-11 [@container(max-width:600px)]:p-0"
         variant="secondary"
         :aria-label="playing ? copy.pause : copy.play"
         :title="playing ? copy.pause : copy.play"
@@ -74,10 +88,12 @@ function seekChapter(id: string) {
           <path v-if="playing" d="M6 4h4v16H6zM14 4h4v16h-4z" />
           <path v-else d="m7 4 14 8-14 8z" />
         </svg>
-        <span class="button-label">{{ playing ? copy.pause : copy.play }}</span>
+        <span class="button-label [@container(max-width:600px)]:hidden">{{
+          playing ? copy.pause : copy.play
+        }}</span>
       </BaseButton>
       <BaseButton
-        class="playback-button"
+        class="playback-button [@container(max-width:600px)]:size-11 [@container(max-width:600px)]:p-0"
         variant="secondary"
         :aria-label="copy.replay"
         :title="copy.replay"
@@ -97,10 +113,10 @@ function seekChapter(id: string) {
         >
           <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
         </svg>
-        <span class="button-label">{{ copy.replay }}</span>
+        <span class="button-label [@container(max-width:600px)]:hidden">{{ copy.replay }}</span>
       </BaseButton>
       <BaseSlider
-        class="timeline"
+        class="timeline [@container(max-width:600px)]:min-w-0"
         :label="copy.position"
         :min="0"
         :max="duration"
@@ -109,11 +125,14 @@ function seekChapter(id: string) {
         :disabled="status !== explainerStates.ready"
         @update:model-value="seek"
       />
-      <output>{{ copy.time(seconds, duration) }}</output>
+      <output class="whitespace-nowrap tabular-nums [@container(max-width:600px)]:text-[12px]">{{
+        copy.time(seconds, duration)
+      }}</output>
     </div>
 
-    <div class="playback-speed">
+    <div class="playback-speed flex items-center gap-3 px-4 py-1">
       <BaseSelect
+        class="min-w-20 flex-none"
         :label="copy.speed"
         :model-value="String(speed)"
         :options="speedOptions"
@@ -122,8 +141,11 @@ function seekChapter(id: string) {
       />
     </div>
 
-    <div class="chapters">
+    <div
+      class="chapters flex flex-wrap items-center gap-3 px-4 py-3 [@container(max-width:600px)]:flex-nowrap [@container(max-width:600px)]:gap-2 [@container(max-width:600px)]:px-3 [@container(max-width:600px)]:pt-1 [@container(max-width:600px)]:pb-3 [@container(max-width:600px)]:text-[12px]"
+    >
       <BaseSelect
+        class="[@container(max-width:600px)]:min-h-11 [@container(max-width:600px)]:px-2.5 [@container(max-width:600px)]:py-2"
         :label="copy.chapters"
         :model-value="currentChapter"
         :options="chapterOptions"
@@ -135,103 +157,11 @@ function seekChapter(id: string) {
 </template>
 
 <style scoped>
-.player {
-  container-type: inline-size;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-player);
-  overflow: hidden;
-  background: var(--color-flow-background);
-}
-
-.player-visual {
-  position: relative;
-}
-
-.player-loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: 16px;
-  text-align: center;
-}
-
-.frame {
-  aspect-ratio: 8 / 3;
-  max-height: 360px;
-  margin-inline: auto;
-}
-
+/* Motion Canvas owns this element; it is not part of the Vue template. */
 .frame :deep(canvas) {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: contain;
-}
-
-.playback-speed {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 16px;
-}
-
-.playback-speed :deep(.base-select-trigger) {
-  flex: 0 0 auto;
-  min-width: 5rem;
-}
-
-.controls,
-.chapters {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  flex-wrap: wrap;
-}
-
-output {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-@container (max-width: 600px) {
-  .controls {
-    display: grid;
-    grid-template-columns: 44px 44px minmax(0, 1fr) auto;
-    gap: 8px;
-    padding: 4px 12px;
-  }
-
-  .playback-button {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-  }
-
-  .button-label {
-    display: none;
-  }
-
-  .timeline {
-    min-width: 0;
-  }
-
-  output {
-    font-size: 12px;
-  }
-
-  .chapters {
-    flex-wrap: nowrap;
-    gap: 8px;
-    padding: 4px 12px 12px;
-    font-size: 12px;
-  }
-
-  .chapters :deep(.base-select-trigger) {
-    min-height: 44px;
-    padding: 8px 10px;
-  }
 }
 </style>

@@ -14,22 +14,30 @@ defineProps<{
 
 <template>
   <nav :aria-label="messages.workspace.navigation" class="question-nav">
-    <p class="eyebrow">{{ messages.workspace.navigation }}</p>
+    <p class="eyebrow font-mono text-(length:--text-xs) font-medium leading-[1.5] text-muted">
+      {{ messages.workspace.navigation }}
+    </p>
 
-    <ol class="mt-4 space-y-1">
+    <ol
+      class="mt-4 space-y-1 [@media(max-width:1023px)]:mt-2 [@media(max-width:1023px)]:flex [@media(max-width:1023px)]:gap-1 [@media(max-width:1023px)]:overflow-x-auto"
+    >
       <li v-for="(entry, index) in entries" :key="entry.anchor">
         <a
           :href="`#${entry.anchor}`"
           :aria-label="messages.workspace.jumpTo(index + 1, entry.prompt)"
-          class="question-link"
+          class="question-link flex items-start gap-3 rounded-control p-3 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-soft [@media(max-width:1023px)]:p-2"
         >
           <span
-            class="question-index"
-            :class="{ 'is-answered': entry.answered }"
+            class="question-index grid h-7 flex-[0_0_1.75rem] place-items-center rounded-control border text-(length:--text-xs) tabular-nums [@media(max-width:1023px)]:size-8"
+            :class="
+              entry.answered
+                ? 'is-answered border-ink bg-accent text-ink shadow-index'
+                : 'border-line'
+            "
             aria-hidden="true"
             >{{ index + 1 }}</span
           >
-          <span class="min-w-0">
+          <span class="min-w-0 [@media(max-width:1023px)]:hidden">
             <span class="block text-sm font-semibold leading-5">{{ entry.prompt }}</span>
             <span class="mt-1 block text-xs text-muted">{{
               entry.writtenStatus ??
@@ -47,59 +55,3 @@ defineProps<{
     </ol>
   </nav>
 </template>
-
-<style scoped>
-.question-link {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  border-radius: var(--radius-control);
-}
-
-.question-index {
-  display: grid;
-  place-items: center;
-  flex: 0 0 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-}
-
-.is-answered {
-  background: var(--color-accent);
-  color: var(--color-ink);
-  border-color: var(--color-ink);
-  box-shadow: var(--shadow-index);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .question-link:hover {
-    background: var(--color-accent-soft);
-  }
-}
-
-@media (max-width: 1023px) {
-  ol {
-    display: flex;
-    gap: 0.25rem;
-    overflow-x: auto;
-    margin-top: 0.5rem;
-  }
-
-  .question-link {
-    padding: 0.5rem;
-  }
-
-  .question-link > span:last-child {
-    display: none;
-  }
-
-  .question-index {
-    width: 2rem;
-    height: 2rem;
-  }
-}
-</style>
