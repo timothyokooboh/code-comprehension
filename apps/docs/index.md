@@ -14,7 +14,7 @@ hero:
       link: /guide/how-it-works
 features:
   - title: Learn how it works
-    details: Watch a short, silent walkthrough of a module or the overall architecture. Read the essentials at your own pace.
+    details: Watch a short explainer video of a module or the overall architecture. Read the essentials at your own pace.
     link: /skills/product-explainer
   - title: Check your understanding
     details: Predict behaviour, explain a decision, or trace a failure. Choose MCQs, written responses, or both.
