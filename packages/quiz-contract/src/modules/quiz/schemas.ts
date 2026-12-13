@@ -11,12 +11,14 @@ import {
   quizSchemaVersion,
   writtenQuizSchemaVersion,
 } from './constants.ts';
+
 export { sourceReferenceSchema } from '../code-evidence/schemas.ts';
 export const questionCountSchema = z.number().int().positive();
 export const questionFormatSchema = z.enum(questionFormats);
 const text = z.string().trim().min(1);
 const identifier = text.regex(/^[a-zA-Z0-9_-]+$/);
 const optionSchema = z.strictObject({ id: identifier, text });
+
 export const mcqQuestionSchema = z
   .strictObject({
     id: identifier,
@@ -30,6 +32,7 @@ export const mcqQuestionSchema = z
   })
   .superRefine((question, context) => {
     const optionIds = question.options.map((option) => option.id);
+
     if (new Set(optionIds).size !== optionIds.length) {
       context.addIssue({
         code: 'custom',
@@ -37,6 +40,7 @@ export const mcqQuestionSchema = z
         params: { reason: quizIssueCodes.duplicateId },
       });
     }
+
     if (new Set(question.correctOptionIds).size !== question.correctOptionIds.length) {
       context.addIssue({
         code: 'custom',
@@ -44,6 +48,7 @@ export const mcqQuestionSchema = z
         params: { reason: quizIssueCodes.duplicateId },
       });
     }
+
     if (question.correctOptionIds.some((id) => !optionIds.includes(id))) {
       context.addIssue({
         code: 'custom',
@@ -55,6 +60,7 @@ export const mcqQuestionSchema = z
       question.type === questionTypes.single
         ? question.correctOptionIds.length === 1
         : question.correctOptionIds.length >= minimumMultipleAnswers;
+
     if (!validCount) {
       context.addIssue({
         code: 'custom',
@@ -63,6 +69,7 @@ export const mcqQuestionSchema = z
       });
     }
   });
+
 export const writtenQuestionSchema = z.strictObject({
   id: identifier,
   type: z.literal(questionTypes.written),
@@ -72,7 +79,9 @@ export const writtenQuestionSchema = z.strictObject({
   references: z.array(sourceReferenceSchema).min(1),
   diagram: z.strictObject({ format: z.literal('mermaid'), source: text }).optional(),
 });
+
 const questionSchema = z.discriminatedUnion('type', [mcqQuestionSchema, writtenQuestionSchema]);
+
 export const quizSchema = z
   .strictObject({
     schemaVersion: z.union([z.literal(quizSchemaVersion), z.literal(writtenQuizSchemaVersion)]),
@@ -103,9 +112,11 @@ export const quizSchema = z
         });
       }
     }
+
     if (quiz.selectionFormat === questionFormats.mixed && quiz.writtenCount === undefined) {
       context.addIssue({ code: 'custom', path: ['writtenCount'] });
     }
+
     if (
       (quiz.selectionFormat === questionFormats.mcq &&
         quiz.questions.some((question) => question.type === questionTypes.written)) ||
@@ -114,11 +125,13 @@ export const quizSchema = z
     ) {
       context.addIssue({ code: 'custom', path: ['selectionFormat'] });
     }
+
     if (quiz.writtenCount !== undefined) {
       const count = Math.min(quiz.selectionSize ?? quiz.questions.length, quiz.questions.length);
       const written = quiz.questions.filter(
         (question) => question.type === questionTypes.written,
       ).length;
+
       if (
         quiz.selectionFormat !== questionFormats.mixed ||
         quiz.writtenCount >= count ||
@@ -133,6 +146,7 @@ export const quizSchema = z
       if (quiz.schemaVersion === quizSchemaVersion && question.type === questionTypes.written) {
         context.addIssue({ code: 'custom', path: ['schemaVersion'] });
       }
+
       if (seen.has(question.id)) {
         context.addIssue({
           code: 'custom',

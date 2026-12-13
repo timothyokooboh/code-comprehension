@@ -15,42 +15,50 @@ const cancelButton = useTemplateRef('cancelButton');
 const limited = ref(false);
 const speech = useDictation(append);
 const { state, active, levels, error, supported } = speech;
+
 function append(transcript: string) {
   if (props.readonly) return;
   const combined = appendTranscript(props.answer, transcript);
   limited.value = combined.length > reviewLimits.answerCharacters;
   emit('answer', [combined.slice(0, reviewLimits.answerCharacters)]);
 }
+
 function update(value: string) {
   emit('answer', [value]);
 }
+
 function start() {
   limited.value = false;
   void speech.start();
 }
+
 watch(
   active,
   async (value) => {
     emit('recording', value);
     await nextTick();
+
     if (!value && textarea.value) {
       textarea.value.focusEnd();
     } else cancelButton.value?.focus();
   },
   { flush: 'sync' },
 );
+
 watch(state, async (value) => {
   if (value === speechStates.listening) {
     await nextTick();
     stopButton.value?.focus();
   }
 });
+
 watch(
   () => props.readonly,
   (value) => {
     if (value) speech.cancel();
   },
 );
+
 onBeforeUnmount(() => {
   speech.cancel();
   emit('recording', false);
@@ -122,8 +130,10 @@ onBeforeUnmount(() => {
             </svg>
           </BaseButton>
         </div>
+
         <p role="status" class="recording-status">{{ messages.speech.states[state] }}</p>
       </div>
+
       <template v-else>
         <BaseTextarea
           :id="id"
@@ -172,17 +182,20 @@ onBeforeUnmount(() => {
 .answer-editor {
   position: relative;
 }
+
 .microphone-button {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
 }
+
 .recording-surface {
   display: flex;
   flex-direction: column;
   padding: 0.5rem 0;
   gap: 0.75rem;
 }
+
 .recording-pill {
   display: flex;
   align-items: center;
@@ -192,6 +205,7 @@ onBeforeUnmount(() => {
   background: var(--color-recording-surface);
   color: var(--color-inverse);
 }
+
 .waveform {
   display: flex;
   flex: 1;
@@ -202,6 +216,7 @@ onBeforeUnmount(() => {
   gap: 3px;
   overflow: hidden;
 }
+
 .wave-bar {
   flex: 1;
   max-width: 3px;
@@ -210,11 +225,13 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-pill);
   background: var(--color-recording-wave);
 }
+
 .recording-status {
   text-align: center;
   font-size: var(--text-xs);
   color: var(--color-muted);
 }
+
 @media (prefers-reduced-motion: reduce) {
   .wave-bar {
     transform: scaleY(0.15) !important;

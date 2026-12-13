@@ -20,6 +20,7 @@ test('cached product retakes draw new questions while reload preserves the activ
   page,
 }) => {
   const repo = createRepository();
+
   try {
     const fixture = JSON.parse(
       readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
@@ -53,6 +54,7 @@ test('cached product retakes draw new questions while reload preserves the activ
       JSON.parse(runCli(['--check-product', 'overview', '--repo', repo.path]).stdout).status,
     ).toBe('reusable');
     const app = await launchCli(['--product-bank', 'overview', '--repo', repo.path]);
+
     try {
       await page.goto(app.url);
       await expect(page.locator('fieldset')).toHaveCount(10);

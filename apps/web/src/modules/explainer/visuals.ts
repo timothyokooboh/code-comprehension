@@ -18,9 +18,12 @@ export function placeNodes(scene: ExplainerScene): Map<string, NodePlacement> {
       height: 110,
     }),
   );
+
   if (scene.demo) placements.set(scene.demo.nodeId, { x: -330, width: 500, height: 250 });
+
   return placements;
 }
+
 export function createNode(label: string, placement: NodePlacement, palette: ExplainerTheme) {
   const box = new Rect({
     ...placement,
@@ -40,8 +43,10 @@ export function createNode(label: string, placement: NodePlacement, palette: Exp
       fill: palette.ink,
     }),
   );
+
   return box;
 }
+
 export function createDemo(
   scene: ExplainerScene,
   placement: NodePlacement,
@@ -121,6 +126,7 @@ export function createDemo(
   });
   result.add(resultText);
   box.add([...dots, windowLabel, title, input, body, result, action]);
+
   function show(beat: SceneBeat) {
     body.text(beat.demo!.body);
     actionText.text(beat.demo!.action ?? '');
@@ -129,5 +135,6 @@ export function createDemo(
     result.opacity(beat.demo!.result ? 1 : 0);
     body.opacity(beat.demo!.result ? 0 : 1);
   }
+
   return { box, show };
 }

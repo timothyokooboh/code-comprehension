@@ -7,9 +7,11 @@ export function useReviewTransition() {
 
   async function updateReview(update: () => void, animate: boolean) {
     interruptViewTransition();
+
     if (!animate || !document.startViewTransition || !matchMedia(reviewLayoutQuery).matches) {
       update();
       await nextTick();
+
       return;
     }
     const transition = startViewTransition(async () => {
@@ -19,6 +21,7 @@ export function useReviewTransition() {
     active = transition;
     // A skipped snapshot must never prevent the underlying assessment update.
     void transition.ready.catch(() => {});
+
     try {
       await transition.finished;
     } finally {
@@ -27,5 +30,6 @@ export function useReviewTransition() {
   }
 
   onScopeDispose(() => active?.skipTransition());
+
   return { updateReview };
 }

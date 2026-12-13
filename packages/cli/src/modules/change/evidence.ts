@@ -11,7 +11,9 @@ export async function readCurrentChangeEvidence(directory: string) {
     manifest.comparison.target,
     manifest.baselineOverride,
   );
+
   if (snapshot.fingerprint !== manifest.fingerprint)
     throw new CliError(cliErrorCodes.changeChanged);
+
   return session;
 }

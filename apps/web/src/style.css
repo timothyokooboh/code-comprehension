@@ -3,6 +3,7 @@
 @import 'tailwindcss';
 
 @import '@code-comprehension/ui-foundations/style.css';
+
 @source "../../../packages/ui-lib/src";
 
 body {
@@ -12,6 +13,7 @@ body {
 }
 
 /* Mermaid needs layout measurements without exposing its temporary render surface. */
+
 .diagram-render-surface {
   position: fixed;
   inset: 0;
@@ -26,24 +28,29 @@ body {
   line-height: 1.5;
   color: var(--color-muted);
 }
+
 :where(a, summary):focus-visible {
   outline: var(--focus-width) solid var(--color-ink);
   outline-offset: var(--focus-offset);
 }
 
 /* Keep controls usable while their visual snapshots animate. */
+
 :root {
   view-transition-name: none;
 }
+
 ::view-transition {
   pointer-events: none;
 }
 
 /* Snapshot the answer/evidence panels; keep the surrounding application stationary. */
+
 ::view-transition-group(*) {
   animation-duration: var(--motion-view-duration);
   animation-timing-function: var(--motion-press-easing);
 }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
     animation-duration: 0s;

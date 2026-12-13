@@ -41,6 +41,20 @@ to a cleanup ticket.
 - Test observable behaviour through the agreed public boundaries. Preserve the
   success and failure cases when restructuring implementation.
 
+## Whitespace and reading flow
+
+Use a single blank line after imports, between functions, and around substantial
+multiline declarations. Separate setup from a return value and distinct steps in
+longer functions. Keep closely related short declarations together.
+
+In Vue files, separate the script, template, and style blocks. Use blank lines
+between logical template sections and CSS rules. Preserve whitespace inside text,
+inline elements, code samples, and other whitespace-sensitive content.
+
+Prettier handles indentation and wrapping and preserves intentional blank lines;
+it does not decide where logical groups begin. Add those separations while writing
+or reviewing code, then run `pnpm format`.
+
 ## Shared browser UI
 
 - Use `packages/ui-foundations` for semantic design tokens and `packages/ui-lib`

@@ -4,6 +4,7 @@ import { type McqQuestion, type Quiz } from './types.ts';
 
 function isCorrect(question: McqQuestion, selection: readonly string[]) {
   const selected = new Set(selection);
+
   return (
     selected.size === selection.length &&
     selected.size === question.correctOptionIds.length &&
@@ -21,6 +22,7 @@ export function scoreQuiz(quiz: Quiz, answers: Answers) {
     }));
   const correct = questions.filter((question) => question.correct).length;
   const total = questions.length;
+
   return {
     correct,
     total,

@@ -6,6 +6,7 @@ test('shared playback controls support keyboard selection, decimal bounds and di
   page,
 }) => {
   const app = await launchCli(['--dev-ui', resolve('apps/web')]);
+
   try {
     await page.goto(app.url);
     await page.evaluate(

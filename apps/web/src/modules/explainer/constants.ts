@@ -11,6 +11,7 @@ export const colorTokens = {
   action: '--color-flow-action',
   font: '--font-flow',
 } as const;
+
 export const numberTokens = {
   editorSize: '--flow-editor-size',
   editorLineHeight: '--flow-editor-line-height',
@@ -37,6 +38,7 @@ export const explainerErrors = {
   unavailable: 'explainer_unavailable',
   invalid: 'explainer_invalid',
 } as const;
+
 export const requestTimeoutMs = 5_000;
 
 export const seekStepSeconds = 0.1;

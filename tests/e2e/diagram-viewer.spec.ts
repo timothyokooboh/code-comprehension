@@ -7,11 +7,13 @@ const quizFile = fileURLToPath(new URL('../fixtures/quiz.json', import.meta.url)
 for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as const) {
   test(`diagram expands and closes accessibly (${mode})`, async ({ page }) => {
     if (mode === 'reduced-motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+
     if (mode === 'without-view-transitions') {
       await page.addInitScript(() =>
         Object.defineProperty(document, 'startViewTransition', { value: undefined }),
       );
     }
+
     if (mode === 'animated') {
       await page.addInitScript(() => {
         const state = Object.assign(window, {
@@ -26,11 +28,13 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
             () => state.diagramTransitions.push('ready'),
             (error) => state.diagramTransitions.push(String(error)),
           );
+
           return transition;
         };
       });
     }
     const app = await launchCli(['--quiz', quizFile]);
+
     try {
       await page.route('**/api/quiz', async (route) => {
         const response = await route.fetch();
@@ -49,6 +53,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       await expect(expand).toBeVisible();
       const inline = page.getByRole('img', { name: 'Supporting diagram', exact: true });
       const originalWidth = (await inline.boundingBox())!.width;
+
       if (mode === 'animated') {
         await page.evaluate(async () => {
           await Promise.all(Reflect.get(window, 'diagramTransitionFinishes') as Promise<void>[]);
@@ -58,6 +63,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       await expand.click();
       const dialog = page.getByRole('dialog', { name: 'Supporting diagram', exact: true });
       await expect(dialog).toBeVisible();
+
       if (mode === 'animated') {
         await page.evaluate(() =>
           Promise.all(Reflect.get(window, 'diagramTransitionFinishes') as Promise<void>[]),
@@ -75,6 +81,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       await close.click();
       await expect(dialog).not.toBeVisible();
       await expect(expand).toBeFocused();
+
       if (mode === 'animated') {
         await page.evaluate(() =>
           Promise.all(Reflect.get(window, 'diagramTransitionFinishes') as Promise<void>[]),
@@ -87,6 +94,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
       await expect(expand).toBeFocused();
       await expect(page.getByRole('heading', { name: /Score:/ })).toBeVisible();
       expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+
       if (mode === 'animated') {
         const transitions = await page.evaluate(
           () => Reflect.get(window, 'diagramTransitions') as string[],

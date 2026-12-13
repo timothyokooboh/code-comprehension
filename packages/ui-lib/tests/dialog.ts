@@ -7,6 +7,7 @@ export function mount() {
       setup() {
         const open = ref(false);
         const visible = ref(true);
+
         return () =>
           h('section', [
             h(BaseButton, {}, () => 'Background action'),

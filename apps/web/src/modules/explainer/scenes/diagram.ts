@@ -19,6 +19,7 @@ export function createDiagramScene(scene: ExplainerScene, palette: ExplainerThem
         ? demo!.box
         : createNode(node.label, placements.get(node.id)!, palette);
     nodes.push(box);
+
     return box;
   });
 
@@ -30,6 +31,7 @@ export function createDiagramScene(scene: ExplainerScene, palette: ExplainerThem
       const isDemo = box === demo?.box;
       const inactiveFill = index === boxes.length - 1 ? palette.secondary : palette.paper;
       box.fill(isDemo ? palette.paper : active ? palette.accent : inactiveFill);
+
       if (!isDemo) {
         box
           .findAll((node): node is Txt => node instanceof Txt)
@@ -38,5 +40,6 @@ export function createDiagramScene(scene: ExplainerScene, palette: ExplainerThem
     });
     yield* flow.animate(beat, reducedMotion);
   }
+
   return { nodes, animate };
 }

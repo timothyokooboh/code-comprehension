@@ -7,6 +7,7 @@ import { runCli } from '../support/cli.js';
 function legacyBank() {
   const repo = createRepository();
   const quiz = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
+
   for (const question of quiz.questions) question.references = [{ path: 'payment.ts' }];
   repo.write(
     'generated.json',
@@ -33,13 +34,16 @@ function legacyBank() {
   );
   delete bank.scope.focus;
   repo.write('.comprehension/cache/architecture.json', JSON.stringify(bank));
+
   return repo;
 }
+
 const check = (repo: string) =>
   JSON.parse(runCli(['--check-product', 'architecture', '--repo', repo]).stdout);
 
 test('unchanged legacy general banks need architecture review and cannot launch', () => {
   const repo = legacyBank();
+
   try {
     expect(check(repo.path)).toMatchObject({
       status: 'review_required',
@@ -57,6 +61,7 @@ test('unchanged legacy general banks need architecture review and cannot launch'
 
 test('architecture retention requires explicit semantic confirmation and preserves reviewed questions', () => {
   const repo = legacyBank();
+
   try {
     const review = check(repo.path);
     const receipt = {
@@ -67,6 +72,7 @@ test('architecture retention requires explicit semantic confirmation and preserv
     };
     const retain = (value: unknown) => {
       repo.write('receipt.json', JSON.stringify(value));
+
       return runCli(['--retain-product', join(repo.path, 'receipt.json'), '--repo', repo.path]);
     };
     expect(retain(receipt).status).toBe(1);
@@ -98,6 +104,7 @@ test('architecture retention requires explicit semantic confirmation and preserv
 
 test('new general banks declare architecture intent; incompatible legacy content can be regenerated', () => {
   const repo = legacyBank();
+
   try {
     const input = JSON.parse(readFileSync(join(repo.path, 'generated.json'), 'utf8'));
     delete input.scope.focus;
@@ -124,6 +131,7 @@ test('new general banks declare architecture intent; incompatible legacy content
 
 test('architecture review tokens reject changed evidence and explicit refresh still requires generation', () => {
   const repo = legacyBank();
+
   try {
     const review = check(repo.path);
     repo.write(

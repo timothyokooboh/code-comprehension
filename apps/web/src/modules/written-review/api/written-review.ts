@@ -15,6 +15,7 @@ export class ReviewRequestError extends Error {
     super(code);
   }
 }
+
 async function request(path: string, signal: AbortSignal, token?: string, body?: unknown) {
   try {
     const response = await fetch(path, {
@@ -27,21 +28,28 @@ async function request(path: string, signal: AbortSignal, token?: string, body?:
       signal: AbortSignal.any([signal, AbortSignal.timeout(reviewTimings.requestMs)]),
     });
     const data = await response.json();
+
     if (!response.ok)
       throw new ReviewRequestError(
         Object.values(reviewErrors).includes(data.code) ? data.code : reviewErrors.unavailable,
       );
+
     return data;
   } catch (error) {
     if (error instanceof ReviewRequestError) throw error;
+
     throw new ReviewRequestError(reviewErrors.unavailable);
   }
 }
+
 export async function loadReviewSession(signal: AbortSignal) {
   const parsed = reviewSessionSchema.safeParse(await request(reviewPaths.session, signal));
+
   if (!parsed.success) throw new ReviewRequestError(reviewErrors.invalid);
+
   return parsed.data;
 }
+
 export async function loadReview(
   session: ReviewSession,
   signal: AbortSignal,
@@ -54,7 +62,9 @@ export async function loadReview(
     submission,
   );
   const parsed = reviewSnapshotSchema.safeParse(data);
+
   if (!parsed.success) throw new ReviewRequestError(reviewErrors.invalid);
+
   return parsed.data;
 }
 
@@ -66,6 +76,8 @@ export async function retakeReview(
   const parsed = reviewSnapshotSchema.safeParse(
     await request(reviewPaths.retake, signal, session.token, retake),
   );
+
   if (!parsed.success) throw new ReviewRequestError(reviewErrors.invalid);
+
   return parsed.data;
 }

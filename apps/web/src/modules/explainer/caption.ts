@@ -22,8 +22,10 @@ function layoutWords(text: string, palette: ExplainerTheme) {
   const space = context.measureText(' ').width;
   const lines: { text: string; width: number }[][] = [[]];
   let width = 0;
+
   for (const word of text.trim().split(/\s+/u)) {
     const measured = context.measureText(word).width;
+
     if (width && width + space + measured > captionWidth) {
       lines.push([]);
       width = 0;
@@ -31,9 +33,11 @@ function layoutWords(text: string, palette: ExplainerTheme) {
     lines.at(-1)!.push({ text: word, width: measured });
     width += (width ? space : 0) + measured;
   }
+
   return lines.flatMap((line, row) => {
     const lineWidth = line.reduce((sum, word) => sum + word.width, 0) + space * (line.length - 1);
     let x = -lineWidth / 2;
+
     return line.map((word) => {
       const position = {
         ...word,
@@ -41,6 +45,7 @@ function layoutWords(text: string, palette: ExplainerTheme) {
         y: (row - (lines.length - 1) / 2) * lineHeight,
       };
       x += word.width + space;
+
       return position;
     });
   });
@@ -51,6 +56,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 export function createCaption(palette: ExplainerTheme) {
   const { captionSize: fontSize, font: fontFamily } = palette;
   const node = new Node({ y: captionY });
+
   function* show(text: string, duration: number, reducedMotion: boolean, finalBeat: boolean) {
     node.removeChildren();
     node.opacity(1);
@@ -69,8 +75,10 @@ export function createCaption(palette: ExplainerTheme) {
         }),
     );
     node.add(words);
+
     if (reducedMotion) {
       yield* waitFor(duration);
+
       return;
     }
     let delay = 0;
@@ -81,6 +89,7 @@ export function createCaption(palette: ExplainerTheme) {
           minimumWordGapSeconds,
           initialWordGapSeconds - index * wordGapAccelerationSeconds,
         ) + (/[.,—]$/u.test(word.text) ? punctuationPauseSeconds : 0);
+
       return start;
     });
     const scale = Math.min(
@@ -103,5 +112,6 @@ export function createCaption(palette: ExplainerTheme) {
       node.y(captionY - risePixels * exit);
     });
   }
+
   return { node, show };
 }

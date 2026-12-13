@@ -55,12 +55,14 @@ export function createReviewSession(
     recovery.data ?? { sessionId: recovery.sessionId, submission: null, feedback: null },
     (value) => persist(state.snapshot(), value),
   );
+
   function persist(assessment: RecoveryData['assessment'] = state.snapshot(), value?: SavedReview) {
     const snapshot = review.snapshot();
     const retaking =
       value?.attemptId !== undefined &&
       value.attemptId !== snapshot.attemptId &&
       assessment.revision === state.snapshot().revision;
+
     if (retaking)
       assessment = {
         ...assessment,
@@ -82,12 +84,15 @@ export function createReviewSession(
       failed: snapshot.status === reviewStates.failed,
       ...value,
     });
+
     if (retaking) state.adoptDisplay(assessment);
   }
+
   function bind(address: string) {
     url = address;
     persist();
   }
+
   return {
     state,
     review,

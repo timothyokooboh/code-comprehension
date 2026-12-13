@@ -1,6 +1,7 @@
 import { defineConfig, mergeConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 import webConfig from '../vite.config.ts';
+
 export default mergeConfig(
   webConfig,
   defineConfig({

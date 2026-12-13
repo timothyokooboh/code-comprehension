@@ -5,6 +5,7 @@ test('silent explainer supports playback, chapters and a readable companion', as
   page,
 }, testInfo) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(`${app.url}/explainer`);
@@ -35,6 +36,7 @@ test('explainer request failures recover and the text equivalent works on mobile
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -64,6 +66,7 @@ test('renderer load failure leaves the readable walkthrough available and can be
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.route('**/assets/player-*.js', (route) => route.abort());
     await page.goto(`${app.url}/explainer`);
@@ -81,6 +84,7 @@ test('maximum chapter navigation fits the laptop and generated markup stays text
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.route('**/api/explainer', async (route) => {
@@ -121,6 +125,7 @@ test('visual demo playback changes frames, seeks deterministically, and stays si
   page,
 }, testInfo) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/visual-explainer.json']);
+
   try {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(`${app.url}/explainer`);
@@ -172,6 +177,7 @@ test('the renderer captures foundation colours at setup without changing its pal
     });
   });
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.goto(`${app.url}/explainer`);
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
@@ -196,6 +202,7 @@ test('Flow captions reveal on the seekable timeline and hold still with reduced 
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.goto(`${app.url}/explainer`);
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
@@ -226,11 +233,13 @@ test('scene library renders captured code, repairs and sampled items with revers
   const app = await launchCli(['--explainer', 'tests/fixtures/scene-library-explainer.json']);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+
   try {
     await page.goto(`${app.url}/explainer`);
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled();
     const position = page.getByLabel('Playback position');
     const canvas = page.locator('.frame canvas');
+
     for (const [name, seconds] of [
       ['code', '10'],
       ['repair', '21'],
@@ -271,6 +280,7 @@ test('playback icons and slider thumb remain aligned at both ends and midpoint',
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.goto(`${app.url}/explainer`);
     const play = page.getByRole('button', { name: 'Play', exact: true });
@@ -285,12 +295,14 @@ test('playback icons and slider thumb remain aligned at both ends and midpoint',
     await pause.click();
     const slider = page.getByRole('slider', { name: 'Playback position' });
     const maximum = Number(await slider.getAttribute('max'));
+
     for (const fraction of [0, 0.5, 1]) {
       await slider.fill(String(maximum * fraction));
       await expect
         .poll(async () => {
           const track = (await page.locator('.base-slider-track').boundingBox())!;
           const thumb = (await page.locator('.base-slider-thumb').boundingBox())!;
+
           return Math.max(
             Math.abs(thumb.y + thumb.height / 2 - (track.y + track.height / 2)),
             Math.abs(thumb.x + thumb.width / 2 - (track.x + track.width * fraction)),
@@ -308,6 +320,7 @@ test('essentials expands and dismisses on the backdrop without dismissing on con
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.goto(`${app.url}/explainer`);
     const expand = page.getByRole('button', { name: 'Expand essentials' });
@@ -332,11 +345,13 @@ test('playback speed changes timeline pace and survives replay and chapter seeki
   page,
 }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.goto(`${app.url}/explainer`);
     const speed = page.getByRole('combobox', { name: 'Speed', exact: true });
     await expect(speed).toBeEnabled();
     const position = page.getByLabel('Playback position');
+
     async function measurePace(rate: string) {
       await speed.click();
       await page.getByRole('option', { name: rate, exact: true }).click();
@@ -348,8 +363,10 @@ test('playback speed changes timeline pace and survives replay and chapter seeki
       // Measure wall-clock playback, not just the selected label.
       await page.waitForTimeout(1200);
       await page.getByRole('button', { name: 'Pause', exact: true }).click();
+
       return Number(await position.inputValue()) - start;
     }
+
     const slow = await measurePace('0.5×');
     const fast = await measurePace('2×');
     expect(slow).toBeGreaterThan(0);

@@ -1,5 +1,6 @@
 import type { CodeEvidence } from '@code-comprehension/quiz-contract';
 import type { ComputedRef, InjectionKey } from 'vue';
+
 export const evidenceContext: InjectionKey<ComputedRef<readonly CodeEvidence[]>> =
   Symbol('code-evidence');
 

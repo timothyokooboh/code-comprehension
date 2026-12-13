@@ -35,12 +35,14 @@ function questionContent(question: Question) {
 
 export function composeProductBanks(banks: AssessmentBank[], selectionSize: number): Quiz {
   const first = banks[0];
+
   if (
     !first ||
     (banks.length > 1 && banks.some(({ scope }) => scope.kind === productScopeKinds.general))
   ) {
     throw new CliError(cliErrorCodes.productScopesInvalid);
   }
+
   if (banks.length === 1)
     return {
       ...first.quiz,
@@ -55,9 +57,11 @@ export function composeProductBanks(banks: AssessmentBank[], selectionSize: numb
   const byContent = new Map<string, Question>();
   const selectionGroups = banks.map((bank) => {
     const group = new Set<string>();
+
     for (const question of bank.quiz.questions) {
       const content = questionContent(question);
       let combined = byContent.get(content);
+
       if (!combined) {
         combined = {
           ...question,
@@ -79,9 +83,11 @@ export function composeProductBanks(banks: AssessmentBank[], selectionSize: numb
       }
       group.add(combined.id);
     }
+
     return [...group];
   });
   const scope = banks.map((bank) => bank.scope.name);
+
   return {
     schemaVersion: questions.some((question) => question.type === questionTypes.written)
       ? writtenQuizSchemaVersion

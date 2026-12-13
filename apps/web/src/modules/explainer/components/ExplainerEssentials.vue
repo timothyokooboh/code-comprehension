@@ -4,9 +4,11 @@ import { BaseButton, BaseDialog } from '@code-comprehension/ui-lib';
 import type { Explainer } from '@code-comprehension/quiz-contract';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en';
 import ExplainerEssentialsContent from './ExplainerEssentialsContent.vue';
+
 defineProps<{ data: Explainer; references: Explainer['companion']['references'] }>();
 const expanded = ref(false);
 </script>
+
 <template>
   <div class="essentials-heading">
     <h2>{{ copy.companion }}</h2>
@@ -39,6 +41,7 @@ const expanded = ref(false);
   </div>
   <ExplainerEssentialsContent :data="data" :references="references" />
 </template>
+
 <style scoped>
 .essentials-heading {
   display: flex;
@@ -47,6 +50,7 @@ const expanded = ref(false);
   gap: 12px;
   margin-bottom: 16px;
 }
+
 h2 {
   color: var(--color-ink);
   font-size: var(--text-section-subtitle);

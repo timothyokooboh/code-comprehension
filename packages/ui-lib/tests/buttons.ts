@@ -7,6 +7,7 @@ export function mount() {
       setup() {
         const submissions = ref(0);
         const clicks = ref<number[]>([]);
+
         return () =>
           h(
             'form',

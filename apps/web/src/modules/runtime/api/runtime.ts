@@ -8,6 +8,7 @@ import { RuntimeConnectionError } from './runtime-errors';
 
 async function fetchRuntime(signal: AbortSignal) {
   let response: Response;
+
   try {
     response = await fetch(runtimeStatusPath, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(connectionTimeoutMs)]),
@@ -15,17 +16,21 @@ async function fetchRuntime(signal: AbortSignal) {
   } catch (cause) {
     throw new RuntimeConnectionError(runtimeErrorCodes.unavailable, { cause });
   }
+
   if (!response.ok) throw new RuntimeConnectionError(runtimeErrorCodes.unavailable);
+
   return response;
 }
 
 async function readRuntime(response: Response): Promise<RuntimeStatus> {
   let runtime: unknown;
+
   try {
     runtime = await response.json();
   } catch (cause) {
     throw new RuntimeConnectionError(runtimeErrorCodes.invalidResponse, { cause });
   }
+
   if (
     typeof runtime !== 'object' ||
     runtime === null ||
@@ -36,13 +41,16 @@ async function readRuntime(response: Response): Promise<RuntimeStatus> {
   ) {
     throw new RuntimeConnectionError(runtimeErrorCodes.invalidResponse);
   }
+
   if (runtime.status !== runtimeReadyStatus) {
     throw new RuntimeConnectionError(runtimeErrorCodes.notReady);
   }
+
   return { name: runtime.name, status: runtimeReadyStatus };
 }
 
 export async function requestRuntimeStatus(signal: AbortSignal): Promise<RuntimeStatus> {
   const response = await fetchRuntime(signal);
+
   return readRuntime(response);
 }

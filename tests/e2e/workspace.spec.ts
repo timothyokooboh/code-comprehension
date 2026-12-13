@@ -8,6 +8,7 @@ test('question index supports keyboard navigation and the workspace fits a phone
   page,
 }) => {
   const app = await launchCli(['--quiz', quizFile]);
+
   try {
     await page.goto(app.url);
     const navigation = page.getByRole('navigation', { name: 'Question index' });
@@ -38,9 +39,12 @@ test('question index supports keyboard navigation and the workspace fits a phone
 for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as const) {
   test(`stacked form becomes a paired review layout (${mode})`, async ({ page }) => {
     const app = await launchCli(['--quiz', quizFile]);
+
     try {
       await page.setViewportSize({ width: 1440, height: 1000 });
+
       if (mode === 'reduced-motion') await page.emulateMedia({ reducedMotion: 'reduce' });
+
       if (mode === 'without-view-transitions') {
         await page.addInitScript(() => {
           Object.defineProperty(document, 'startViewTransition', { value: undefined });
@@ -80,6 +84,7 @@ for (const mode of ['animated', 'reduced-motion', 'without-view-transitions'] as
         .poll(async () => {
           const answerBox = await question.boundingBox();
           const evidenceBox = await evidence.boundingBox();
+
           return evidenceBox!.x > answerBox!.x + answerBox!.width;
         })
         .toBe(true);

@@ -9,6 +9,7 @@ for (const question of quiz.questions) question.references = [{ path: 'payment.t
 
 test('validates and saves a scoped product bank before serving it through the shared runtime', async () => {
   const repo = createRepository();
+
   try {
     const bank = {
       version: 1,
@@ -57,6 +58,7 @@ test('validates and saves a scoped product bank before serving it through the sh
       { path: 'payment.ts', hash: expect.stringMatching(/^[a-f0-9]{64}$/) },
     ]);
     const app = await launchCli(['--product-bank', 'payments', '--repo', repo.path]);
+
     try {
       const served = await (await fetch(`${app.url}/api/quiz`)).json();
       expect(served.type).toBe('product');

@@ -5,12 +5,14 @@ import { execFileSync } from 'node:child_process';
 import { test, expect } from 'vitest';
 import { createRepository } from '../support/repository.js';
 import { launchCli, runCli } from '../support/cli.js';
+
 const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
 
 test('change code evidence is bounded, safe, immutable, and restored with the session', async () => {
   const repo = createRepository();
   let app: Awaited<ReturnType<typeof launchCli>> | undefined;
   let recovery: string | undefined;
+
   try {
     repo.write(
       'example.ts',
@@ -77,6 +79,7 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
     );
   } finally {
     await app?.stop();
+
     if (recovery) runCli(['--close-review', recovery]);
     repo.dispose();
   }
@@ -85,6 +88,7 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
 test('GitHub links require an advertised commit and identical committed file contents', async () => {
   const repo = createRepository();
   const shim = mkdtempSync(join(tmpdir(), 'evidence-git-'));
+
   try {
     repo.write('clean.ts', 'export const clean = true;\n');
     repo.write('dirty.ts', 'export const changed = false;\n');
@@ -117,6 +121,7 @@ test('GitHub links require an advertised commit and identical committed file con
     ];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
     const app = await launchCli(['--change-session', session.directory], env);
+
     try {
       const data = await (await fetch(`${app.url}/api/quiz`)).json();
       expect(data.codeEvidence[0].githubUrl).toBe(
@@ -134,6 +139,7 @@ test('GitHub links require an advertised commit and identical committed file con
       ...env,
       EVIDENCE_REMOTE_COMMIT: '0'.repeat(40),
     });
+
     try {
       expect(
         (await (await fetch(`${local.url}/api/quiz`)).json()).codeEvidence[0].githubUrl,

@@ -60,6 +60,7 @@ export async function launchAssessment(
   registerShutdown(app, cleanup);
   console.log(messages.review.session(app.reviewSession));
   console.log(messages.started(app.url));
+
   if (
     quiz?.type === assessmentTypes.product &&
     quiz.selectionSize !== undefined &&
@@ -68,6 +69,7 @@ export async function launchAssessment(
     console.log(messages.product.limitedCoverage(quiz.selectionSize));
   }
   console.log(messages.stopHint);
+
   if (options.open) await openBrowser(app.url);
 }
 
@@ -89,5 +91,6 @@ export async function launchExplainer(
   const url = `${app.url}${explainerRoute}`;
   console.log(messages.started(url));
   console.log(messages.stopHint);
+
   if (options.open) await openBrowser(url);
 }

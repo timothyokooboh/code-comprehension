@@ -46,8 +46,10 @@ export function createWrittenReview(
   function assertRevision(revision: string) {
     if (getQuiz()?.runtimeRevision !== revision) throw new ReviewError(reviewErrors.stale);
   }
+
   function snapshot(): ReviewSnapshot {
     if (submission) assertRevision(submission.revision);
+
     return {
       attemptId,
       questionIds,
@@ -65,16 +67,21 @@ export function createWrittenReview(
               : reviewStates.disconnected,
     };
   }
+
   function submit(input: unknown) {
     const parsed = reviewSubmissionSchema.safeParse(input);
+
     if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
     const value = parsed.data;
     assertRevision(value.revision);
+
     if (value.sessionId !== sessionId || value.attemptId !== attemptId)
       throw new ReviewError(reviewErrors.stale);
+
     if (questionIds.length && JSON.stringify(value.questionIds) !== JSON.stringify(questionIds))
       throw new ReviewError(reviewErrors.stale);
     const questions = getQuiz()!.questions;
+
     if (
       !validQuestionSelection(getQuiz()!, value.questionIds) ||
       Object.keys(value.answers).length !== value.questionIds.length ||
@@ -83,10 +90,13 @@ export function createWrittenReview(
       )
     )
       throw new ReviewError(reviewErrors.invalid);
+
     for (const id of value.questionIds) {
       const question = questions.find((q) => q.id === id);
       const answer = value.answers[id];
+
       if (!question || !answer) throw new ReviewError(reviewErrors.invalid);
+
       if (question.type === questionTypes.written) {
         if (answer.length !== 1 || !answer[0]?.trim()) throw new ReviewError(reviewErrors.invalid);
       } else if (
@@ -96,17 +106,21 @@ export function createWrittenReview(
       )
         throw new ReviewError(reviewErrors.invalid);
     }
+
     if (submission) {
       if (JSON.stringify(submission) !== JSON.stringify(value))
         throw new ReviewError(reviewErrors.stale);
+
       return snapshot();
     }
     persist({ sessionId, attemptId, questionIds: value.questionIds, submission: value, feedback });
     questionIds = value.questionIds;
     submission = value;
     listener?.();
+
     return snapshot();
   }
+
   function job() {
     if (!submission || Date.now() < leaseUntil) return { status: reviewJobStates.timeout };
     assertRevision(submission.revision);
@@ -114,6 +128,7 @@ export function createWrittenReview(
     failed = false;
     leaseId = randomUUID();
     leaseUntil = Date.now() + reviewTimings.leaseMs;
+
     return {
       status: reviewJobStates.submitted,
       leaseId,
@@ -123,9 +138,12 @@ export function createWrittenReview(
       ),
     };
   }
+
   async function wait(signal: AbortSignal) {
     if (signal.aborted) return { status: reviewJobStates.timeout };
+
     if (listener) throw new ReviewError(reviewErrors.stale);
+
     if (submission && !feedback && Date.now() >= leaseUntil) return job();
     await new Promise<void>((resolve) => {
       function finish() {
@@ -134,6 +152,7 @@ export function createWrittenReview(
         listener = null;
         resolve();
       }
+
       const timer = setTimeout(
         finish,
         submission && !feedback
@@ -142,15 +161,20 @@ export function createWrittenReview(
       );
       listener = finish;
       signal.addEventListener('abort', finish, { once: true });
+
       if (signal.aborted) finish();
     });
+
     return signal.aborted || feedback ? { status: reviewJobStates.timeout } : job();
   }
+
   function validateFeedback(input: unknown) {
     const parsed = reviewFeedbackSchema.safeParse(input);
+
     if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
     const value = parsed.data;
     assertRevision(value.revision);
+
     if (
       !submission ||
       value.sessionId !== sessionId ||
@@ -162,13 +186,16 @@ export function createWrittenReview(
     const questions = getQuiz()!.questions.filter(
       (q) => q.type === questionTypes.written && submission!.questionIds.includes(q.id),
     );
+
     if (
       value.reviews.length !== questions.length ||
       new Set(value.reviews.map((r) => r.questionId)).size !== questions.length
     )
       throw new ReviewError(reviewErrors.invalid);
+
     for (const item of value.reviews) {
       const question = questions.find((q) => q.id === item.questionId);
+
       if (
         !question ||
         item.references.some(
@@ -183,22 +210,31 @@ export function createWrittenReview(
       )
         throw new ReviewError(reviewErrors.invalid);
     }
+
     if (feedback && JSON.stringify(feedback) !== JSON.stringify(value))
       throw new ReviewError(reviewErrors.stale);
+
     return value;
   }
+
   function review(input: unknown) {
     const value = validateFeedback(input);
+
     if (feedback) return snapshot();
+
     if (value.leaseId !== leaseId) throw new ReviewError(reviewErrors.stale);
     persist({ sessionId, attemptId, questionIds, submission, feedback: value });
     feedback = value;
+
     return snapshot();
   }
+
   function fail(input: unknown) {
     const parsed = reviewFailureSchema.safeParse(input);
+
     if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
     const value = parsed.data;
+
     if (
       !submission ||
       feedback ||
@@ -215,8 +251,10 @@ export function createWrittenReview(
     leaseId = null;
     leaseUntil = 0;
     listener?.();
+
     return snapshot();
   }
+
   function reset(value: Pick<ReviewSnapshot, 'attemptId' | 'questionIds'>) {
     attemptId = value.attemptId;
     questionIds = value.questionIds;
@@ -227,19 +265,25 @@ export function createWrittenReview(
     leaseUntil = 0;
     listener?.();
   }
+
   function retake(input: unknown) {
     const parsed = reviewRetakeSchema.safeParse(input);
+
     if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
     const value = parsed.data;
     assertRevision(value.revision);
+
     if (value.sessionId !== sessionId || value.nextAttemptId === value.attemptId)
       throw new ReviewError(reviewErrors.stale);
+
     if (
       value.nextAttemptId === attemptId &&
       JSON.stringify(value.questionIds) === JSON.stringify(questionIds)
     )
       return snapshot();
+
     if (value.attemptId !== attemptId) throw new ReviewError(reviewErrors.stale);
+
     if (!getQuiz() || !validQuestionSelection(getQuiz()!, value.questionIds))
       throw new ReviewError(reviewErrors.invalid);
     const next = {
@@ -252,8 +296,10 @@ export function createWrittenReview(
     };
     persist(next);
     reset(next);
+
     return snapshot();
   }
+
   return {
     sessionId,
     snapshot,

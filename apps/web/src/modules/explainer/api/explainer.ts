@@ -12,6 +12,7 @@ export class ExplainerRequestError extends Error {
 
 export async function requestExplainer(signal: AbortSignal) {
   let response: Response;
+
   try {
     response = await fetch(explainerPath, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(requestTimeoutMs)]),
@@ -19,7 +20,9 @@ export async function requestExplainer(signal: AbortSignal) {
   } catch (cause) {
     throw new ExplainerRequestError(explainerErrors.unavailable, { cause });
   }
+
   if (!response.ok) throw new ExplainerRequestError(explainerErrors.unavailable);
+
   try {
     return explainerSchema.parse(await response.json());
   } catch (cause) {

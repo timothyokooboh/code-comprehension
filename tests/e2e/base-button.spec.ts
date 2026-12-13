@@ -6,6 +6,7 @@ test('shared buttons preserve native activation, form types, and disabled behavi
   page,
 }) => {
   const app = await launchCli(['--dev-ui', resolve('apps/web')]);
+
   try {
     await page.goto(app.url);
     await page.evaluate(

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { evidenceLimits, evidenceStates } from './constants.ts';
+
 export const sourceReferenceSchema = z
   .strictObject({
     path: z.string().trim().min(1),
@@ -12,6 +13,7 @@ export const sourceReferenceSchema = z
       value.endLine === undefined || (value.line !== undefined && value.endLine >= value.line),
     { path: ['endLine'] },
   );
+
 export const codeEvidenceSchema = z.strictObject({
   key: z.string(),
   status: z.enum(evidenceStates),
@@ -30,4 +32,5 @@ export const codeEvidenceSchema = z.strictObject({
     )
     .optional(),
 });
+
 export const evidenceListSchema = z.array(codeEvidenceSchema).max(evidenceLimits.references);

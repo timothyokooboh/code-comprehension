@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { explainerRoute } from '@code-comprehension/quiz-contract';
 import ExplainerSession from './modules/explainer/components/ExplainerSession.vue';
+
 const isExplainer = window.location.pathname === explainerRoute;
 import QuizSession from './modules/quiz/components/QuizSession.vue';
 import RuntimeConnection from './modules/runtime/components/RuntimeConnection.vue';

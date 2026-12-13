@@ -17,8 +17,10 @@ async function repositoryContext(repo: string) {
   const allowed = new Set(
     (await git(root, ['ls-files', '--cached', '--others', '--exclude-standard', '-z'])).split('\0'),
   );
+
   return { root, commit, allowed };
 }
+
 export async function captureEvidence(
   repo: string,
   references: SourceReference[],
@@ -38,21 +40,27 @@ export async function captureEvidence(
     ]),
   );
   const context = await repositoryContext(repo).catch(() => undefined);
+
   if (!context) return [...results.values()];
   const { root, commit, allowed } = context;
   let remoteResult: Promise<string | undefined> | undefined;
+
   for (const path of new Set(unique.map((reference) => reference.path))) {
     if (!allowed.has(path)) continue;
     // Process one file at a time; do not retain whole source files in the session.
     const content = await readSource(root, path).catch(() => undefined);
+
     if (content === undefined) continue;
     let remote: string | undefined;
+
     if ((await git(root, ['show', `${commit}:${path}`]).catch(() => undefined)) === content) {
       remoteResult ??= publishedRepository(root, commit);
       remote = await remoteResult;
     }
+
     for (const reference of unique.filter((reference) => reference.path === path)) {
       const snippet = excerpt(content, reference);
+
       if (!snippet) continue;
       const { focus, end, ...display } = snippet;
       const githubUrl = remote
@@ -68,8 +76,10 @@ export async function captureEvidence(
       });
     }
   }
+
   return [...results.values()];
 }
+
 export async function captureQuizEvidence(quiz: Quiz, repo: string) {
   return {
     ...quiz,
@@ -79,6 +89,7 @@ export async function captureQuizEvidence(quiz: Quiz, repo: string) {
     ),
   };
 }
+
 export async function captureExplainerEvidence(data: Explainer, repo: string) {
   return {
     ...data,

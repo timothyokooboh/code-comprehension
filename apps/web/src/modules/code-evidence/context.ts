@@ -8,6 +8,7 @@ export function provideCodeEvidence(getEvidence: () => readonly CodeEvidence[] |
     computed(() => getEvidence() ?? []),
   );
 }
+
 export function useCodeEvidence() {
   return inject(
     evidenceContext,

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/vue/checkbox';
 import './choice.css';
+
 defineProps<{ modelValue: boolean; disabled?: boolean; value?: string; name?: string }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 </script>
+
 <template>
   <Checkbox
     :checked="modelValue"

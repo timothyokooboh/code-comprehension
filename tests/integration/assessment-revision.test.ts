@@ -10,6 +10,7 @@ test('reports displayed question numbers and validates replacements without losi
   const repo = createRepository();
   repo.write('quiz.json', JSON.stringify(fixture));
   const app = await launchCli(['--quiz', join(repo.path, 'quiz.json')]);
+
   try {
     const active = () => JSON.parse(runCli(['--active-assessment', app.url]).stdout);
     const initial = active();
@@ -69,6 +70,7 @@ test('change revisions verify the original comparison and keep temporary session
   );
   writeFileSync(prepared.quizPath, JSON.stringify({ ...fixture, type: 'change' }));
   const app = await launchCli(['--change-session', prepared.directory]);
+
   try {
     const initial = JSON.parse(runCli(['--active-assessment', app.url]).stdout);
     const replacementPath = join(prepared.directory, 'replacement.json');
@@ -108,8 +110,10 @@ test('change revisions verify the original comparison and keep temporary session
 
 test('product scope revisions load validated saved banks without changing cache tracking policy', async () => {
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
+
     for (const id of ['payments', 'retries']) {
       repo.write(
         'bank.json',
@@ -141,6 +145,7 @@ test('product scope revisions load validated saved banks without changing cache 
     const nested = join(repo.path, 'nested');
     mkdirSync(nested);
     const app = await launchCli(['--product-bank', 'payments', '--repo', nested]);
+
     try {
       const active = () => JSON.parse(runCli(['--active-assessment', app.url]).stdout);
       const current = active();
@@ -209,6 +214,7 @@ test('stale display receipts and cross-origin mutations cannot replace the activ
   const repo = createRepository();
   repo.write('quiz.json', JSON.stringify(fixture));
   const app = await launchCli(['--quiz', join(repo.path, 'quiz.json')]);
+
   try {
     const active = async () => (await fetch(`${app.url}/api/assessment`)).json();
     const initial = await active();
@@ -254,6 +260,7 @@ test.each(['runtimeRevision', 'attemptRevision'])(
   '%s metadata cannot become product bank data',
   (field) => {
     const repo = createRepository();
+
     try {
       repo.write(
         'bank.json',

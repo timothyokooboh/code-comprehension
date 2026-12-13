@@ -9,7 +9,9 @@ export async function loadChangeAssessment(directory: string, replacementPath?: 
   const session = await readCurrentChangeEvidence(directory);
   const { manifest } = session;
   const quiz = await loadQuiz(replacementPath ?? session.quizPath, manifest.repo);
+
   if (quiz.type !== assessmentTypes.change) throw new CliError(cliErrorCodes.changeQuizRequired);
   await readCurrentChangeEvidence(directory);
+
   return { ...quiz, id: basename(session.directory), comparison: manifest.comparison };
 }

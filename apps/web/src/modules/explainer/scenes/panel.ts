@@ -43,6 +43,7 @@ export function createEditor(label: string, lines: string[], palette: ExplainerT
       }),
     );
     panel.add(row);
+
     return row;
   });
   const annotation = new Txt({
@@ -53,5 +54,6 @@ export function createEditor(label: string, lines: string[], palette: ExplainerT
     textWrap: true,
     fill: palette.accent,
   });
+
   return { panel, rows, annotation };
 }

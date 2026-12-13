@@ -11,16 +11,20 @@ import {
 } from './constants.ts';
 import type { SourceReference } from '../code-evidence/types.ts';
 import type { BeatVisual, SceneVisual } from './types.ts';
+
 const label = z.string().trim().min(1).max(60);
+
 const visualIdentifier = z
   .string()
   .min(1)
   .max(64)
   .regex(/^[a-zA-Z0-9_-]+$/);
+
 export const codeLines = z
   .array(z.string().max(sceneVisualLimits.codeCharacters))
   .min(1)
   .max(sceneVisualLimits.codeLines);
+
 export const sceneVisualSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal(sceneKinds.code), referenceIndex: z.number().int().min(0) }),
   z.strictObject({
@@ -42,6 +46,7 @@ export const sceneVisualSchema = z.discriminatedUnion('kind', [
       .max(sceneVisualLimits.items),
   }),
 ]);
+
 export const beatVisualSchema = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal(sceneKinds.code),
@@ -59,6 +64,7 @@ export const beatVisualSchema = z.discriminatedUnion('kind', [
     annotation: label,
   }),
 ]);
+
 export function visualIssues(scene: {
   visual?: SceneVisual;
   nodes: unknown[];
@@ -69,16 +75,21 @@ export function visualIssues(scene: {
 }): (string | number)[][] {
   const issues: (string | number)[][] = [];
   const visual = scene.visual;
+
   if (!visual) {
     if (!scene.nodes.length) issues.push(['nodes']);
     scene.beats.forEach((beat, i) => {
       if (beat.visual) issues.push(['beats', i, 'visual']);
     });
+
     return issues;
   }
+
   if (scene.nodes.length || scene.edges.length || scene.demo) issues.push(['visual']);
+
   if (visual.kind === sceneKinds.code) {
     const reference = scene.references[visual.referenceIndex];
+
     if (
       !reference?.line ||
       !reference.endLine ||
@@ -86,6 +97,7 @@ export function visualIssues(scene: {
     )
       issues.push(['visual', 'referenceIndex']);
   }
+
   if (
     visual.kind === sceneKinds.repair &&
     (visual.changedLine > visual.before.length ||
@@ -93,6 +105,7 @@ export function visualIssues(scene: {
       visual.before[visual.changedLine - 1] === visual.after[visual.changedLine - 1])
   )
     issues.push(['visual', 'changedLine']);
+
   if (
     visual.kind === sceneKinds.sampling &&
     new Set(visual.items.map((item) => item.id)).size !== visual.items.length
@@ -100,6 +113,7 @@ export function visualIssues(scene: {
     issues.push(['visual', 'items']);
   scene.beats.forEach((beat, i) => {
     const state = beat.visual;
+
     if (
       !state ||
       state.kind !== visual.kind ||
@@ -108,10 +122,13 @@ export function visualIssues(scene: {
       beat.demo
     ) {
       issues.push(['beats', i, 'visual']);
+
       return;
     }
+
     if (state.kind === sceneKinds.code && visual.kind === sceneKinds.code) {
       const reference = scene.references[visual.referenceIndex];
+
       if (
         !reference?.line ||
         !reference.endLine ||
@@ -120,6 +137,7 @@ export function visualIssues(scene: {
       )
         issues.push(['beats', i, 'visual', 'line']);
     }
+
     if (
       state.kind === sceneKinds.sampling &&
       visual.kind === sceneKinds.sampling &&
@@ -128,24 +146,29 @@ export function visualIssues(scene: {
     )
       issues.push(['beats', i, 'visual', 'selectedIds']);
   });
+
   return issues;
 }
 
 const text = z.string().trim().min(1);
 const identifier = text.max(64).regex(/^[a-zA-Z0-9_-]+$/);
+
 export const reference = sourceReferenceSchema.refine(
   (value) =>
     value.path.length <= 512 &&
     /^(?!\/|[A-Za-z]:)(?!.*\\)(?!.*(?:^|\/)\.\.(?:\/|$)).+$/.test(value.path),
   { path: ['path'] },
 );
+
 const references = z.array(reference).min(1).max(32);
 const edgeSchema = z.strictObject({ from: identifier, to: identifier });
+
 const demoStateSchema = z.strictObject({
   body: text.max(160),
   action: text.max(36).optional(),
   result: text.max(100).optional(),
 });
+
 const sceneSchema = z.strictObject({
   id: identifier,
   title: text.max(80),
@@ -170,9 +193,11 @@ const sceneSchema = z.strictObject({
     .max(explainerLimits.beats),
   references,
 });
+
 function sceneDuration(scene: z.infer<typeof sceneSchema>) {
   return scene.beats.reduce((total, beat) => total + beat.durationSeconds, 0);
 }
+
 export const explainerSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
@@ -197,14 +222,17 @@ export const explainerSchema = z
   .superRefine((value, context) => {
     const issue = (path: (string | number)[], reason: string) =>
       context.addIssue({ code: 'custom', path, params: { reason } });
+
     if (
       value.scenes.reduce((sum, scene) => sum + sceneDuration(scene), 0) >
       explainerLimits.durationSeconds
     )
       issue(['scenes'], explainerIssueCodes.duration);
     const words = value.companion.paragraphs.join(' ').split(/\s+/u).filter(Boolean).length;
+
     if (words > explainerLimits.companionWords)
       issue(['companion', 'paragraphs'], explainerIssueCodes.words);
+
     if (
       (value.type === assessmentTypes.change) !== Boolean(value.comparison) ||
       (value.comparison &&
@@ -220,19 +248,23 @@ export const explainerSchema = z
         issue(['scenes', index, ...path], explainerIssueCodes.visual),
       );
       const nodes = new Set(scene.nodes.map((node) => node.id));
+
       if (nodes.size !== scene.nodes.length)
         issue(['scenes', index, 'nodes'], explainerIssueCodes.reference);
+
       if (
         scene.edges.some(
           (edge) => !nodes.has(edge.from) || !nodes.has(edge.to) || edge.from === edge.to,
         )
       )
         issue(['scenes', index, 'edges'], explainerIssueCodes.reference);
+
       if (scene.demo && !nodes.has(scene.demo.nodeId))
         issue(['scenes', index, 'demo', 'nodeId'], explainerIssueCodes.reference);
       scene.beats.forEach((beat, beatIndex) => {
         if (Boolean(scene.demo) !== Boolean(beat.demo))
           issue(['scenes', index, 'beats', beatIndex, 'demo'], explainerIssueCodes.demo);
+
         if (
           beat.activeEdges?.some(
             (edge) =>
@@ -242,6 +274,7 @@ export const explainerSchema = z
           )
         )
           issue(['scenes', index, 'beats', beatIndex, 'activeEdges'], explainerIssueCodes.flow);
+
         if (
           beat.activeNodes.some((id) => !nodes.has(id)) ||
           new Set(beat.activeNodes).size !== beat.activeNodes.length

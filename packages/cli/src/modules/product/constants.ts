@@ -2,6 +2,7 @@ export const productScopeKinds = { module: 'module', general: 'general' } as con
 export const architectureFocus = 'system_architecture_v1' as const;
 export const cacheFormatVersion = 2;
 export const bankTracking = { git: 'git', local: 'local' } as const;
+
 export const productStatuses = {
   setupRequired: 'setup_required',
   ready: 'ready',
@@ -10,6 +11,7 @@ export const productStatuses = {
 } as const;
 
 export const gitTimeoutMs = 15_000;
+
 export const productPaths = {
   directory: '.comprehension',
   config: '.comprehension/config.json',
@@ -21,6 +23,7 @@ export const cacheStatuses = {
   reusable: 'reusable',
   generationRequired: 'generation_required',
 } as const;
+
 export const cacheReasons = {
   architecture: 'architecture_focus',
   format: 'question_format',
@@ -47,6 +50,7 @@ export const excludedDirectories = new Set([
 export const managedRule = `\n# code-comprehension managed cache\n/${productPaths.cache}/\n# end code-comprehension managed cache\n`;
 export const escapedRule = managedRule.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export const managedPattern = new RegExp(escapedRule.replace(/\n/g, '\\r?\\n'), 'g');
+
 export const trackingConflicts = {
   configIgnored: 'config_ignored',
   cacheIgnored: 'cache_ignored',

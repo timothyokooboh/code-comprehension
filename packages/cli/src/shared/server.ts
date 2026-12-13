@@ -50,15 +50,18 @@ export async function startServer(
       response.once('finish', () => {
         void close().catch(reportCloseFailure);
       });
+
       return;
     }
     const pathname = (request.url ?? '/').split('?')[0];
+
     if (pathname === explainerPath) {
       const address = server.address();
       const origin =
         address && typeof address !== 'string'
           ? `http://${runtimeLoopbackHost}:${address.port}`
           : null;
+
       if (
         `http://${request.headers.host}` !== origin ||
         (request.headers.origin && request.headers.origin !== origin)
@@ -67,8 +70,10 @@ export async function startServer(
       } else if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(httpStatus.HTTP_STATUS_METHOD_NOT_ALLOWED).end();
       } else sendJson(response, explainer, httpStatus.HTTP_STATUS_OK, request.method === 'HEAD');
+
       return;
     }
+
     if (
       explainer &&
       [...Object.values(reviewPaths), ...Object.values(assessmentPaths)].some(
@@ -76,10 +81,13 @@ export async function startServer(
       )
     ) {
       response.writeHead(httpStatus.HTTP_STATUS_NOT_FOUND).end();
+
       return;
     }
+
     if (Object.values(reviewPaths).some((path) => path === pathname)) {
       const address = server.address();
+
       if (address && typeof address !== 'string')
         void handleReviewRequest(
           request,
@@ -88,10 +96,13 @@ export async function startServer(
           `http://${runtimeLoopbackHost}:${address.port}`,
           tokens,
         );
+
       return;
     }
+
     if (Object.values(assessmentPaths).some((path) => path === pathname)) {
       const address = server.address();
+
       if (address && typeof address !== 'string')
         void handleAssessmentRequest(
           request,
@@ -100,12 +111,16 @@ export async function startServer(
           `http://${runtimeLoopbackHost}:${address.port}`,
         );
       else response.writeHead(httpStatus.HTTP_STATUS_SERVICE_UNAVAILABLE).end();
+
       return;
     }
+
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.writeHead(httpStatus.HTTP_STATUS_METHOD_NOT_ALLOWED, { Allow: 'GET, HEAD' }).end();
+
       return;
     }
+
     if (pathname === runtimeStatusPath || pathname === quizPath) {
       response.writeHead(httpStatus.HTTP_STATUS_OK, {
         'Content-Type': 'application/json',
@@ -116,17 +131,22 @@ export async function startServer(
           ? undefined
           : JSON.stringify(pathname === quizPath ? state.snapshot().quiz : status),
       );
+
       return;
     }
+
     if (developmentUi) {
       developmentUi.middlewares(request, response, () => {
         response.writeHead(httpStatus.HTTP_STATUS_NOT_FOUND).end(messages.notFound);
       });
+
       return;
     }
     const asset = assets?.get(pathname === explainerRoute ? '/' : (pathname ?? '/'));
+
     if (!asset) {
       response.writeHead(httpStatus.HTTP_STATUS_NOT_FOUND).end(messages.notFound);
+
       return;
     }
     response.writeHead(httpStatus.HTTP_STATUS_OK, {
@@ -143,15 +163,21 @@ export async function startServer(
   } catch (error) {
     await developmentUi?.close();
     session.release();
+
     if (!resumeFile) session.remove();
+
     if (error instanceof CliError) throw error;
+
     if (resumeFile) throw new ReviewError(reviewErrors.address);
+
     throw error;
   }
   const address = server.address();
+
   if (!address || typeof address === 'string') throw new CliError(cliErrorCodes.addressUnavailable);
 
   const url = `http://${runtimeLoopbackHost}:${address.port}`;
+
   try {
     session.bind(url);
   } catch (error) {
@@ -159,6 +185,7 @@ export async function startServer(
     server.closeAllConnections();
     server.close();
     session.release();
+
     throw error;
   }
   const reportCloseFailure = () => console.error(messages.errors[cliErrorCodes.shutdownFailed]);
@@ -169,6 +196,7 @@ export async function startServer(
     },
     Math.max(0, session.expiresAt - Date.now()),
   );
+
   function close() {
     clearTimeout(expiry);
     closing ??= (async () => {
@@ -179,6 +207,7 @@ export async function startServer(
           server.close((error) => {
             try {
               session.remove();
+
               if (error) reject(error);
               else resolve();
             } catch (error) {
@@ -189,7 +218,9 @@ export async function startServer(
         });
       }
     })().finally(onClose);
+
     return closing;
   }
+
   return { reviewSession: session.path, url, close };
 }

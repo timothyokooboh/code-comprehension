@@ -25,6 +25,7 @@ export async function projectGit(repo: string, args: string[], allowedExitCode?:
       typeof cause.stdout === 'string'
     )
       return cause.stdout;
+
     throw new CliError(cliErrorCodes.gitFailed, { cause });
   }
 }
@@ -39,6 +40,7 @@ export async function readOptional(path: string) {
   } catch (cause) {
     if (typeof cause === 'object' && cause !== null && 'code' in cause && cause.code === 'ENOENT')
       return undefined;
+
     throw new CliError(cliErrorCodes.productStorageFailed, { cause });
   }
 }
@@ -49,6 +51,7 @@ export async function ensureProductDirectory(root: string, cache = false) {
     : [productPaths.directory]) {
     const directory = join(root, relative);
     await mkdir(directory, { recursive: true });
+
     if (!(await lstat(directory)).isDirectory())
       throw new CliError(cliErrorCodes.productStorageFailed);
   }
@@ -57,16 +60,19 @@ export async function ensureProductDirectory(root: string, cache = false) {
 export async function writeAtomic(path: string, content: string) {
   const temporary = `${path}.${randomUUID()}.tmp`;
   let failure: unknown;
+
   try {
     await writeFile(temporary, content, { flag: 'wx' });
     await rename(temporary, path);
   } catch (cause) {
     failure = cause;
   }
+
   try {
     await rm(temporary, { force: true });
   } catch (cause) {
     failure = failure ? new AggregateError([failure, cause]) : cause;
   }
+
   if (failure) throw new CliError(cliErrorCodes.productStorageFailed, { cause: failure });
 }

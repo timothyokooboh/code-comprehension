@@ -15,6 +15,7 @@ export async function requestReview(sessionFile: string, feedbackFile?: string, 
   try {
     const session = readRecovery(sessionFile);
     const url = new URL(session.url);
+
     if (
       url.protocol !== 'http:' ||
       url.hostname !== runtimeLoopbackHost ||
@@ -28,6 +29,7 @@ export async function requestReview(sessionFile: string, feedbackFile?: string, 
     )
       throw new ReviewError(reviewErrors.invalid);
     const body = feedbackFile ? await readFile(feedbackFile, 'utf8') : undefined;
+
     for (;;) {
       const response = await fetch(
         new URL(
@@ -45,17 +47,21 @@ export async function requestReview(sessionFile: string, feedbackFile?: string, 
         },
       );
       const data = await response.json();
+
       if (!response.ok)
         throw new ReviewError(
           Object.values(reviewErrors).includes(data.code) ? data.code : reviewErrors.unavailable,
           data.issues,
         );
       const parsed = (body ? reviewSnapshotSchema : reviewJobSchema).safeParse(data);
+
       if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
+
       if (parsed.data.status !== reviewJobStates.timeout) return parsed.data;
     }
   } catch (error) {
     if (error instanceof ReviewError) throw error;
+
     throw new ReviewError(reviewErrors.unavailable);
   }
 }

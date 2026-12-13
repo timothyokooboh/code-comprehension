@@ -11,8 +11,10 @@ export function useDiagram(source: string) {
   async function render() {
     try {
       const url = await renderDiagram(source);
+
       if (disposed) {
         URL.revokeObjectURL(url);
+
         return;
       }
       imageUrl = url;
@@ -25,10 +27,12 @@ export function useDiagram(source: string) {
 
   function dispose() {
     disposed = true;
+
     if (imageUrl) URL.revokeObjectURL(imageUrl);
   }
 
   onMounted(render);
   onScopeDispose(dispose);
+
   return { state: readonly(state) };
 }

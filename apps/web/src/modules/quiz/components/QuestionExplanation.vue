@@ -9,9 +9,11 @@ import QuestionDiagram from '../../../shared/components/QuestionDiagram.vue';
 const props = defineProps<{ question: Question; number: number }>();
 const detailed = ref(false);
 const explanationId = useId();
+
 const explanation = computed(() =>
   detailed.value ? props.question.explanation.detailed : props.question.explanation.concise,
 );
+
 const toggleLabel = computed(() =>
   detailed.value ? messages.explanation.showConcise : messages.explanation.showDetailed,
 );
@@ -57,6 +59,7 @@ function toggleExplanation() {
   padding: 1.5rem 0 0 1.5rem;
   border-left: 2px solid var(--color-line);
 }
+
 @media (min-width: 1280px) {
   .explanation-panel {
     margin-top: 0;

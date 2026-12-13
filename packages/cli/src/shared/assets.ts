@@ -10,6 +10,7 @@ export async function loadAssets(directory: string) {
     for (const entry of await readdir(folder, { withFileTypes: true })) {
       const location = join(folder, entry.name);
       const route = `${prefix}/${entry.name}`;
+
       if (entry.isDirectory()) {
         await visit(location, route);
       } else if (entry.isFile()) {
@@ -27,7 +28,9 @@ export async function loadAssets(directory: string) {
     throw new CliError(cliErrorCodes.uiMissing, { cause });
   }
   const index = assets.get('/index.html');
+
   if (!index) throw new CliError(cliErrorCodes.uiMissing);
   assets.set('/', index);
+
   return assets;
 }

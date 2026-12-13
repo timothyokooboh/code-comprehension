@@ -9,12 +9,14 @@ export function createWalkthrough(data: Explainer, palette: ExplainerTheme, redu
   return makeScene2D(function* (view) {
     view.fill(palette.background);
     view.fontFamily(palette.font);
+
     for (const scene of data.scenes) {
       view.removeChildren();
       const visual = createSceneVisual(scene, data.codeEvidence, palette);
       view.add(visual.nodes);
       const caption = createCaption(palette);
       view.add(caption.node);
+
       for (const beat of scene.beats) {
         yield* all(
           caption.show(

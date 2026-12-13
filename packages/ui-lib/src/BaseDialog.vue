@@ -5,6 +5,7 @@ import BaseButton from './BaseButton.vue';
 import { useDialogMotion } from './useDialogMotion';
 
 defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(
   defineProps<{
     open: boolean;
@@ -18,36 +19,45 @@ const props = withDefaults(
   }>(),
   { inset: true, animated: true },
 );
+
 const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 const id = useId();
 const closeId = `${id}-close`;
 let trigger: HTMLElement | null = null;
+
 async function updateOpen(value: boolean) {
   emit('update:open', value);
   await nextTick();
 }
+
 const { change } = useDialogMotion(updateOpen);
+
 function openDialog(event: MouseEvent) {
   trigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
   void change(true, props.animated ? event : undefined);
 }
+
 function closeDialog(event?: MouseEvent) {
   void change(false, props.animated ? event : undefined);
 }
+
 function requested(next: boolean, details: { cancel(): void; event?: Event }) {
   details.cancel();
   void change(next, props.animated ? details.event : undefined);
 }
+
 const triggerAttributes = computed(() => ({
   'aria-haspopup': 'dialog' as const,
   'aria-controls': id,
   'aria-expanded': props.open,
   onClick: openDialog,
 }));
+
 function restoreFocus() {
   return trigger;
 }
 </script>
+
 <template>
   <Dialog
     :open="open"
@@ -100,6 +110,7 @@ function restoreFocus() {
     </DialogContent>
   </Dialog>
 </template>
+
 <style>
 @layer components {
   .base-dialog {
@@ -117,12 +128,15 @@ function restoreFocus() {
     color: var(--color-ink);
     box-shadow: var(--shadow-dialog);
   }
+
   .base-dialog[data-wide] {
     width: min(90vw, 80rem);
   }
+
   .base-dialog::backdrop {
     background: var(--color-backdrop);
   }
+
   .base-dialog-header {
     display: flex;
     align-items: flex-start;
@@ -131,16 +145,20 @@ function restoreFocus() {
     padding: var(--spacing-dialog);
     border-bottom: 1px solid var(--color-line);
   }
+
   .base-dialog-heading {
     min-width: 0;
   }
+
   .base-dialog-title {
     font-weight: var(--font-weight-control);
     overflow-wrap: anywhere;
   }
+
   .base-dialog-description {
     padding: var(--spacing-dialog);
   }
+
   .base-dialog[data-inset] .base-dialog-content {
     padding: var(--spacing-dialog);
   }

@@ -6,6 +6,7 @@ import {
   SliderIndicator,
   SliderThumb,
 } from '@ui-sdk/vue/slider';
+
 defineProps<{
   modelValue: number;
   min: number;
@@ -15,8 +16,10 @@ defineProps<{
   disabled?: boolean;
   name?: string;
 }>();
+
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
 </script>
+
 <template>
   <Slider
     :value="modelValue"
@@ -36,12 +39,14 @@ const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
     </SliderControl>
   </Slider>
 </template>
+
 <style>
 @layer components {
   .base-slider {
     min-width: var(--slider-min-width);
     flex: 1;
   }
+
   .base-slider-control {
     display: flex;
     align-items: center;
@@ -49,6 +54,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
     cursor: pointer;
     touch-action: none;
   }
+
   .base-slider-track {
     position: relative;
     width: 100%;
@@ -56,12 +62,14 @@ const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
     border-radius: var(--radius-panel);
     background: var(--color-line);
   }
+
   .base-slider-fill {
     position: absolute;
     height: 100%;
     border-radius: inherit;
     background: var(--color-ink);
   }
+
   .base-slider-thumb {
     position: absolute;
     top: 50%;
@@ -70,13 +78,16 @@ const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
     border-radius: 50%;
     background: var(--color-ink);
   }
+
   .base-slider-thumb:has(:focus-visible) {
     outline: var(--focus-width) solid var(--color-ink);
     outline-offset: var(--focus-offset);
   }
+
   .base-slider[data-disabled] {
     opacity: var(--control-disabled-opacity);
   }
+
   .base-slider[data-disabled] .base-slider-control {
     cursor: not-allowed;
   }

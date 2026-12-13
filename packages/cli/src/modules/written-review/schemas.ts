@@ -5,7 +5,9 @@ import {
   runtimeLoopbackHost,
 } from '@code-comprehension/quiz-contract';
 import { z } from 'zod';
+
 export const recoveryDirectoryIdSchema = z.uuid();
+
 export const recoverySchema = z.strictObject({
   attemptId: z.uuid().optional(),
   questionIds: z.array(z.string()).optional(),
@@ -17,6 +19,7 @@ export const recoverySchema = z.strictObject({
     .url()
     .refine((value) => {
       const url = new URL(value);
+
       return (
         url.protocol === 'http:' &&
         url.hostname === runtimeLoopbackHost &&

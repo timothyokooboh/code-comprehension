@@ -7,6 +7,7 @@ import { runCli } from '../support/cli.js';
 test('product setup is requested once and remains isolated to its project', () => {
   const first = createRepository();
   const second = createRepository();
+
   try {
     const status = runCli(['--product-status', '--repo', first.path]);
     expect(status.status, status.stderr).toBe(0);
@@ -34,6 +35,7 @@ test('product setup is requested once and remains isolated to its project', () =
 
 test('local banks are ignored, preference changes remove only managed rules, and conflicts are reported', () => {
   const repo = createRepository();
+
   try {
     repo.write('.gitignore', 'node_modules/\n# keep this comment\n');
     const local = runCli(['--configure-product', 'local', '--repo', repo.path]);
@@ -71,6 +73,7 @@ test('local banks are ignored, preference changes remove only managed rules, and
 
 test('manual preference edits reconcile managed rules and malformed config is preserved for repair', () => {
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'git', '--repo', repo.path]).status).toBe(0);
     repo.write('.comprehension/config.json', JSON.stringify({ version: 1, bankTracking: 'local' }));
@@ -94,6 +97,7 @@ test('manual preference edits reconcile managed rules and malformed config is pr
 
 test('reconciles a managed ignore block after CRLF conversion without duplicating it', () => {
   const repo = createRepository();
+
   try {
     repo.write('.gitignore', 'node_modules/\n# keep me\n');
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);

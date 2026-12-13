@@ -12,8 +12,10 @@ import {
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/mixed-quiz.json', import.meta.url), 'utf8'),
 );
+
 test('cache checks distinguish valid content from requested question-format availability', () => {
   const repo = createRepository();
+
   try {
     runCli(['--configure-product', 'local', '--repo', repo.path]);
     repo.write(
@@ -56,6 +58,7 @@ test('cache checks distinguish valid content from requested question-format avai
 
 test('product launches honour default MCQs, written-only and exact mixed composition across draws', async () => {
   const repo = createRepository();
+
   try {
     runCli(['--configure-product', 'local', '--repo', repo.path]);
     repo.write(
@@ -86,6 +89,7 @@ test('product launches honour default MCQs, written-only and exact mixed composi
     expect(
       runCli(['--save-product', join(repo.path, 'bank.json'), '--repo', repo.path]).status,
     ).toBe(0);
+
     for (const [args, expectedWritten] of [
       [[], 0],
       [['--format', 'written'], 4],
@@ -101,9 +105,11 @@ test('product launches honour default MCQs, written-only and exact mixed composi
         repo.path,
         ...args,
       ]);
+
       try {
         const quiz = quizSchema.parse(await (await fetch(app.url + '/api/quiz')).json());
         let previous: string[] = [];
+
         for (let draw = 0; draw < 10; draw++) {
           const selected = selectQuestions(quiz, previous);
           expect(selected).toHaveLength(4);
@@ -185,6 +191,7 @@ test('mixed sampling preserves scope coverage when only one scope supplies a req
   });
   expect(validQuestionSelection(quiz, ['am', 'aw'])).toBe(false);
   expect(validQuestionSelection(quiz, ['am', 'bw'])).toBe(true);
+
   for (let draw = 0; draw < 100; draw++) {
     expect(
       selectQuestions(quiz)
@@ -210,6 +217,7 @@ test('a deduplicated written question can satisfy multiple scopes without exhaus
     selectionGroups: [['y', 'x'], ['x'], ['z', 'm']],
   });
   expect(validQuestionSelection(quiz, ['y', 'z', 'm'])).toBe(false);
+
   for (let draw = 0; draw < 100; draw++) {
     expect(
       selectQuestions(quiz)

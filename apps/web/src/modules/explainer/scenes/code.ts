@@ -19,6 +19,7 @@ export function createCodeScene(
     lines?.map((line) => `${line.line}  ${line.text}`) ?? [copy.codeUnavailable],
     palette,
   );
+
   function* animate(beat: SceneBeat) {
     if (beat.visual?.kind !== sceneKinds.code) return;
     const state = beat.visual;
@@ -28,5 +29,6 @@ export function createCodeScene(
     annotation.text(beat.visual.annotation);
     yield* waitFor(beat.durationSeconds);
   }
+
   return { nodes: [panel, annotation], animate };
 }

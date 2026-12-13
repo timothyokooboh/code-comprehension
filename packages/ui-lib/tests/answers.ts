@@ -8,6 +8,7 @@ export function mount() {
         const answer = ref('');
         const error = ref('');
         const readonly = ref(false);
+
         return () =>
           h('section', [
             h(

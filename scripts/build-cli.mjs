@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { chmod, cp, rm } from 'node:fs/promises';
 
 await rm(output, { recursive: true, force: true });
+
 await build({
   absWorkingDir: projectRoot,
   entryPoints: ['packages/cli/src/index.ts'],
@@ -13,7 +14,9 @@ await build({
   target: 'node18',
   external: ['open', 'commander'],
 });
+
 await cp(new URL('../apps/web/dist/', import.meta.url), new URL('web/', output), {
   recursive: true,
 });
+
 await chmod(new URL('index.js', output), 0o755);

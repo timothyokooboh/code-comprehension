@@ -40,8 +40,10 @@ export function createFlow(
       fill: palette.accent,
       opacity: 0,
     });
+
     return { edge, line, marker };
   });
+
   function* animate(beat: SceneBeat, reducedMotion: boolean): ThreadGenerator {
     const active = paths.filter((path) =>
       beat.activeEdges?.some((edge) => edge.from === path.edge.from && edge.to === path.edge.to),
@@ -60,5 +62,6 @@ export function createFlow(
       ),
     );
   }
+
   return { nodes: paths.flatMap((path) => [path.line, path.marker]), animate };
 }

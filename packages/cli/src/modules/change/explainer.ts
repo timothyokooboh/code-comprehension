@@ -13,6 +13,7 @@ export async function loadChangeExplainer(directory: string) {
     includesUncommitted: comparison.includesUncommitted,
   };
   const issues = [];
+
   if (
     data.type !== assessmentTypes.change ||
     JSON.stringify(data.comparison) !== JSON.stringify(comparison)
@@ -24,6 +25,7 @@ export async function loadChangeExplainer(directory: string) {
       params: { reason: explainerIssueCodes.comparison },
     });
   }
+
   if (
     data.snapshot.revision !== expectedSnapshot.revision ||
     data.snapshot.capturedAt !== expectedSnapshot.capturedAt ||
@@ -36,8 +38,10 @@ export async function loadChangeExplainer(directory: string) {
       params: { reason: explainerIssueCodes.comparison },
     });
   }
+
   if (issues.length) throw new ExplainerValidationError(issues);
   const captured = await captureExplainerEvidence(data, session.manifest.repo);
   await readCurrentChangeEvidence(directory);
+
   return captured;
 }

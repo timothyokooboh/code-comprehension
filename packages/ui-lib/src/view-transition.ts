@@ -6,6 +6,7 @@ export function interruptViewTransition() {
   active?.skipTransition();
   active = undefined;
 }
+
 export function startViewTransition(update: () => Promise<void>) {
   interruptViewTransition();
   const transition = document.startViewTransition(update);
@@ -16,5 +17,6 @@ export function startViewTransition(update: () => Promise<void>) {
       if (active === transition) active = undefined;
     })
     .catch(() => {});
+
   return transition;
 }

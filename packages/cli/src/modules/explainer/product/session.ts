@@ -11,6 +11,7 @@ import { captureProductExplainerEvidence, productExplainerScope } from './eviden
 
 export async function prepareProductExplainer(repo: string, inputPath: string) {
   const parsed = productExplainerPlanSchema.safeParse(await readExplainerJson(inputPath));
+
   if (!parsed.success) throw new ExplainerValidationError(parsed.error.issues);
   const root = await projectRoot(repo);
   const { sources, ...revision } = await captureProductExplainerEvidence(root, parsed.data);
@@ -23,12 +24,15 @@ export async function prepareProductExplainer(repo: string, inputPath: string) {
     sources,
   };
   const content = JSON.stringify(manifest);
+
   if (Buffer.byteLength(content) > files.maximumManifestBytes)
     throw new CliError(cliErrorCodes.productExplainerStorageFailed);
   let directory: string | undefined;
+
   try {
     directory = await mkdtemp(join(await realpath(tmpdir()), files.prefix));
     await writeFile(join(directory, files.manifest), content, { mode: 0o600 });
+
     return {
       status: productExplainerStatuses.prepared,
       directory,
@@ -47,12 +51,15 @@ export async function prepareProductExplainer(repo: string, inputPath: string) {
         });
       }
     }
+
     throw new CliError(cliErrorCodes.productExplainerStorageFailed, { cause });
   }
 }
+
 export async function readProductExplainerSession(path: string) {
   try {
     const directory = resolve(path);
+
     if (
       !(await lstat(directory)).isDirectory() ||
       dirname(directory) !== (await realpath(tmpdir())) ||
@@ -62,6 +69,7 @@ export async function readProductExplainerSession(path: string) {
     const manifest = productExplainerManifestSchema.parse(
       await readExplainerJson(join(directory, files.manifest)),
     );
+
     return {
       directory,
       manifest,
@@ -71,8 +79,10 @@ export async function readProductExplainerSession(path: string) {
     throw new CliError(cliErrorCodes.productExplainerSessionInvalid, { cause });
   }
 }
+
 export async function discardProductExplainer(path: string) {
   const { directory } = await readProductExplainerSession(path);
+
   try {
     await rm(directory, { recursive: true, force: true });
   } catch (cause) {

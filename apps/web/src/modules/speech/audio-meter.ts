@@ -29,10 +29,12 @@ export function createAudioMeter(stream: MediaStream, update: (levels: number[])
     history.push(Math.min(1, amplitude * displayGain));
     update([...history]);
   }
+
   function close() {
     clearInterval(timer);
     source.disconnect();
     void context.close().catch(() => {});
   }
+
   return { close };
 }

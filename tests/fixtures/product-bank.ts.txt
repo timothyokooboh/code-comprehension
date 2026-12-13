@@ -1,0 +1,3 @@
+const bank = await loadProductBank(input);
+const sources = await captureSources(project.root, bank);
+const cached = { ...bank, version: cacheFormatVersion, sources };

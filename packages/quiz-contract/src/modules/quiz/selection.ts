@@ -4,10 +4,12 @@ import { type Question, type Quiz } from './types.ts';
 
 function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items];
+
   for (let index = result.length - 1; index > 0; index--) {
     const other = Math.floor(Math.random() * (index + 1));
     [result[index], result[other]] = [result[other]!, result[index]!];
   }
+
   return result;
 }
 
@@ -29,6 +31,7 @@ export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = [])
   const writtenLimit = quiz.writtenCount;
   let writtenSelected = 0;
   let mcqSelected = 0;
+
   function canSelect(question: Question) {
     return (
       writtenLimit === undefined ||
@@ -37,33 +40,43 @@ export function selectQuestions(quiz: Quiz, previousIds: readonly string[] = [])
         : mcqSelected < count - writtenLimit)
     );
   }
+
   function reserve(question: Question) {
     reserved.add(question.id);
+
     if (question.type === questionTypes.written) writtenSelected++;
     else mcqSelected++;
   }
+
   const groups = shuffle(quiz.selectionGroups ?? []);
   const hasFreshQuestion = (group: string[]) => group.some((id) => !previous.has(id));
   groups.sort((a, b) => Number(hasFreshQuestion(b)) - Number(hasFreshQuestion(a)));
+
   if (writtenLimit !== undefined) {
     for (const question of reserveMixedCoverage(priority, groups, count, writtenLimit))
       reserve(question);
   } else {
     for (const group of groups) {
       if (reserved.size === count) break;
+
       if (group.some((id) => reserved.has(id))) continue;
       const question = priority.find((question) => group.includes(question.id));
+
       if (question) reserve(question);
     }
   }
+
   for (const question of priority) {
     if (reserved.size === count) break;
+
     if (!reserved.has(question.id) && canSelect(question)) reserve(question);
   }
   const selected = shuffle(priority.filter(({ id }) => reserved.has(id)));
+
   if (selected.length > 1 && selected.every(({ id }, index) => id === previousIds[index])) {
     selected.push(selected.shift()!);
   }
+
   return selected;
 }
 
@@ -75,6 +88,7 @@ export function validQuestionSelection(quiz: Quiz, ids: readonly string[]) {
     ids.some((id) => !quiz.questions.some((question) => question.id === id))
   )
     return false;
+
   if (quiz.writtenCount !== undefined) {
     if (
       ids.filter(
@@ -88,8 +102,10 @@ export function validQuestionSelection(quiz: Quiz, ids: readonly string[]) {
     const canCoverAll = groups.every((group) =>
       coverage.some((question) => group.includes(question.id)),
     );
+
     return !canCoverAll || groups.every((group) => group.some((id) => ids.includes(id)));
   }
+
   return (
     !quiz.selectionGroups ||
     ids.length < quiz.selectionGroups.length ||

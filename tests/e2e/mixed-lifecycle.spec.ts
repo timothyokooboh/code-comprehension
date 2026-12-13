@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { launchCli, runCli } from '../support/cli.js';
+
 const fixture = fileURLToPath(new URL('../fixtures/mixed-quiz.json', import.meta.url));
 
 test('retake during written review clears the current UI and survives reload', async ({ page }) => {
   let app = await launchCli(['--quiz', fixture]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -62,6 +64,7 @@ test('mixed product retakes draw fresh questions and reconcile a lost retake ack
   const path = join(directory, 'quiz.json');
   await writeFile(path, JSON.stringify(quiz));
   const app = await launchCli(['--quiz', path]);
+
   try {
     await page.goto(app.url);
     const active = async () => (await fetch(app.url + '/api/assessment')).json();
@@ -113,6 +116,7 @@ test('identical mixed replacement waits for reload and starts an empty attempt',
   const { join } = await import('node:path');
   const directory = await mkdtemp(join(tmpdir(), 'mixed-replacement-'));
   const app = await launchCli(['--quiz', fixture]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -151,6 +155,7 @@ test('a queued submit cannot attach an old draft to a concurrently retaken attem
 }) => {
   const app = await launchCli(['--quiz', fixture]);
   let release: (() => void) | undefined;
+
   try {
     await page.goto(app.url);
     const session = await (await fetch(app.url + '/api/review/session')).json();

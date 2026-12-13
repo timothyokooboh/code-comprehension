@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue';
 import { defaultPlaybackSpeed, playbackSpeeds, explainerStates } from '../constants.ts';
 import type { mountPlayer } from '../player';
 import { type ExplainerState } from '../types.ts';
+
 export function usePlayer(container: Ref<HTMLElement | null>, data: Explainer) {
   const status = ref<ExplainerState>(explainerStates.loading);
   const seconds = ref(0);
@@ -10,17 +11,21 @@ export function usePlayer(container: Ref<HTMLElement | null>, data: Explainer) {
   const speed = ref(defaultPlaybackSpeed);
   let player: ReturnType<typeof mountPlayer> | undefined;
   let generation = 0;
+
   function disconnect() {
     generation++;
     player?.dispose();
     player = undefined;
   }
+
   async function connect() {
     disconnect();
     const current = generation;
     status.value = explainerStates.loading;
+
     try {
       const { mountPlayer } = await import('../player');
+
       if (current !== generation || !container.value) return;
       player = mountPlayer(container.value, data, {
         ready: () => {
@@ -43,22 +48,29 @@ export function usePlayer(container: Ref<HTMLElement | null>, data: Explainer) {
       if (current === generation) status.value = explainerStates.failed;
     }
   }
+
   function setSpeed(value: string) {
     const next = Number(value);
+
     if (!playbackSpeeds.includes(next)) return;
     speed.value = next;
     player?.setSpeed(next);
   }
+
   function seek(seconds: number) {
     player?.seek(seconds);
   }
+
   function toggle() {
     player?.toggle();
   }
+
   function replay() {
     player?.replay();
   }
+
   onMounted(connect);
   onBeforeUnmount(disconnect);
+
   return { speed, setSpeed, status, seconds, playing, seek, toggle, replay, connect };
 }

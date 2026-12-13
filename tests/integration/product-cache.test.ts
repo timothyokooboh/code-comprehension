@@ -6,6 +6,7 @@ import { runCli } from '../support/cli.js';
 
 function prepareBank(repo: ReturnType<typeof createRepository>) {
   const quiz = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
+
   for (const question of quiz.questions) question.references = [{ path: 'payment.ts' }];
   const bank = {
     version: 1,
@@ -28,12 +29,14 @@ function prepareBank(repo: ReturnType<typeof createRepository>) {
 const check = (repo: string, extra: string[] = []) => {
   const result = runCli(['--check-product', 'payments', '--repo', repo, ...extra]);
   expect(result.status, result.stderr).toBe(0);
+
   return JSON.parse(result.stdout);
 };
 
 test('unchanged banks can be reused in another checkout and refresh requests generation', () => {
   const first = createRepository();
   const second = createRepository();
+
   try {
     prepareBank(first);
     expect(check(first.path).status).toBe('reusable');
@@ -54,6 +57,7 @@ test('unchanged banks can be reused in another checkout and refresh requests gen
 
 test('source edits, additions, deletions, and supporting changes block launch without rewriting a bank', () => {
   const repo = createRepository();
+
   try {
     repo.write('shared.json', '{"mode":"safe"}');
     prepareBank(repo);
@@ -90,6 +94,7 @@ test('source edits, additions, deletions, and supporting changes block launch wi
 
 test('missing and incompatible banks require generation, while generated output does not invalidate sources', () => {
   const repo = createRepository();
+
   try {
     prepareBank(repo);
     repo.write('.comprehension/cache/unrelated.json', '{}');
@@ -110,6 +115,7 @@ test('missing and incompatible banks require generation, while generated output 
 
 test('broad scopes exclude generated directories and use content rather than modification times', () => {
   const repo = createRepository();
+
   try {
     prepareBank(repo);
     const bank = JSON.parse(readFileSync(join(repo.path, 'generated.json'), 'utf8'));
@@ -131,6 +137,7 @@ test('broad scopes exclude generated directories and use content rather than mod
 
 test('supporting files cannot bypass generated-output exclusions through a directory alias', () => {
   const repo = createRepository();
+
   try {
     prepareBank(repo);
     mkdirSync(join(repo.path, 'dist'));
@@ -162,8 +169,10 @@ test.each([
   ['#literal.ts', ['#literal.ts']],
 ])('source pattern %s preserves the cached inventory', (pattern, expected) => {
   const repo = createRepository();
+
   try {
     mkdirSync(join(repo.path, 'src/nested'), { recursive: true });
+
     for (const path of [
       'src/a.ts',
       'src/nested/b.ts',

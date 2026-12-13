@@ -8,6 +8,7 @@ const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.
 
 test('product defaults, project settings, and session overrides retain their separate scopes', async () => {
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
     const configPath = join(repo.path, '.comprehension/config.json');
@@ -40,12 +41,16 @@ test('product defaults, project settings, and session overrides retain their sep
     expect(
       runCli(['--save-product', join(repo.path, 'bank.json'), '--repo', repo.path]).status,
     ).toBe(0);
+
     async function launchCount(extra: string[], expected: number) {
       const app = await launchCli(['--product-bank', 'overview', '--repo', repo.path, ...extra]);
+
       try {
         expect((await (await fetch(`${app.url}/api/quiz`)).json()).selectionSize).toBe(expected);
+
         if (expected === 3) {
           const active = () => JSON.parse(runCli(['--active-assessment', app.url]).stdout);
+
           for (const nextCount of [undefined, 2, undefined]) {
             const current = active();
             repo.write(
@@ -73,6 +78,7 @@ test('product defaults, project settings, and session overrides retain their sep
         await app.stop();
       }
     }
+
     await launchCount([], 10);
     repo.write(
       '.comprehension/config.json',
@@ -100,8 +106,10 @@ test('invalid counts are rejected and product overrides cannot silently apply to
   expect(change.status).toBe(1);
   expect(change.stderr).toContain('--product-bank');
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
+
     for (const questionsPerSession of [0, -2, 1.5, '5', null]) {
       const content = JSON.stringify({ version: 1, bankTracking: 'local', questionsPerSession });
       repo.write('.comprehension/config.json', content);

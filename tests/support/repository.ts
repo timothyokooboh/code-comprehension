@@ -19,6 +19,7 @@ export function createRepository() {
   git('commit', '-m', 'initial');
   const baseline = git('rev-parse', 'HEAD');
   git('switch', '-c', 'feat/retries');
+
   return {
     path,
     git,

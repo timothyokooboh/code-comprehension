@@ -68,6 +68,7 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
     }),
   );
   const app = await launchCli(['--quiz', path]);
+
   try {
     const session = await (await fetch(app.url + '/api/review/session')).json();
     const submission = {

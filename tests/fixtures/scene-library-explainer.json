@@ -26,7 +26,7 @@
           "activeNodes": [],
           "visual": {
             "kind": "code",
-            "line": 25,
+            "line": 1,
             "annotation": "Load the authored bank"
           }
         },
@@ -36,7 +36,7 @@
           "activeNodes": [],
           "visual": {
             "kind": "code",
-            "line": 26,
+            "line": 2,
             "annotation": "Capture source evidence"
           }
         },
@@ -46,16 +46,16 @@
           "activeNodes": [],
           "visual": {
             "kind": "code",
-            "line": 28,
+            "line": 3,
             "annotation": "Pair questions and evidence"
           }
         }
       ],
       "references": [
         {
-          "path": "packages/cli/src/modules/product/bank.ts",
-          "line": 25,
-          "endLine": 28
+          "path": "tests/fixtures/product-bank.ts.txt",
+          "line": 1,
+          "endLine": 3
         }
       ]
     },
@@ -222,9 +222,9 @@
     ],
     "references": [
       {
-        "path": "packages/cli/src/modules/product/bank.ts",
-        "line": 25,
-        "endLine": 28
+        "path": "tests/fixtures/product-bank.ts.txt",
+        "line": 1,
+        "endLine": 3
       },
       {
         "path": "packages/quiz-contract/src/modules/quiz/schemas.ts",

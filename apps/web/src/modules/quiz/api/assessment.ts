@@ -14,5 +14,6 @@ export async function publishAssessmentDisplay(
     body: JSON.stringify({ revision, questionIds, attemptId }),
     signal: AbortSignal.any([signal, AbortSignal.timeout(displayRequestTimeoutMs)]),
   });
+
   if (!response.ok) throw new QuizLoadError(quizLoadErrorCodes.unavailable);
 }

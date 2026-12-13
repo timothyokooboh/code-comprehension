@@ -42,6 +42,7 @@ export function useQuizAttempt(quiz: Quiz) {
       attemptId.value,
     );
   }
+
   // Persist the selected subset before the first answer so a reload cannot redraw it.
   persistAttempt(saved?.submitted ?? false);
 
@@ -60,10 +61,12 @@ export function useQuizAttempt(quiz: Quiz) {
   function restoreReview(review: ReviewSnapshot) {
     const changed = attemptId.value !== undefined && attemptId.value !== review.attemptId;
     attemptId.value = review.attemptId;
+
     if (changed) {
       answers.value = new Map();
       result.value = null;
     }
+
     if (
       review.questionIds.length &&
       JSON.stringify(review.questionIds) !== JSON.stringify(questions.value.map((q) => q.id))
@@ -72,12 +75,14 @@ export function useQuizAttempt(quiz: Quiz) {
         quiz.questions.find((question) => question.id === id)!,
       );
     }
+
     if (review.submission) {
       answers.value = new Map(Object.entries(review.submission.answers));
       result.value = scoreQuiz(assessment.value, answers.value);
     }
     persistAttempt(result.value !== null);
   }
+
   function nextQuestionIds() {
     return selectQuestions(
       quiz,

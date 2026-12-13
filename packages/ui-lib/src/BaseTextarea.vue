@@ -5,14 +5,18 @@ import { useTemplateRef } from 'vue';
 defineProps<{ modelValue: string; readonly?: boolean; disabled?: boolean; accessory?: boolean }>();
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 const element = useTemplateRef<HTMLTextAreaElement>('element');
+
 function focusEnd() {
   const input = element.value;
+
   if (!input) return;
   input.focus();
   input.setSelectionRange(input.value.length, input.value.length);
 }
+
 defineExpose({ focusEnd });
 </script>
+
 <template>
   <Textarea
     :value="modelValue"
@@ -25,6 +29,7 @@ defineExpose({ focusEnd });
     <template #render="{ props }"><textarea v-bind="props" ref="element" /></template>
   </Textarea>
 </template>
+
 <style>
 @layer components {
   .base-textarea {
@@ -39,9 +44,11 @@ defineExpose({ focusEnd });
     padding: var(--spacing-control-x);
     line-height: var(--editor-line-height);
   }
+
   .base-textarea[data-accessory] {
     padding-bottom: var(--editor-accessory-space);
   }
+
   .base-textarea:focus-visible {
     outline: var(--focus-width) solid var(--color-ink);
     outline-offset: var(--focus-offset);

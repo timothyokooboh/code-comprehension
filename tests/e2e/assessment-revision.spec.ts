@@ -13,11 +13,13 @@ test('agent mapping follows retakes and revision reload explicitly resets the at
   repo.write('quiz.json', JSON.stringify({ ...fixture, type: 'product', selectionSize: 2 }));
   const app = await launchCli(['--quiz', join(repo.path, 'quiz.json')]);
   const active = async () => (await fetch(`${app.url}/api/assessment`)).json();
+
   try {
     await page.goto(app.url);
     await expect.poll(async () => (await active()).displayed.length).toBe(2);
     const before = await active();
     const prompts = await page.locator('legend').allTextContents();
+
     for (const entry of before.displayed) {
       expect(prompts[entry.number - 1]).toContain(
         before.quiz.questions.find((question: { id: string }) => question.id === entry.id).prompt,
@@ -71,6 +73,7 @@ test('restarting an unchanged product runtime preserves the current attempt at t
   const repo = createRepository();
   repo.write('quiz.json', JSON.stringify({ ...fixture, type: 'product' }));
   let app = await launchCli(['--quiz', join(repo.path, 'quiz.json')]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();

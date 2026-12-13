@@ -15,6 +15,7 @@ async function loadRenderer() {
     layout: 'dagre',
     suppressErrorRendering: true,
   });
+
   return mermaid;
 }
 
@@ -25,10 +26,12 @@ export async function renderDiagram(source: string): Promise<string> {
   container.className = 'diagram-render-surface';
   container.setAttribute('aria-hidden', 'true');
   document.body.append(container);
+
   try {
     renderer ??= loadRenderer();
     const mermaid = await renderer;
     const { svg } = await mermaid.render(`diagram-${crypto.randomUUID()}`, source, container);
+
     return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   } catch (cause) {
     throw new DiagramError(diagramErrorCodes.renderFailed, { cause });

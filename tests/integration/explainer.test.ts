@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { runCli, launchCli } from '../support/cli.js';
+
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/explainer.json', import.meta.url), 'utf8'),
 );
@@ -11,10 +12,12 @@ test('validated explainers launch as a fixed read-only snapshot without changing
   const directory = mkdtempSync(join(tmpdir(), 'explainer-'));
   const input = join(directory, 'input.json');
   writeFileSync(input, JSON.stringify(fixture));
+
   try {
     const validation = runCli(['--validate-explainer', input]);
     expect(validation.status, validation.stderr).toBe(0);
     const app = await launchCli(['--explainer', input]);
+
     try {
       const response = await fetch(`${app.url}/api/explainer`);
       expect(response.status).toBe(200);
@@ -41,10 +44,13 @@ test('validated explainers launch as a fixed read-only snapshot without changing
 test('validation rejects aggregate limits and broken diagram relationships with repair paths', () => {
   const directory = mkdtempSync(join(tmpdir(), 'explainer-validation-'));
   const input = join(directory, 'input.json');
+
   function validate(value: unknown) {
     writeFileSync(input, JSON.stringify(value));
+
     return runCli(['--validate-explainer', input]);
   }
+
   try {
     const long = structuredClone(fixture);
     long.scenes = Array.from({ length: 4 }, (_, index) => ({
@@ -79,10 +85,13 @@ test('validation rejects aggregate limits and broken diagram relationships with 
 test('the exact aggregate ceilings are accepted, oversized data and inconsistent change snapshots are rejected', () => {
   const directory = mkdtempSync(join(tmpdir(), 'explainer-boundaries-'));
   const input = join(directory, 'input.json');
+
   function validate(value: unknown) {
     writeFileSync(input, JSON.stringify(value));
+
     return runCli(['--validate-explainer', input]);
   }
+
   try {
     const boundary = structuredClone(fixture);
     boundary.scenes = Array.from({ length: 3 }, (_, index) => ({
@@ -111,10 +120,13 @@ test('visual demos validate through the CLI with bounded states and grounded flo
   const visual = JSON.parse(
     readFileSync(new URL('../fixtures/visual-explainer.json', import.meta.url), 'utf8'),
   );
+
   function validate(value: unknown) {
     writeFileSync(input, JSON.stringify(value));
+
     return runCli(['--validate-explainer', input]);
   }
+
   try {
     expect(validate(visual).status).toBe(0);
     const missingNode = structuredClone(visual);

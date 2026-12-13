@@ -10,10 +10,12 @@ const homePosition = (index: number): [number, number] => [
   -440 + (index % 4) * 120,
   -110 + Math.floor(index / 4) * 80,
 ];
+
 const selectedPosition = (index: number): [number, number] => [
   240 + (index % 2) * 145,
   -90 + Math.floor(index / 2) * 100,
 ];
+
 function card(label: string, position: [number, number], palette: ExplainerTheme, ghost = false) {
   const box = new Rect({
     position,
@@ -35,8 +37,10 @@ function card(label: string, position: [number, number], palette: ExplainerTheme
       fill: palette.ink,
     }),
   );
+
   return box;
 }
+
 export function createSamplingScene(scene: ExplainerScene, palette: ExplainerTheme) {
   if (scene.visual?.kind !== sceneKinds.sampling) throw new TypeError('Expected sampling scene');
   const visual = scene.visual;
@@ -77,6 +81,7 @@ export function createSamplingScene(scene: ExplainerScene, palette: ExplainerThe
     card(item.label, homePosition(index), palette, true),
   );
   const cards = visual.items.map((item, index) => card(item.label, homePosition(index), palette));
+
   function* animate(beat: SceneBeat, reducedMotion: boolean) {
     if (beat.visual?.kind !== sceneKinds.sampling) return;
     const state = beat.visual;
@@ -91,6 +96,7 @@ export function createSamplingScene(scene: ExplainerScene, palette: ExplainerThe
         box
           .findFirst((node): node is Txt => node instanceof Txt)!
           .fill(slot < 0 ? palette.ink : palette.paper);
+
         return tween(beat.durationSeconds, (progress) => {
           const amount = reducedMotion
             ? 1
@@ -103,5 +109,6 @@ export function createSamplingScene(scene: ExplainerScene, palette: ExplainerThe
       }),
     );
   }
+
   return { nodes: [tray, bank, label, annotation, ...originals, ...cards], animate };
 }

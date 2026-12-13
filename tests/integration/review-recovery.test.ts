@@ -3,7 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { access } from 'node:fs/promises';
 import { launchCli, runCli } from '../support/cli.js';
+
 const fixture = fileURLToPath(new URL('../fixtures/mixed-quiz.json', import.meta.url));
+
 test('a crashed runtime resumes the same accepted submission without browser resubmission', async () => {
   const app = await launchCli(['--quiz', fixture]);
   const session = await (await fetch(app.url + '/api/review/session')).json();
@@ -28,6 +30,7 @@ test('a crashed runtime resumes the same accepted submission without browser res
   expect(response.status).toBe(200);
   await app.stop('SIGKILL');
   const resumed = await launchCli(['--resume-review', app.reviewSession!]);
+
   try {
     expect(resumed.url).toBe(app.url);
     const current = await (await fetch(resumed.url + '/api/review/session')).json();
@@ -93,6 +96,7 @@ test('completed feedback survives restart and duplicate runtimes are rejected', 
   );
   await app.stop('SIGKILL');
   const resumed = await launchCli(['--resume-review', app.reviewSession!]);
+
   try {
     const response = await fetch(resumed.url + '/api/review/state', {
       headers: { Authorization: 'Bearer ' + session.token },
@@ -122,6 +126,7 @@ test('review failure is visible and reconnect retrieves the same pending job', a
   const { join } = await import('node:path');
   const directory = await mkdtemp(join(tmpdir(), 'review-failure-test-'));
   const app = await launchCli(['--quiz', fixture]);
+
   try {
     const session = await (await fetch(app.url + '/api/review/session')).json();
     const identity = {
@@ -177,6 +182,7 @@ test('an expired lease requeues the same job and retention expiry deletes privat
     NODE_OPTIONS: `--import=${fileURLToPath(new URL('../support/clock.mjs', import.meta.url))}`,
   };
   const app = await launchCli(['--quiz', fixture], env);
+
   try {
     expect((await stat(app.reviewSession!)).mode & 0o077).toBe(0);
     expect((await stat(dirname(app.reviewSession!))).mode & 0o077).toBe(0);
@@ -243,6 +249,7 @@ test('competing resumes cannot release or delete the surviving runtime ownership
   expect(running.length).toBeLessThanOrEqual(1);
   // Both contenders may safely back off; the next explicit resume can then win.
   const owner = running[0] ?? (await launchCli(['--resume-review', app.reviewSession!]));
+
   try {
     expect(runCli(['--close-review', app.reviewSession!]).status).toBe(1);
     await expect(access(app.reviewSession!)).resolves.toBeUndefined();
