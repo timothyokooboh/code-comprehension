@@ -13,11 +13,14 @@ import type { Attempt } from '../types.ts';
 function parseAnswers(value: unknown, quiz: Quiz): Map<string, string[]> | null {
   if (!Array.isArray(value)) return null;
   const answers = new Map<string, string[]>();
+
   for (const entry of value) {
     if (!Array.isArray(entry) || entry.length !== 2) return null;
     const [id, selection] = entry;
     const question = quiz.questions.find((question) => question.id === id);
+
     if (!question || answers.has(id) || !Array.isArray(selection)) return null;
+
     if (question.type === questionTypes.written) {
       if (
         selection.length > 1 ||
@@ -29,11 +32,15 @@ function parseAnswers(value: unknown, quiz: Quiz): Map<string, string[]> | null 
       answers.set(id, selection);
       continue;
     }
+
     if (selection.some((option) => !question.options.some(({ id }) => id === option))) return null;
+
     if (new Set(selection).size !== selection.length) return null;
+
     if (question.type === questionTypes.single && selection.length > 1) return null;
     answers.set(id, selection);
   }
+
   return answers;
 }
 
@@ -50,14 +57,18 @@ export function createAttemptStorage(quiz: Quiz) {
   function read(): Attempt | null {
     try {
       const data = JSON.parse(storage().getItem(storageKey) ?? 'null');
+
       if (written && data?.expiresAt <= Date.now()) {
         clear();
+
         return null;
       }
+
       if (!data || data.identity !== identity || typeof data.submitted !== 'boolean') return null;
       const questionIds: unknown =
         data.questionIds ??
         (quiz.selectionSize === undefined ? quiz.questions.map(({ id }) => id) : null);
+
       if (
         !Array.isArray(questionIds) ||
         questionIds.some((id) => typeof id !== 'string') ||
@@ -69,9 +80,12 @@ export function createAttemptStorage(quiz: Quiz) {
         questions: questionIds.map((id) => quiz.questions.find((question) => question.id === id)!),
       };
       const answers = parseAnswers(data.answers, selectedQuiz);
+
       if (!answers) return null;
+
       if (data.submitted && selectedQuiz.questions.some(({ id }) => !answers.get(id)?.length))
         return null;
+
       return {
         questionIds,
         answers,

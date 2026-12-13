@@ -7,6 +7,7 @@ import { runCli, launchCli } from '../support/cli.js';
 function setup() {
   const repo = createRepository();
   const quiz = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
+
   for (const question of quiz.questions) question.references = [{ path: 'payment.ts', line: 1 }];
   const bank = {
     version: 1,
@@ -26,13 +27,16 @@ function setup() {
   expect(
     runCli(['--save-product', join(repo.path, 'generated.json'), '--repo', repo.path]).status,
   ).toBe(0);
+
   return repo;
 }
+
 const check = (repo: string) =>
   JSON.parse(runCli(['--check-product', 'payments', '--repo', repo]).stdout);
 
 test('changed sources require explicit review before retained questions and corrected references can launch', async () => {
   const repo = setup();
+
   try {
     const path = join(repo.path, '.comprehension/cache/payments.json');
     const before = readFileSync(path, 'utf8');
@@ -67,6 +71,7 @@ test('changed sources require explicit review before retained questions and corr
     expect(after.quiz.questions[0].prompt).toBe(JSON.parse(before).quiz.questions[0].prompt);
     expect(after.quiz.questions[0].references[0].line).toBe(2);
     const app = await launchCli(['--product-bank', 'payments', '--repo', repo.path]);
+
     try {
       const served = await (await fetch(`${app.url}/api/quiz`)).json();
       expect(served.questions[0].references[0].line).toBe(2);
@@ -80,6 +85,7 @@ test('changed sources require explicit review before retained questions and corr
 
 test('missing confirmation, invalid corrections, and stale review tokens cannot refresh fingerprints', () => {
   const repo = setup();
+
   try {
     repo.write('payment.ts', '// Cosmetic heading\nexport const retries = 0;\n');
     const review = check(repo.path);
@@ -93,6 +99,7 @@ test('missing confirmation, invalid corrections, and stale review tokens cannot 
     };
     const retain = () => {
       repo.write('review.json', JSON.stringify(receipt));
+
       return runCli(['--retain-product', join(repo.path, 'review.json'), '--repo', repo.path]);
     };
     expect(retain().status).toBe(1);
@@ -125,6 +132,7 @@ test('missing confirmation, invalid corrections, and stale review tokens cannot 
 
 test('semantic supporting-input changes can regenerate a general bank instead of retaining old answers', () => {
   const repo = setup();
+
   try {
     repo.write('policy.json', '{"refundWindowDays":30}');
     const input = JSON.parse(readFileSync(join(repo.path, 'generated.json'), 'utf8'));
@@ -166,6 +174,7 @@ test('semantic supporting-input changes can regenerate a general bank instead of
 
 test('retaining a ranged reference requires an explicit valid end line', () => {
   const repo = setup();
+
   try {
     const input = JSON.parse(readFileSync(join(repo.path, 'generated.json'), 'utf8'));
     input.quiz.questions[0].references[0].endLine = 1;
@@ -188,10 +197,13 @@ test('retaining a ranged reference requires an explicit valid end line', () => {
         },
       ],
     };
+
     function retain() {
       repo.write('review.json', JSON.stringify(receipt));
+
       return runCli(['--retain-product', join(repo.path, 'review.json'), '--repo', repo.path]);
     }
+
     expect(retain().stderr).toContain('endLine');
     receipt.references[0]!.endLine = 999;
     expect(retain().status).toBe(1);

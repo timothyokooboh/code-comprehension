@@ -11,5 +11,6 @@ export function readExplainerTheme(element: HTMLElement): ExplainerTheme {
   const numbers = Object.fromEntries(
     Object.entries(numberTokens).map(([key, token]) => [key, Number(read(token))]),
   );
+
   return Object.freeze({ ...colors, ...numbers }) as ExplainerTheme;
 }

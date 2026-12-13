@@ -8,6 +8,7 @@ test('a small change opens a grounded explainer with the actual baseline and unc
 }) => {
   const repo = createRepository();
   let directory: string | undefined;
+
   try {
     repo.write('payment.ts', 'export const retries = 1;\n');
     const prepared = runCli([
@@ -52,6 +53,7 @@ test('a small change opens a grounded explainer with the actual baseline and unc
     };
     writeFileSync(session.explainerPath, JSON.stringify(data));
     const app = await launchCli(['--change-explainer', directory!]);
+
     try {
       await page.goto(`${app.url}/explainer`);
       await expect(page.getByRole('heading', { name: data.title })).toBeVisible();

@@ -6,6 +6,7 @@ test('interrupted dialog transitions and disposal release focus, inertness and s
   page,
 }) => {
   const app = await launchCli(['--dev-ui', resolve('apps/web')]);
+
   try {
     await page.addInitScript(() => {
       const start = document.startViewTransition.bind(document);
@@ -16,6 +17,7 @@ test('interrupted dialog transitions and disposal release focus, inertness and s
           'snapshotReady',
           transition.ready.catch(() => {}),
         );
+
         return transition;
       };
     });
@@ -30,6 +32,7 @@ test('interrupted dialog transitions and disposal release focus, inertness and s
     const trigger = page.getByRole('button', { name: 'Open viewer' });
     const close = page.getByRole('button', { name: 'Close viewer' });
     const dialog = page.getByRole('dialog', { name: 'Viewer' });
+
     for (let attempt = 0; attempt < 3; attempt++) {
       await trigger.click();
       await expect(dialog).toBeVisible();

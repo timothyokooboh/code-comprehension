@@ -15,17 +15,21 @@ async function readBody(request: IncomingMessage) {
     throw new ReviewError(reviewErrors.invalid);
   let size = 0;
   const chunks: Buffer[] = [];
+
   for await (const chunk of request) {
     size += chunk.length;
+
     if (size > reviewLimits.requestBytes) throw new ReviewError(reviewErrors.invalid);
     chunks.push(chunk);
   }
+
   try {
     return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown;
   } catch {
     throw new ReviewError(reviewErrors.invalid);
   }
 }
+
 export async function handleReviewRequest(
   request: IncomingMessage,
   response: ServerResponse,
@@ -40,6 +44,7 @@ export async function handleReviewRequest(
     )
       throw new ReviewError(reviewErrors.forbidden);
     const path = request.url?.split('?')[0];
+
     if (path === reviewPaths.session && request.method === 'GET') {
       sendJson(response, {
         protocolVersion: reviewProtocolVersion,
@@ -48,12 +53,15 @@ export async function handleReviewRequest(
         revision: review.revision(),
         token: tokens.browser,
       });
+
       return;
     }
     const agent =
       path === reviewPaths.wait || path === reviewPaths.feedback || path === reviewPaths.failure;
+
     if (request.headers.authorization !== 'Bearer ' + (agent ? tokens.reviewer : tokens.browser))
       throw new ReviewError(reviewErrors.forbidden);
+
     if (path === reviewPaths.state && request.method === 'GET')
       sendJson(response, review.snapshot());
     else if (path === reviewPaths.retake && request.method === 'POST')
@@ -68,8 +76,10 @@ export async function handleReviewRequest(
       const controller = new AbortController();
       const cancel = () => controller.abort();
       response.once('close', cancel);
+
       try {
         const job = await review.wait(controller.signal);
+
         if (!response.destroyed) sendJson(response, job);
       } finally {
         response.removeListener('close', cancel);

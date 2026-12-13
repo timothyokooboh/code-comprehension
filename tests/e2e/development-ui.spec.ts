@@ -16,6 +16,7 @@ async function copyUi() {
   const tsconfig = JSON.parse(await readFile(join(directory, 'tsconfig.json'), 'utf8'));
   tsconfig.extends = resolve('tsconfig.json');
   await writeFile(join(directory, 'tsconfig.json'), JSON.stringify(tsconfig));
+
   return directory;
 }
 
@@ -30,6 +31,7 @@ test('live UI edits and reloads preserve mixed answers and the active review att
     '--dev-ui',
     directory,
   ]);
+
   try {
     await page.goto(app.url);
     const radio = page.getByRole('radio').first();

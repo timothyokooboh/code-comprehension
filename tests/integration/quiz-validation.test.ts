@@ -6,6 +6,7 @@ import { quizSchema, type Quiz, type McqQuestion } from '../../packages/quiz-con
 import { runCli } from '../support/cli.js';
 
 type McqQuiz = Omit<Quiz, 'questions'> & { questions: McqQuestion[] };
+
 const fixture: McqQuiz = JSON.parse(
   readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
 );
@@ -100,6 +101,7 @@ test.each([
   mutate(quiz);
   const parsed = quizSchema.safeParse(quiz);
   expect(parsed.success).toBe(false);
+
   if (!parsed.success)
     expect(parsed.error.issues.map((issue) => issue.path.join('.'))).toContain(path);
 });
@@ -110,6 +112,7 @@ test('the CLI rejects invalid input before starting and leaves the input unchang
   const quiz = structuredClone(fixture);
   quiz.questions[0]!.correctOptionIds = ['missing'];
   const contents = JSON.stringify(quiz);
+
   try {
     writeFileSync(path, contents);
     const invalid = runCli(['--no-open', '--quiz', path]);

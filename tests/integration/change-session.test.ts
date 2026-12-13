@@ -5,6 +5,7 @@ import { runCli, launchCli } from '../support/cli.js';
 
 test('prepares committed changes even with a clean working tree', () => {
   const repo = createRepository();
+
   try {
     repo.write('payment.ts', 'export const retries = 3;\n');
     repo.git('add', '.');
@@ -12,6 +13,7 @@ test('prepares committed changes even with a clean working tree', () => {
     const response = runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']);
     expect(response.status, response.stderr).toBe(0);
     const session = JSON.parse(response.stdout);
+
     try {
       expect(session.comparison).toMatchObject({
         baseline: repo.baseline,
@@ -30,6 +32,7 @@ test('prepares committed changes even with a clean working tree', () => {
 
 test('combines committed, staged, unstaged, and untracked work without changing the index', () => {
   const repo = createRepository();
+
   try {
     repo.write('payment.ts', 'export const retries = 1;\n');
     repo.git('add', '.');
@@ -42,6 +45,7 @@ test('combines committed, staged, unstaged, and untracked work without changing 
     const result = runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']);
     expect(result.status, result.stderr).toBe(0);
     const session = JSON.parse(result.stdout);
+
     try {
       const diff = readFileSync(session.diffPath, 'utf8');
       expect(diff).toContain('-export const retries = 0;');
@@ -61,6 +65,7 @@ test('combines committed, staged, unstaged, and untracked work without changing 
 
 test('direct-to-target commits require an explicit baseline even when the remote target is behind', () => {
   const repo = createRepository();
+
   try {
     repo.git('switch', 'main');
     repo.git('update-ref', 'refs/remotes/origin/main', repo.baseline);
@@ -91,6 +96,7 @@ test('direct-to-target commits require an explicit baseline even when the remote
 test('validates before launch, rejects stale scope, and cleans up after normal shutdown', async () => {
   const repo = createRepository();
   let directory: string | undefined;
+
   try {
     repo.write('payment.ts', 'export const retries = 3;\n');
     const prepared = runCli([
@@ -124,6 +130,7 @@ test('validates before launch, rejects stale scope, and cleans up after normal s
     expect(stale.stderr).toContain('changed since preparation');
     repo.write('payment.ts', 'export const retries = 3;\n');
     const app = await launchCli(['--change-session', session.directory]);
+
     try {
       const served = await (await fetch(`${app.url}/api/quiz`)).json();
       expect(served.comparison).toMatchObject({
@@ -143,6 +150,7 @@ test('validates before launch, rejects stale scope, and cleans up after normal s
 
 test('empty comparisons report no assessment and missing refs fail without starting a server', () => {
   const repo = createRepository();
+
   try {
     const empty = runCli([
       '--prepare-change',
@@ -171,6 +179,7 @@ test('empty comparisons report no assessment and missing refs fail without start
 
 test('distinct branch names sharing a suffix use their merge base without clarification', () => {
   const repo = createRepository();
+
   try {
     repo.git('branch', 'release/feature', repo.baseline);
     repo.git('switch', '-c', 'feature');
@@ -195,6 +204,7 @@ test('distinct branch names sharing a suffix use their merge base without clarif
 
 test('unavailable temporary storage reports session-specific recovery guidance', () => {
   const repo = createRepository();
+
   try {
     repo.write('payment.ts', 'export const retries = 3;\n');
     const result = runCli(
@@ -215,6 +225,7 @@ test('unavailable temporary storage reports session-specific recovery guidance',
 test('the pre-release CLI advertises change flags and rejects retired PR flags', () => {
   const help = runCli(['--help']);
   expect(help.status).toBe(0);
+
   for (const flag of [
     '--prepare-change',
     '--validate-change',
@@ -225,6 +236,7 @@ test('the pre-release CLI advertises change flags and rejects retired PR flags',
   ]) {
     expect(help.stdout).toContain(flag);
   }
+
   for (const flag of [
     '--prepare-pr',
     '--validate-pr',

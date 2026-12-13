@@ -11,23 +11,29 @@ import {
 } from '@code-comprehension/quiz-contract';
 import { usePlayer } from '../composables/usePlayer';
 import { explainerMessages as copy } from '../../../shared/locales/explainer.en.ts';
+
 const props = defineProps<{ data: Explainer }>();
 const container = ref<HTMLElement | null>(null);
+
 const { speed, setSpeed, status, seconds, playing, seek, toggle, replay, connect } = usePlayer(
   container,
   props.data,
 );
+
 const speedOptions = playbackSpeeds.map((value) => ({
   value: String(value),
   label: copy.speedOption(value),
 }));
+
 const duration = explainerDuration(props.data);
 const chapters = explainerChapters(props.data);
+
 const currentChapter = computed(
   () =>
     chapters.findLast((chapter) => seconds.value >= chapter.start)?.scene.id ??
     chapters[0]!.scene.id,
 );
+
 const chapterOptions = chapters.map((chapter) => ({
   value: chapter.scene.id,
   label: chapter.scene.title,
@@ -35,21 +41,26 @@ const chapterOptions = chapters.map((chapter) => ({
 
 function seekChapter(id: string) {
   const chapter = chapters.find((chapter) => chapter.scene.id === id);
+
   if (chapter) seek(chapter.start);
 }
 </script>
+
 <template>
   <section class="player" :aria-label="copy.silent">
     <div class="player-visual">
       <div ref="container" class="frame" role="img" :aria-label="copy.canvas" />
+
       <p v-if="status === explainerStates.loading" class="player-loading" role="status">
         {{ copy.loading }}
       </p>
     </div>
+
     <div v-if="status === explainerStates.failed" role="alert">
       {{ copy.renderFailed }}
       <BaseButton variant="secondary" @click="connect">{{ copy.retry }}</BaseButton>
     </div>
+
     <div class="controls">
       <BaseButton
         class="playback-button"
@@ -100,6 +111,7 @@ function seekChapter(id: string) {
       />
       <output>{{ copy.time(seconds, duration) }}</output>
     </div>
+
     <div class="playback-speed">
       <BaseSelect
         :label="copy.speed"
@@ -109,6 +121,7 @@ function seekChapter(id: string) {
         @update:model-value="setSpeed"
       />
     </div>
+
     <div class="chapters">
       <BaseSelect
         :label="copy.chapters"
@@ -120,6 +133,7 @@ function seekChapter(id: string) {
     </div>
   </section>
 </template>
+
 <style scoped>
 .player {
   container-type: inline-size;
@@ -128,9 +142,11 @@ function seekChapter(id: string) {
   overflow: hidden;
   background: var(--color-flow-background);
 }
+
 .player-visual {
   position: relative;
 }
+
 .player-loading {
   position: absolute;
   inset: 0;
@@ -140,27 +156,32 @@ function seekChapter(id: string) {
   padding: 16px;
   text-align: center;
 }
+
 .frame {
   aspect-ratio: 8 / 3;
   max-height: 360px;
   margin-inline: auto;
 }
+
 .frame :deep(canvas) {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: contain;
 }
+
 .playback-speed {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 4px 16px;
 }
+
 .playback-speed :deep(.base-select-trigger) {
   flex: 0 0 auto;
   min-width: 5rem;
 }
+
 .controls,
 .chapters {
   display: flex;
@@ -169,10 +190,12 @@ function seekChapter(id: string) {
   padding: 12px 16px;
   flex-wrap: wrap;
 }
+
 output {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
 @container (max-width: 600px) {
   .controls {
     display: grid;
@@ -180,26 +203,32 @@ output {
     gap: 8px;
     padding: 4px 12px;
   }
+
   .playback-button {
     width: 44px;
     height: 44px;
     padding: 0;
   }
+
   .button-label {
     display: none;
   }
+
   .timeline {
     min-width: 0;
   }
+
   output {
     font-size: 12px;
   }
+
   .chapters {
     flex-wrap: nowrap;
     gap: 8px;
     padding: 4px 12px 12px;
     font-size: 12px;
   }
+
   .chapters :deep(.base-select-trigger) {
     min-height: 44px;
     padding: 8px 10px;

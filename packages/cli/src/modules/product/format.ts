@@ -21,6 +21,7 @@ export function formatProductAssessment(
   const selectionGroups = quiz.selectionGroups
     ?.map((group) => group.filter((id) => ids.has(id)))
     .filter((group) => group.length);
+
   if (
     requestedWritten !== undefined &&
     (quiz.selectionSize ?? questions.length) > questions.length
@@ -28,7 +29,9 @@ export function formatProductAssessment(
     throw new CliError(cliErrorCodes.questionFormatUnavailable);
   }
   const count = Math.min(quiz.selectionSize ?? questions.length, questions.length);
+
   if (!count) throw new CliError(cliErrorCodes.questionFormatUnavailable);
+
   if (format !== questionFormats.mixed)
     return {
       ...quiz,
@@ -43,7 +46,9 @@ export function formatProductAssessment(
   const maximumWritten = Math.min(count - 1, written);
   const writtenCount =
     requestedWritten ?? Math.min(maximumWritten, Math.max(minimumWritten, Math.floor(count / 2)));
+
   if (count < 2 || writtenCount < minimumWritten || writtenCount > maximumWritten)
     throw new CliError(cliErrorCodes.questionFormatUnavailable);
+
   return { ...quiz, questions, selectionGroups, selectionFormat: format, writtenCount };
 }

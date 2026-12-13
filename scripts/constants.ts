@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 export const output = new URL('../packages/cli/dist/', import.meta.url);
+
 export const references = [
   {
     source: 'editorial-pass',

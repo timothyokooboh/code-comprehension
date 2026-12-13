@@ -2,12 +2,14 @@ import { test, expect } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRepository } from '../support/repository.js';
 import { launchCli, runCli } from '../support/cli.js';
+
 const fixture = JSON.parse(readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'));
 
 test('quiz code references expand with highlighted lines, escape code, and restore keyboard focus', async ({
   page,
 }, testInfo) => {
   const repo = createRepository();
+
   try {
     repo.write(
       'source.ts',
@@ -30,6 +32,7 @@ test('quiz code references expand with highlighted lines, escape code, and resto
     ];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
     const app = await launchCli(['--change-session', session.directory]);
+
     try {
       await page.goto(app.url);
       await page.getByLabel('Retry with the same payment key', { exact: true }).check();
@@ -84,6 +87,7 @@ test('quiz code references expand with highlighted lines, escape code, and resto
 
 test('explainer companion and scene-only references use the shared modal', async ({ page }) => {
   const app = await launchCli(['--explainer', 'tests/fixtures/explainer.json']);
+
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${app.url}/explainer`);
@@ -104,6 +108,7 @@ test('written feedback uses the question snapshot even when the reviewer omits t
   page,
 }) => {
   const repo = createRepository();
+
   try {
     repo.write('review.ts', 'const attempt = 1;\nconst rejectOld = true;\n');
     repo.git('add', '.');
@@ -121,6 +126,7 @@ test('written feedback uses the question snapshot even when the reviewer omits t
     quiz.questions[0].references = [{ path: 'review.ts', line: 1, endLine: 2 }];
     writeFileSync(session.quizPath, JSON.stringify(quiz));
     const app = await launchCli(['--change-session', session.directory]);
+
     try {
       await page.goto(app.url);
       await page

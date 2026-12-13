@@ -30,11 +30,13 @@ async function git(repo: string, args: string[], allowedExitCode?: number) {
       typeof cause.stdout === 'string'
     )
       return cause.stdout;
+
     throw new CliError(cliErrorCodes.gitFailed, { cause });
   }
 }
 
 const splitPaths = (output: string) => output.split('\0').filter(Boolean);
+
 const commit = async (repo: string, ref: string) =>
   (await git(repo, ['rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`])).trim();
 
@@ -43,8 +45,11 @@ async function isTargetBranch(repo: string, target: string) {
   const targetRef = (
     await git(repo, ['rev-parse', '--symbolic-full-name', '--verify', '--end-of-options', target])
   ).trim();
+
   if (!branchRef) return false;
+
   if (targetRef.startsWith('refs/heads/')) return targetRef === branchRef;
+
   if (!targetRef.startsWith(remotePrefix)) return false;
   const remotePath = targetRef.slice(remotePrefix.length);
   const remotes = (await git(repo, ['remote'])).trim().split('\n').filter(Boolean);
@@ -54,6 +59,7 @@ async function isTargetBranch(repo: string, target: string) {
   const branch = remote
     ? remotePath.slice(remote.length + 1)
     : remotePath.slice(remotePath.indexOf('/') + 1);
+
   return branchRef === `refs/heads/${branch}`;
 }
 
@@ -62,11 +68,13 @@ export async function captureComparison(repo: string, target: string, explicitBa
   const head = await commit(root, 'HEAD');
   const targetCommit = await commit(root, target);
   const onTargetBranch = await isTargetBranch(root, target);
+
   if (!explicitBaseline && (head === targetCommit || onTargetBranch))
     throw new CliError(cliErrorCodes.baselineRequired);
   const baseline = explicitBaseline
     ? await commit(root, explicitBaseline)
     : (await git(root, ['merge-base', head, targetCommit])).trim();
+
   if (await git(root, ['ls-files', '--unmerged', '-z']))
     throw new CliError(cliErrorCodes.gitFailed);
   let diff = await git(root, [
@@ -81,6 +89,7 @@ export async function captureComparison(repo: string, target: string, explicitBa
   const untracked = splitPaths(
     await git(root, ['ls-files', '--others', '--exclude-standard', '-z']),
   );
+
   for (const path of untracked) {
     diff += await git(
       root,
@@ -100,5 +109,6 @@ export async function captureComparison(repo: string, target: string, explicitBa
     .update(JSON.stringify(comparison))
     .update(diff)
     .digest('hex');
+
   return { root, comparison, diff, fingerprint };
 }

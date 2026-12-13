@@ -22,7 +22,9 @@ import { isProductQuiz } from './validation.js';
 
 export async function configuredProject(repo: string) {
   const status = await reconcileProductSetup(repo);
+
   if (!status.config) throw new CliError(cliErrorCodes.productSetupRequired);
+
   return { ...status, config: status.config };
 }
 
@@ -44,21 +46,26 @@ export async function inspectProductCache(
       changedFiles,
       conflicts: project.conflicts,
     }) as const;
+
   if (refresh) return required(cacheReasons.refresh);
   const content = await readOptional(join(project.root, productPaths.cache, `${id}.json`));
+
   if (content === undefined) return required(cacheReasons.missing);
   let raw: unknown;
+
   try {
     raw = JSON.parse(content);
   } catch {
     return required(cacheReasons.incompatible);
   }
   const parsed = cachedBankSchema.safeParse(raw);
+
   if (!parsed.success || parsed.data.id !== id || !isProductQuiz(parsed.data.quiz))
     return required(cacheReasons.incompatible);
   const bank = parsed.data;
   const written = bank.quiz.questions.some((question) => question.type === questionTypes.written);
   const mcq = bank.quiz.questions.some((question) => question.type !== questionTypes.written);
+
   if (
     (format === questionFormats.written && !written) ||
     (format === questionFormats.mcq && !mcq) ||
@@ -66,11 +73,13 @@ export async function inspectProductCache(
   )
     return required(cacheReasons.format);
   let current;
+
   try {
     current = await captureSources(project.root, bank);
   } catch (error) {
     if (error instanceof CliError && error.code === cliErrorCodes.productSourcesUnavailable)
       return required(cacheReasons.unavailable);
+
     throw error;
   }
   const previous = new Map(bank.sources.map(({ path, hash }) => [path, hash]));
@@ -78,6 +87,7 @@ export async function inspectProductCache(
   const changedFiles = [...new Set([...previous.keys(), ...next.keys()])].filter(
     (path) => previous.get(path) !== next.get(path),
   );
+
   if (bank.scope.kind === productScopeKinds.general && bank.scope.focus !== architectureFocus)
     return {
       status: cacheStatuses.reviewRequired,
@@ -89,6 +99,7 @@ export async function inspectProductCache(
       current,
       conflicts: project.conflicts,
     } as const;
+
   if (changedFiles.length)
     return {
       status: cacheStatuses.reviewRequired,
@@ -99,5 +110,6 @@ export async function inspectProductCache(
       current,
       conflicts: project.conflicts,
     } as const;
+
   return { status: cacheStatuses.reusable, bank, conflicts: project.conflicts } as const;
 }

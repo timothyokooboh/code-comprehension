@@ -15,6 +15,7 @@ defineProps<{
 <template>
   <nav :aria-label="messages.workspace.navigation" class="question-nav">
     <p class="eyebrow">{{ messages.workspace.navigation }}</p>
+
     <ol class="mt-4 space-y-1">
       <li v-for="(entry, index) in entries" :key="entry.anchor">
         <a
@@ -55,6 +56,7 @@ defineProps<{
   padding: 0.75rem;
   border-radius: var(--radius-control);
 }
+
 .question-index {
   display: grid;
   place-items: center;
@@ -65,17 +67,20 @@ defineProps<{
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
 }
+
 .is-answered {
   background: var(--color-accent);
   color: var(--color-ink);
   border-color: var(--color-ink);
   box-shadow: var(--shadow-index);
 }
+
 @media (hover: hover) and (pointer: fine) {
   .question-link:hover {
     background: var(--color-accent-soft);
   }
 }
+
 @media (max-width: 1023px) {
   ol {
     display: flex;
@@ -83,12 +88,15 @@ defineProps<{
     overflow-x: auto;
     margin-top: 0.5rem;
   }
+
   .question-link {
     padding: 0.5rem;
   }
+
   .question-link > span:last-child {
     display: none;
   }
+
   .question-index {
     width: 2rem;
     height: 2rem;

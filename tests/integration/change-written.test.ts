@@ -5,6 +5,7 @@ import { launchCli, runCli } from '../support/cli.js';
 
 test('the change workflow validates and launches generated written questions without product setup', async () => {
   const repo = createRepository();
+
   try {
     repo.write('payment.ts', 'export const retries = 2;\n');
     repo.git('add', 'payment.ts');
@@ -28,6 +29,7 @@ test('the change workflow validates and launches generated written questions wit
     const validated = runCli(['--validate-change', session.directory]);
     expect(validated.status, validated.stderr).toBe(0);
     const app = await launchCli(['--change-session', session.directory]);
+
     try {
       const served = await (await fetch(app.url + '/api/quiz')).json();
       expect(served.schemaVersion).toBe(2);
@@ -46,6 +48,7 @@ test('the change workflow validates and launches generated written questions wit
 
 test('discarding an interrupted change review removes its comparison and quiz files', async () => {
   const repo = createRepository();
+
   try {
     repo.write('payment.ts', 'export const retries = 2;\n');
     repo.git('add', 'payment.ts');

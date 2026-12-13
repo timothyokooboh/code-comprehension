@@ -10,6 +10,7 @@ const example = JSON.parse(
 test('a change explainer repairs invalid content, launches committed evidence, and cleans up without product setup', async () => {
   const repo = createRepository();
   let directory: string | undefined;
+
   try {
     repo.write('payment.ts', 'export const retries = 3;\n');
     repo.git('add', '.');
@@ -34,6 +35,7 @@ test('a change explainer repairs invalid content, launches committed evidence, a
     const valid = runCli(['--validate-change-explainer', directory!]);
     expect(valid.status, valid.stderr).toBe(0);
     const app = await launchCli(['--change-explainer', directory!]);
+
     try {
       const served = await (await fetch(`${app.url}/api/explainer`)).json();
       expect(served.comparison).toMatchObject({
@@ -56,6 +58,7 @@ test('a change explainer repairs invalid content, launches committed evidence, a
 test('mixed final-state evidence rejects forged metadata and stale code before launch', () => {
   const repo = createRepository();
   let directory: string | undefined;
+
   try {
     repo.write('payment.ts', 'export const retries = 1;\n');
     repo.git('add', '.');

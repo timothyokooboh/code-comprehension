@@ -36,6 +36,7 @@ function validateOptions(options: CommandOptions) {
       (!options.productBank || options.format !== questionFormats.mixed))
   )
     throw new CliError(cliErrorCodes.questionFormatInvalid);
+
   if (options.questions !== undefined && !options.productBank)
     throw new CliError(cliErrorCodes.questionCountInvalid);
   const modes = [
@@ -68,6 +69,7 @@ function validateOptions(options: CommandOptions) {
     options.productBank,
   ].filter((value) => value !== undefined && value !== false);
   const hasComparisonOptions = options.target !== undefined || options.baseline !== undefined;
+
   if (
     options.devUi &&
     modes.length &&
@@ -90,8 +92,10 @@ function validateOptions(options: CommandOptions) {
     options.configureProduct ||
     options.saveProduct ||
     options.productBank;
+
   if (Boolean(options.reviewFeedback || options.reviewFailure) !== Boolean(options.reviewSession))
     throw new CliError(cliErrorCodes.changeOptionsInvalid);
+
   if (
     Boolean(options.runtime) !== Boolean(options.reviseAssessment) ||
     (options.refresh && !options.checkProduct) ||
@@ -106,6 +110,7 @@ function validateOptions(options: CommandOptions) {
 
 export async function runCommand(options: CommandOptions) {
   validateOptions(options);
+
   if (options.prepareProductExplainer) {
     console.log(
       JSON.stringify(
@@ -170,6 +175,7 @@ export async function runCommand(options: CommandOptions) {
       options.refresh,
       options.format ?? questionFormats.mcq,
     );
+
     if (result.status === cacheStatuses.reviewRequired) {
       const { bank, current: _current, ...report } = result;
       console.log(JSON.stringify({ ...report, scope: bank.scope }));

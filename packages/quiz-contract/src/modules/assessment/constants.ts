@@ -3,6 +3,7 @@ export const assessmentPaths = {
   view: '/api/assessment/view',
   revise: '/api/assessment/revise',
 } as const;
+
 export const assessmentSourceKinds = {
   file: 'file',
   change: 'change',

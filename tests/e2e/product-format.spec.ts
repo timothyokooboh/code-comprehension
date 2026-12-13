@@ -8,6 +8,7 @@ test('a product sitting keeps its requested mixed composition after reload and p
   page,
 }) => {
   const repo = createRepository();
+
   try {
     runCli(['--configure-product', 'local', '--repo', repo.path]);
     const fixture = JSON.parse(
@@ -50,6 +51,7 @@ test('a product sitting keeps its requested mixed composition after reload and p
       '--repo',
       repo.path,
     ]);
+
     try {
       await page.goto(app.url);
       await expect(page.getByRole('textbox')).toHaveCount(1);

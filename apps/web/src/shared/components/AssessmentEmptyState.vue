@@ -8,6 +8,7 @@ import { messages } from '../locales/en';
 const props = defineProps<{ errorCode?: QuizLoadErrorCode }>();
 const copy = messages.assessment.recovery;
 const invalid = computed(() => props.errorCode === quizLoadErrorCodes.invalidResponse);
+
 const title = computed(() =>
   !props.errorCode
     ? messages.assessment.emptyTitle
@@ -91,6 +92,7 @@ function reloadPage() {
         />
       </svg>
     </div>
+
     <p class="eyebrow">{{ copy.eyebrow }}</p>
     <h2 id="assessment-empty-title" class="empty-title">{{ title }}</h2>
     <p class="empty-description" :role="errorCode ? 'alert' : undefined">
@@ -102,6 +104,7 @@ function reloadPage() {
             : copy.description
       }}
     </p>
+
     <ol v-if="errorCode && !invalid" class="recovery-steps">
       <li class="recovery-step">
         <span class="step-number" aria-hidden="true">1</span>
@@ -152,10 +155,12 @@ function reloadPage() {
   padding: 0 1.5rem 2rem;
   text-align: center;
 }
+
 .workspace-sketch {
   width: 220px;
   margin: 0 auto 1.5rem;
 }
+
 .empty-title {
   margin: 0.75rem 0;
   font-size: var(--text-empty-title);
@@ -164,6 +169,7 @@ function reloadPage() {
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
+
 .empty-description {
   max-width: 440px;
   margin: 0 auto;
@@ -172,6 +178,7 @@ function reloadPage() {
   color: var(--color-muted);
   text-wrap: pretty;
 }
+
 .recovery-steps {
   margin: 2rem 0;
   padding: 1.5rem 0;
@@ -181,6 +188,7 @@ function reloadPage() {
   gap: 1.25rem;
   text-align: left;
 }
+
 .recovery-step {
   display: flex;
   gap: 1rem;
@@ -188,6 +196,7 @@ function reloadPage() {
   line-height: 1.65;
   color: var(--color-muted);
 }
+
 .step-number {
   display: grid;
   place-items: center;
@@ -200,26 +209,31 @@ function reloadPage() {
   font-size: var(--text-xs);
   color: var(--color-ink);
 }
+
 .step-title {
   margin-bottom: 0.25rem;
   font-weight: 600;
   color: var(--color-ink);
 }
+
 .reload-button {
   min-height: 44px;
   gap: 0.65rem;
 }
+
 .empty-footer {
   margin-top: 2rem;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   color: var(--color-muted);
 }
+
 @media (max-width: 480px) {
   .workspace-sketch {
     width: 170px;
     margin-bottom: 1rem;
   }
+
   .recovery-steps {
     margin: 1.5rem 0;
   }

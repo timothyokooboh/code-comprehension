@@ -41,10 +41,13 @@ export function createAssessmentState(
 
   function publishDisplay(value: unknown) {
     const parsed = displayRequestSchema.safeParse(value);
+
     if (!parsed.success) throw new CliError(cliErrorCodes.assessmentInvalid);
+
     if (parsed.data.revision !== revision) throw new CliError(cliErrorCodes.assessmentStale);
     validateDisplay(parsed.data);
     const ids = parsed.data.questionIds;
+
     if (!quiz || !validQuestionSelection(quiz, ids)) {
       throw new CliError(cliErrorCodes.assessmentInvalid);
     }
@@ -60,6 +63,7 @@ export function createAssessmentState(
 
   async function replace(value: unknown) {
     const parsed = revisionRequestSchema.safeParse(value);
+
     if (!parsed.success) throw new CliError(cliErrorCodes.assessmentInvalid);
     const request = parsed.data;
     const assertCurrent = () => {
@@ -68,6 +72,7 @@ export function createAssessmentState(
     };
     assertCurrent();
     const replacement = await loadRevision(source, request.input);
+
     if (quiz && replacement.type !== quiz.type)
       throw new CliError(cliErrorCodes.assessmentSourceInvalid);
     assertCurrent();
@@ -78,6 +83,7 @@ export function createAssessmentState(
       attemptRevision: nextRevision,
     };
     let nextSource = source;
+
     if ('bankIds' in request.input && source.kind === assessmentSourceKinds.product)
       nextSource = {
         ...source,
@@ -98,6 +104,7 @@ export function createAssessmentState(
     source = nextSource;
     questionIds = [];
     displayToken = null;
+
     return { revision };
   }
 
@@ -107,5 +114,6 @@ export function createAssessmentState(
     displayToken = display.displayToken;
     questionIds = display.displayed.map((item) => item.id);
   }
+
   return { snapshot, publishDisplay, replace, adoptDisplay };
 }

@@ -18,6 +18,7 @@ export function createRepairScene(scene: ExplainerScene, palette: ExplainerTheme
     textWrap: true,
     fill: palette.muted,
   });
+
   function* animate(beat: SceneBeat) {
     if (beat.visual?.kind !== sceneKinds.repair) return;
     const repaired = beat.visual.state === repairStates.after;
@@ -36,5 +37,6 @@ export function createRepairScene(scene: ExplainerScene, palette: ExplainerTheme
     annotation.text(beat.visual.annotation);
     yield* waitFor(beat.durationSeconds);
   }
+
   return { nodes: [panel, status, annotation], animate };
 }

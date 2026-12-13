@@ -12,6 +12,7 @@ const fixture = fileURLToPath(new URL('../fixtures/mixed-quiz.json', import.meta
 test('retaking pending mixed work rejects old feedback and delivers only the new attempt', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'mixed-lifecycle-'));
   const app = await launchCli(['--quiz', fixture]);
+
   try {
     const session = await (await fetch(app.url + '/api/review/session')).json();
     const send = (path: string, body: unknown) =>
@@ -104,6 +105,7 @@ test('retaking pending mixed work rejects old feedback and delivers only the new
 test('identical replacement supersedes pending work atomically and survives resume', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'mixed-replace-'));
   let app = await launchCli(['--quiz', fixture]);
+
   try {
     const session = await (await fetch(app.url + '/api/review/session')).json();
     const active = await (await fetch(app.url + '/api/assessment')).json();
@@ -165,6 +167,7 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
   const directory = await mkdtemp(join(tmpdir(), 'mixed-wait-loop-'));
   const app = await launchCli(['--quiz', fixture]);
   const children: ReturnType<typeof spawn>[] = [];
+
   function wait() {
     const child = spawn(cliNode, [cliEntry, '--wait-review', app.reviewSession!]);
     children.push(child);
@@ -174,14 +177,17 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
     });
     child.stderr!.resume();
     const exited = once(child, 'exit');
+
     return {
       exited,
       job: async () => {
         await exited;
+
         return JSON.parse(output);
       },
     };
   }
+
   try {
     const session = await (await fetch(app.url + '/api/review/session')).json();
     const headers = {
@@ -210,6 +216,7 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
     expect((await submit()).ok).toBe(true);
     const first = await firstWait.job();
     const feedbackPath = join(directory, 'feedback.json');
+
     async function feedback(job: typeof first) {
       const { answers, questionIds, ...identity } = job.submission;
       await writeFile(
@@ -229,8 +236,10 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
           ],
         }),
       );
+
       return runCli(['--review-feedback', feedbackPath, '--review-session', app.reviewSession!]);
     }
+
     expect((await feedback(first)).status).toBe(0);
     const secondWait = wait();
     const nextAttemptId = randomUUID();

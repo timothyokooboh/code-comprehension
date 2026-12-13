@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { productScopeKinds } from '../product/constants.js';
 import { bankSchema, relativeSourcePath } from '../product/schemas.js';
 import { productExplainerIssues } from './constants.js';
+
 export const productExplainerPlanSchema = z
   .strictObject({
     scopes: z.array(bankSchema.shape.scope).min(1).max(12),
@@ -19,6 +20,7 @@ export const productExplainerPlanSchema = z
       });
     }
   });
+
 export const productExplainerManifestSchema = z.strictObject({
   version: z.literal(1),
   repo: z.string().min(1),

@@ -21,8 +21,10 @@ const props = defineProps<{
   status?: ReviewSnapshot['status'];
   feedback?: DeepReadonly<WrittenFeedback>;
 }>();
+
 const emit = defineEmits<{ answer: [value: string[]]; recording: [active: boolean] }>();
 const inputId = useId();
+
 const feedbackReferences = computed(
   () =>
     props.feedback?.references.map(
@@ -35,10 +37,13 @@ const feedbackReferences = computed(
         ) ?? reference,
     ) ?? [],
 );
+
 const reviewing = computed(() => !props.error && props.status === reviewStates.reviewing);
+
 const stateCopy = computed(
   () => messages.written.states[props.status ?? reviewStates.disconnected],
 );
+
 const statusText = computed(() =>
   props.error
     ? messages.written.errors[props.error]
@@ -46,6 +51,7 @@ const statusText = computed(() =>
       ? messages.written.pending
       : stateCopy.value.title,
 );
+
 const recovery = computed(
   () =>
     Boolean(props.error) ||
@@ -77,12 +83,14 @@ const recovery = computed(
         <h5 class="mt-4 font-semibold">{{ messages.explanation.references }}</h5>
         <CodeReferences :references="feedbackReferences" />
       </template>
+
       <template v-else>
         <div class="flex items-center gap-3 font-semibold">
           <span v-if="reviewing" class="review-spinner" aria-hidden="true" />
           <span v-else class="waiting-mark" aria-hidden="true">…</span>
           {{ statusText }}
         </div>
+
         <p class="mt-2 text-sm leading-6">
           {{ submitted ? stateCopy.detail : messages.written.pendingDetail }}
         </p>
@@ -105,6 +113,7 @@ const recovery = computed(
   border-bottom: 1px solid var(--color-line);
   scroll-margin-top: 2rem;
 }
+
 .review-panel {
   margin-top: 1.25rem;
   padding: 1.25rem;
@@ -113,13 +122,16 @@ const recovery = computed(
   border-left-width: 4px;
   border-radius: var(--radius-control);
 }
+
 .needs-recovery {
   background: var(--color-warning-soft);
   border-color: var(--color-warning-border);
 }
+
 .is-complete {
   background: var(--color-surface);
 }
+
 .review-spinner {
   width: 1.25rem;
   height: 1.25rem;
@@ -129,6 +141,7 @@ const recovery = computed(
   animation: review-spin var(--motion-review-cycle-duration) linear infinite;
   flex-shrink: 0;
 }
+
 .waiting-mark {
   display: grid;
   place-items: center;
@@ -137,11 +150,13 @@ const recovery = computed(
   border: 1px solid currentColor;
   border-radius: 50%;
 }
+
 @keyframes review-spin {
   to {
     transform: rotate(360deg);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .review-spinner {
     animation: none;

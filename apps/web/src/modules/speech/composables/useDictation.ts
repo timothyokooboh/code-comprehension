@@ -22,8 +22,10 @@ export function useDictation(commit: (text: string) => void) {
   function release() {
     generation++;
     clearTimeout(timeout);
+
     if (recognition) {
       recognition.onresult = recognition.onstart = recognition.onerror = recognition.onend = null;
+
       try {
         recognition.abort();
       } catch {
@@ -37,23 +39,30 @@ export function useDictation(commit: (text: string) => void) {
     stream = undefined;
     state.value = speechStates.idle;
     levels.value = [];
+
     if (cancelActive === cancel) cancelActive = undefined;
   }
+
   function cancel() {
     release();
     transcript = '';
   }
+
   function finish(problem?: SpeechError) {
     const text = transcript.trim();
     release();
     transcript = '';
+
     if (text) commit(text);
     error.value = problem ?? (text ? null : speechErrors.empty);
   }
+
   async function start() {
     if (active.value) return;
+
     if (!supported) {
       error.value = speechErrors.unsupported;
+
       return;
     }
     cancelActive?.();
@@ -62,10 +71,13 @@ export function useDictation(commit: (text: string) => void) {
     transcript = '';
     state.value = speechStates.requesting;
     const current = ++generation;
+
     try {
       const acquired = await navigator.mediaDevices.getUserMedia({ audio: true });
+
       if (current !== generation) {
         acquired.getTracks().forEach((track) => track.stop());
+
         return;
       }
       stream = acquired;
@@ -77,6 +89,7 @@ export function useDictation(commit: (text: string) => void) {
       recognition.lang = document.documentElement.lang || navigator.language;
       recognition.continuous = true;
       recognition.interimResults = false;
+
       if ('unspokenPunctuation' in recognition) recognition.unspokenPunctuation = true;
       recognition.onstart = () => {
         if (current !== generation) return;
@@ -104,20 +117,24 @@ export function useDictation(commit: (text: string) => void) {
         finish(recognitionError(cause instanceof Error ? cause.name : ''));
     }
   }
+
   function stop() {
     if (state.value !== speechStates.listening) return;
     state.value = speechStates.stopping;
     timeout = setTimeout(() => finish(speechErrors.interrupted), finishTimeoutMs);
+
     try {
       recognition?.stop();
     } catch {
       finish(speechErrors.failed);
     }
   }
+
   window.addEventListener('pagehide', cancel);
   onScopeDispose(() => {
     window.removeEventListener('pagehide', cancel);
     cancel();
   });
+
   return { state, active, supported, levels, error, start, stop, cancel };
 }

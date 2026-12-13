@@ -8,6 +8,7 @@ import { runCli, launchCli } from '../support/cli.js';
 const example = JSON.parse(
   readFileSync(new URL('../fixtures/explainer.json', import.meta.url), 'utf8'),
 );
+
 const moduleScope = {
   kind: 'module',
   name: 'Identity and access management',
@@ -20,6 +21,7 @@ test('product explainers prepare and launch without bank setup, then discard tem
   const repo = createRepository();
   const temporary = mkdtempSync(join(tmpdir(), 'product-explainer-input-'));
   let directory: string | undefined;
+
   try {
     const input = join(temporary, 'scopes.json');
     writeFileSync(input, JSON.stringify({ scopes: [moduleScope] }));
@@ -49,6 +51,7 @@ test('product explainers prepare and launch without bank setup, then discard tem
     );
     expect(runCli(['--validate-product-explainer', directory!]).status).toBe(0);
     const app = await launchCli(['--product-explainer', directory!]);
+
     try {
       const data = await (await fetch(`${app.url}/api/explainer`)).json();
       expect(data.scope).toEqual(['Identity and access management']);
@@ -68,6 +71,7 @@ test('architecture is a dedicated scope and selected source changes require a fr
   const repo = createRepository();
   const temporary = mkdtempSync(join(tmpdir(), 'architecture-explainer-'));
   const sessions: string[] = [];
+
   try {
     const plan = join(temporary, 'plan.json');
     const architecture = {
@@ -120,6 +124,7 @@ test('combined modules share one duration/prose budget and references stay withi
   const repo = createRepository();
   const temporary = mkdtempSync(join(tmpdir(), 'combined-explainer-'));
   let directory: string | undefined;
+
   try {
     repo.write('cart.ts', 'export const items = [];\n');
     const plan = join(temporary, 'plan.json');
@@ -134,10 +139,13 @@ test('combined modules share one duration/prose budget and references stay withi
     );
     directory = prepared.directory;
     expect(prepared.scope).toEqual(['Identity and access management', 'Cart']);
+
     function validate(data: unknown) {
       writeFileSync(prepared.explainerPath, JSON.stringify(data));
+
       return runCli(['--validate-product-explainer', directory!]);
     }
+
     const data = {
       ...example,
       scope: prepared.scope,

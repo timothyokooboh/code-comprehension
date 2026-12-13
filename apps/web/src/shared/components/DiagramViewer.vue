@@ -2,9 +2,11 @@
 import { BaseButton, BaseDialog } from '@code-comprehension/ui-lib';
 import { ref } from 'vue';
 import { messages } from '../locales/en';
+
 defineProps<{ url: string }>();
 const expanded = ref(false);
 </script>
+
 <template>
   <BaseDialog
     v-model:open="expanded"
@@ -38,20 +40,24 @@ const expanded = ref(false);
     <img :src="url" :alt="messages.diagram.title" class="expanded-diagram" />
   </BaseDialog>
 </template>
+
 <style scoped>
 .diagram-preview {
   position: relative;
   padding-top: 2.75rem;
 }
+
 .diagram-image {
   display: block;
   max-width: 100%;
 }
+
 .expand-button {
   position: absolute;
   top: 0;
   right: 0;
 }
+
 .expanded-diagram {
   display: block;
   width: 100%;

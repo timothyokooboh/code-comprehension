@@ -3,6 +3,7 @@ import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 
 export const cliNode = process.env.TEST_CLI_NODE ?? process.execPath;
+
 export const cliEntry =
   process.env.TEST_CLI_ENTRY ??
   fileURLToPath(new URL('../../packages/cli/dist/index.js', import.meta.url));
@@ -32,12 +33,14 @@ export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = pr
       child.stdout.on('data', (chunk) => {
         output += chunk.toString();
         const address = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+
         if (address) {
           clearTimeout(timeout);
           resolve(address);
         }
       });
     });
+
     return {
       url,
       get reviewSession() {
@@ -51,6 +54,7 @@ export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = pr
   } catch (error) {
     child.kill();
     await exited;
+
     throw error;
   }
 }

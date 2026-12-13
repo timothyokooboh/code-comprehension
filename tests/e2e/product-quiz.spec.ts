@@ -10,8 +10,10 @@ for (const kind of ['module', 'general'] as const) {
     const quiz = JSON.parse(
       readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
     );
+
     for (const question of quiz.questions) question.references = [{ path: 'payment.ts' }];
     const name = kind === 'module' ? 'Payment retries' : 'System overview';
+
     try {
       repo.write(
         'generated.json',
@@ -34,6 +36,7 @@ for (const kind of ['module', 'general'] as const) {
         runCli(['--save-product', join(repo.path, 'generated.json'), '--repo', repo.path]).status,
       ).toBe(0);
       const app = await launchCli(['--product-bank', kind, '--repo', repo.path]);
+
       try {
         await page.goto(app.url);
         await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();

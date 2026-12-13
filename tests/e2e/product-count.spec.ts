@@ -13,8 +13,10 @@ for (const requested of [2, 10]) {
       readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
     );
     const ids = ['cart', 'payments', 'reporting'];
+
     try {
       expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
+
       for (const id of ids) {
         repo.write(
           'bank.json',
@@ -53,11 +55,13 @@ for (const requested of [2, 10]) {
         '--repo',
         repo.path,
       ]);
+
       try {
         await page.goto(app.url);
         const count = requested === 2 ? 2 : 3;
         await expect(page.locator('fieldset')).toHaveCount(count);
         const initial = await page.locator('legend').allTextContents();
+
         for (const group of await page.locator('fieldset').all())
           await group.getByRole('radio').first().check();
         await page.reload();
@@ -70,6 +74,7 @@ for (const requested of [2, 10]) {
         await page.getByRole('button', { name: 'Retake quiz' }).click();
         await expect(page.locator('fieldset')).toHaveCount(count);
         const next = await page.locator('legend').allTextContents();
+
         if (requested === 2) {
           const prompts = initial.map((text) => text.replace(/^\d+\. /, ''));
           expect(next.some((text) => !prompts.includes(text.replace(/^\d+\. /, '')))).toBe(true);

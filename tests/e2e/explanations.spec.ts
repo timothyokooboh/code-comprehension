@@ -8,6 +8,7 @@ test('review concise or detailed evidence after submission and after retaking', 
   page,
 }) => {
   const app = await launchCli(['--quiz', quizFile]);
+
   try {
     await page.goto(app.url);
     await expect(page.getByText('The key prevents duplicate payments.')).toHaveCount(0);
@@ -45,6 +46,7 @@ test('optional diagrams render with readable source and invalid diagrams preserv
   page,
 }) => {
   const app = await launchCli(['--quiz', quizFile]);
+
   try {
     await page.route('**/api/quiz', async (route) => {
       const response = await route.fetch();
@@ -68,6 +70,7 @@ test('optional diagrams render with readable source and invalid diagrams preserv
       .toBeGreaterThan(0);
     const svg = await image.evaluate(async (element) => {
       const response = await fetch((element as HTMLImageElement).src);
+
       return response.text();
     });
     expect(svg).not.toContain('<foreignObject');

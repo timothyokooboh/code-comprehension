@@ -19,6 +19,7 @@ export function createReviewStorage(revision: string | undefined) {
       /* Storage may be unavailable. */
     }
   }
+
   function read() {
     try {
       const value = JSON.parse(sessionStorage.getItem(reviewStorageKey) ?? 'null');
@@ -26,6 +27,7 @@ export function createReviewStorage(revision: string | undefined) {
       const pending = value?.pending ? reviewSubmissionSchema.parse(value.pending) : undefined;
       const retake = value?.retake ? reviewRetakeSchema.parse(value.retake) : undefined;
       const snapshot = value?.snapshot ? reviewSnapshotSchema.parse(value.snapshot) : null;
+
       if (
         !session.success ||
         typeof value.expiresAt !== 'number' ||
@@ -33,16 +35,21 @@ export function createReviewStorage(revision: string | undefined) {
         session.data.revision !== revision
       ) {
         clear();
+
         return null;
       }
+
       return { session: session.data, pending, retake, snapshot, expiresAt: value.expiresAt };
     } catch {
       clear();
+
       return null;
     }
   }
+
   const saved = read();
   const expiresAt = saved?.expiresAt ?? Date.now() + reviewTimings.retentionMs;
+
   return {
     saved,
     clear,
@@ -57,6 +64,7 @@ export function createReviewStorage(revision: string | undefined) {
           reviewStorageKey,
           JSON.stringify({ expiresAt, session, pending, snapshot, retake }),
         );
+
         return true;
       } catch {
         return false;

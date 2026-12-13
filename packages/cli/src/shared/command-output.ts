@@ -12,6 +12,7 @@ export function formatHelp(command: Command, helper: Help) {
   const options = helper
     .visibleOptions(command)
     .map((option) => `  ${helper.optionTerm(option)}  ${option.description}`);
+
   return [
     messages.usage(command.name()),
     '',
@@ -36,6 +37,7 @@ function commandErrorMessage(error: CommanderError) {
 
 export function reportFailure(error: unknown) {
   if (error instanceof CommanderError && error.exitCode === 0) return;
+
   if (error instanceof ReviewError) {
     const copy = {
       [reviewErrors.invalid]: messages.review.invalid,
@@ -49,8 +51,10 @@ export function reportFailure(error: unknown) {
       [reviewErrors.address]: messages.review.address,
     };
     console.error(copy[error.code]);
+
     if (error.issues) console.error(formatQuizIssues(error.issues));
     process.exitCode = 1;
+
     return;
   }
   const message =
@@ -58,6 +62,7 @@ export function reportFailure(error: unknown) {
       ? commandErrorMessage(error)
       : messages.errors[error instanceof CliError ? error.code : cliErrorCodes.startupFailed];
   console.error(message);
+
   if (error instanceof QuizValidationError || error instanceof ExplainerValidationError)
     console.error(formatQuizIssues(error.issues));
   process.exitCode = 1;

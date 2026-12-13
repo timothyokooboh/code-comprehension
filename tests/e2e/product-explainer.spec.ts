@@ -11,6 +11,7 @@ test('architecture explainer opens independently of quiz setup with its canonica
   const repo = createRepository();
   const temporary = mkdtempSync(join(tmpdir(), 'architecture-browser-'));
   let directory: string | undefined;
+
   try {
     const plan = join(temporary, 'plan.json');
     writeFileSync(
@@ -43,6 +44,7 @@ test('architecture explainer opens independently of quiz setup with its canonica
     data.companion.references = [{ path: 'payment.ts' }];
     writeFileSync(prepared.explainerPath, JSON.stringify(data));
     const app = await launchCli(['--product-explainer', directory!]);
+
     try {
       await page.goto(`${app.url}/explainer`);
       await expect(page.getByText('General system architecture', { exact: true })).toBeVisible();

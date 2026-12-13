@@ -6,6 +6,7 @@ import { runCli } from '../support/cli.js';
 
 test('local-only preference reports tracked cache files without staging or removing them', () => {
   const repo = createRepository();
+
   try {
     mkdirSync(join(repo.path, '.comprehension/cache'), { recursive: true });
     repo.write('.comprehension/cache/existing.json', '{}');
@@ -28,10 +29,12 @@ test('local-only preference reports tracked cache files without staging or remov
 
 test('invalid replacement banks leave the saved bank intact and cannot escape the cache directory', () => {
   const repo = createRepository();
+
   try {
     const quiz = JSON.parse(
       readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
     );
+
     for (const question of quiz.questions) question.references = [{ path: 'payment.ts' }];
     const bank = {
       version: 1,

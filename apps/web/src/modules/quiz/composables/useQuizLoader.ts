@@ -11,6 +11,7 @@ export function useQuizLoader() {
   async function load() {
     try {
       const quiz = await requestQuiz(controller.signal);
+
       if (!controller.signal.aborted) state.value = { status: quizLoadStates.loaded, quiz };
     } catch (error) {
       if (!controller.signal.aborted)
@@ -23,5 +24,6 @@ export function useQuizLoader() {
 
   onMounted(load);
   onScopeDispose(() => controller.abort());
+
   return { state: shallowReadonly(state) };
 }

@@ -17,12 +17,14 @@ export function useAssessmentDisplay(
     while (queued && !controller.signal.aborted) {
       queued = false;
       const quiz = assessment.value;
+
       if (
         !quiz.runtimeRevision ||
         (quiz.questions.some((question) => question.type === questionTypes.written) &&
           !attemptId?.value)
       )
         continue;
+
       try {
         await publishAssessmentDisplay(
           quiz.runtimeRevision,
@@ -40,6 +42,7 @@ export function useAssessmentDisplay(
 
   function reportDisplay() {
     queued = true;
+
     if (!running) void drainReports();
   }
 
@@ -56,5 +59,6 @@ export function useAssessmentDisplay(
   watch(() => [assessment.value.questions, attemptId?.value], reportDisplay, { flush: 'post' });
   onMounted(connect);
   onScopeDispose(disconnect);
+
   return { unavailable: readonly(unavailable) };
 }

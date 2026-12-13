@@ -14,20 +14,24 @@ const normalise = (path: string) => path.replace(/^\.\//, '').replace(/\/$/, '')
 async function fingerprint(root: string, path: string) {
   try {
     const resolved = relative(await realpath(root), await realpath(join(root, path)));
+
     if (
       resolved.split(sep)[0] === '../..' ||
       isAbsolute(resolved) ||
       isExcluded(resolved.split(sep).join('/'))
     )
       throw new CliError(cliErrorCodes.productSourcesUnavailable);
+
     if (!(await lstat(join(root, path))).isFile())
       throw new CliError(cliErrorCodes.productSourcesUnavailable);
+
     return createHash('sha256')
       .update(await readFile(join(root, path)))
       .digest('hex');
   } catch (cause) {
     if (typeof cause === 'object' && cause !== null && 'code' in cause && cause.code === 'ENOENT')
       return null;
+
     throw new CliError(cliErrorCodes.productSourcesUnavailable, { cause });
   }
 }
@@ -54,13 +58,17 @@ export async function captureSourceInventory(
       ),
   );
   const supporting = [...scope.supportingFiles, ...references].map(normalise);
+
   if (supporting.some(isExcluded)) throw new CliError(cliErrorCodes.productSourcesUnavailable);
   const inventory = [...new Set([...selected, ...supporting])].sort();
   const sources = [];
+
   for (const path of inventory) {
     const hash = await fingerprint(root, path);
+
     if (hash !== null || supporting.includes(path)) sources.push({ path, hash });
   }
+
   return sources;
 }
 

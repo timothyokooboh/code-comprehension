@@ -10,6 +10,7 @@ export const speechStates = {
   listening: 'listening',
   stopping: 'stopping',
 } as const;
+
 export const speechErrors = {
   unsupported: 'unsupported',
   permission: 'permission',

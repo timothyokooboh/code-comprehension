@@ -18,12 +18,16 @@ const props = defineProps<{
   submitted: boolean;
   locked?: boolean;
 }>();
+
 const emit = defineEmits<{ answer: [selection: string[]] }>();
 const inputName = useId();
+
 const inputType = computed(() =>
   props.question.type === questionTypes.single ? 'radio' : 'checkbox',
 );
+
 const instruction = computed(() => messages.quiz.instructions[props.question.type]);
+
 const correctAnswers = computed(() =>
   props.question.options
     .filter((option) => props.question.correctOptionIds.includes(option.id))
@@ -37,6 +41,7 @@ const options = computed(() =>
     const incorrect = props.submitted && selected && !correct;
     const highlighted = props.submitted ? correct : selected;
     let feedback = '';
+
     if (props.submitted && correct) {
       feedback = selected ? messages.quiz.correctSelected : messages.quiz.correctMissed;
     } else if (incorrect) {
@@ -49,6 +54,7 @@ const options = computed(() =>
         : highlighted
           ? 'selected'
           : 'neutral';
+
     return {
       ...option,
       selected,
@@ -142,16 +148,19 @@ function select(optionId: string) {
   border-bottom: 1px solid var(--color-line);
   scroll-margin-top: 2rem;
 }
+
 .answer-options {
   display: grid;
   gap: 0.75rem;
 }
+
 @media (min-width: 1280px) {
   .is-review {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 3rem;
   }
+
   .is-review .answer-options {
     grid-template-columns: minmax(0, 1fr);
   }

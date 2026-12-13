@@ -13,8 +13,10 @@ for (const scopeCount of [2, 9]) {
       readFileSync(new URL('../fixtures/quiz.json', import.meta.url), 'utf8'),
     );
     const ids = Array.from({ length: scopeCount }, (_, index) => `scope${index}`);
+
     try {
       expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
+
       for (const id of ids) {
         const questions = Array.from({ length: id === ids[0] ? 12 : 1 }, (_, index) => ({
           ...fixture.questions[0],
@@ -46,17 +48,22 @@ for (const scopeCount of [2, 9]) {
         Math.random = () => 0.999;
       });
       const app = await launchCli(['--product-bank', ...ids, '--repo', repo.path]);
+
       try {
         await page.goto(app.url);
         const count = 10;
         let previous: string[] = [];
+
         for (let attempt = 0; attempt < 2; attempt++) {
           await expect(page.locator('fieldset')).toHaveCount(count);
           const prompts = await page.locator('legend').allTextContents();
+
           for (const id of ids)
             expect(prompts.some((prompt) => prompt.includes(`${id} scenario`))).toBe(true);
+
           if (attempt) expect(prompts).not.toEqual(previous);
           previous = prompts;
+
           for (const fieldset of await page.locator('fieldset').all())
             await fieldset.getByRole('radio').first().check();
           await page.reload();
@@ -66,6 +73,7 @@ for (const scopeCount of [2, 9]) {
           await expect(
             page.getByRole('heading', { name: `Score: ${count} of ${count} (100%)` }),
           ).toBeVisible();
+
           if (!attempt) await page.getByRole('button', { name: 'Retake quiz' }).click();
         }
       } finally {

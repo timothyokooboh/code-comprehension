@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { explainerSchema } from '../../packages/quiz-contract/src/modules/explainer/schemas.js';
+
 const fixture = JSON.parse(
   readFileSync(new URL('../fixtures/scene-library-explainer.json', import.meta.url), 'utf8'),
 );
@@ -88,5 +89,6 @@ test.each([
   change(input);
   const result = explainerSchema.safeParse(input);
   expect(result.success).toBe(false);
+
   if (!result.success) expect(result.error.issues[0]!.path[0]).toBe('scenes');
 });

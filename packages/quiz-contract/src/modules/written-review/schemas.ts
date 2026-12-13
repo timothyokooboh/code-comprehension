@@ -7,6 +7,7 @@ import {
   reviewStates,
   reviewVerdicts,
 } from './constants.ts';
+
 const identity = {
   protocolVersion: z.literal(reviewProtocolVersion),
   sessionId: z.uuid(),
@@ -14,13 +15,16 @@ const identity = {
   attemptId: z.uuid(),
   submissionId: z.uuid(),
 };
+
 const text = z.string().trim().min(1).max(reviewLimits.feedbackCharacters);
 export const reviewIdentitySchema = z.strictObject(identity);
+
 export const reviewSubmissionSchema = z.strictObject({
   ...identity,
   questionIds: z.array(z.string()).min(1),
   answers: z.record(z.string(), z.array(z.string().max(reviewLimits.answerCharacters)).min(1)),
 });
+
 export const writtenFeedbackSchema = z.strictObject({
   questionId: z.string().min(1),
   verdict: z.enum(reviewVerdicts),
@@ -29,12 +33,15 @@ export const writtenFeedbackSchema = z.strictObject({
   missing: text,
   references: z.array(sourceReferenceSchema).min(1),
 });
+
 export const reviewFailureSchema = z.strictObject({ ...identity, leaseId: z.uuid() });
+
 export const reviewFeedbackSchema = z.strictObject({
   ...identity,
   leaseId: z.uuid(),
   reviews: z.array(writtenFeedbackSchema).min(1),
 });
+
 export const reviewRetakeSchema = z.strictObject({
   protocolVersion: z.literal(reviewProtocolVersion),
   sessionId: z.uuid(),
@@ -43,6 +50,7 @@ export const reviewRetakeSchema = z.strictObject({
   nextAttemptId: z.uuid(),
   questionIds: z.array(z.string()).min(1),
 });
+
 export const reviewSnapshotSchema = z.strictObject({
   attemptId: z.uuid(),
   questionIds: z.array(z.string()),
@@ -51,6 +59,7 @@ export const reviewSnapshotSchema = z.strictObject({
   submission: reviewSubmissionSchema.nullable(),
   feedback: reviewFeedbackSchema.nullable(),
 });
+
 export const reviewSessionSchema = z.strictObject({
   protocolVersion: z.literal(reviewProtocolVersion),
   sessionId: z.uuid(),
@@ -58,6 +67,7 @@ export const reviewSessionSchema = z.strictObject({
   token: z.string().min(1),
   revision: z.uuid(),
 });
+
 export const reviewJobSchema = z.discriminatedUnion('status', [
   z.strictObject({ status: z.literal(reviewJobStates.timeout) }),
   z.strictObject({ status: z.literal(reviewJobStates.completed) }),

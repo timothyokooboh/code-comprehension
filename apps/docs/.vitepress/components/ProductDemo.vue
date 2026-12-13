@@ -2,6 +2,7 @@
 import { withBase } from 'vitepress';
 import { onBeforeUnmount, ref, useTemplateRef } from 'vue';
 import { demoCopy } from '../demo-copy';
+
 const props = defineProps<{ kind: 'quiz' | 'explainer' }>();
 const frame = useTemplateRef<HTMLIFrameElement>('frame');
 const contentHeight = ref<number>();
@@ -9,8 +10,10 @@ let observer: ResizeObserver | undefined;
 
 function fitWalkthrough() {
   observer?.disconnect();
+
   if (props.kind !== 'explainer') return;
   const content = frame.value?.contentDocument?.querySelector('main');
+
   if (!content) return;
   const measure = () => {
     const borderHeight = frame.value!.offsetHeight - frame.value!.clientHeight;
@@ -20,8 +23,10 @@ function fitWalkthrough() {
   observer.observe(content);
   measure();
 }
+
 onBeforeUnmount(() => observer?.disconnect());
 </script>
+
 <template>
   <figure class="product-demo">
     <iframe
@@ -46,10 +51,12 @@ onBeforeUnmount(() => observer?.disconnect());
     </figcaption>
   </figure>
 </template>
+
 <style scoped>
 .product-demo {
   margin: 2rem 0;
 }
+
 iframe {
   display: block;
   width: 100%;
@@ -57,18 +64,22 @@ iframe {
   border-radius: 12px;
   background: #fff;
 }
+
 .explainer {
   height: 560px;
 }
+
 .quiz {
   height: 720px;
 }
+
 figcaption {
   margin-top: 0.75rem;
   font-size: 0.85rem;
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
+
 @media (max-width: 640px) {
   .explainer {
     height: 420px;

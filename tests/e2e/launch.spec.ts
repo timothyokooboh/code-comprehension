@@ -3,6 +3,7 @@ import { launchCli } from '../support/cli.js';
 
 test('the built application renders and connects to its local server', async ({ page }) => {
   const app = await launchCli();
+
   try {
     await page.goto(app.url);
     await expect(page).toHaveTitle('Code Comprehension');
@@ -18,6 +19,7 @@ test('the built application renders and connects to its local server', async ({ 
 
 test('an unavailable runtime shows recovery guidance', async ({ page }) => {
   const app = await launchCli();
+
   try {
     await page.route('**/api/status', (route) => route.fulfill({ status: 503 }));
     await page.goto(app.url);
@@ -34,6 +36,7 @@ test('a malformed runtime response shows recovery guidance instead of a connecti
   page,
 }) => {
   const app = await launchCli();
+
   try {
     await page.route('**/api/status', (route) => route.fulfill({ json: { status: 'ready' } }));
     await page.goto(app.url);
@@ -47,6 +50,7 @@ test('a malformed runtime response shows recovery guidance instead of a connecti
 
 test('assessment recovery fits a phone and reloads after the server recovers', async ({ page }) => {
   const app = await launchCli();
+
   try {
     await page.route('**/api/quiz', (route) => route.fulfill({ status: 503 }));
     await page.goto(app.url);

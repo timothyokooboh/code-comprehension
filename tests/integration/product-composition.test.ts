@@ -11,8 +11,10 @@ const fixture = quizSchema.parse(
 
 test('combines independently valid banks with stable identities and removes duplicate questions', async () => {
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
+
     for (const id of ['payments', 'cart']) {
       repo.write(`${id}.ts`, 'export const enabled = true;');
       const questions = fixture.questions.map((question, index) => ({
@@ -48,6 +50,7 @@ test('combines independently valid banks with stable identities and removes dupl
       repo.path,
     ]);
     let first: ReturnType<typeof quizSchema.parse>;
+
     try {
       first = quizSchema.parse(await (await fetch(`${app.url}/api/quiz`)).json());
       expect(first.scope).toEqual(['cart', 'payments']);
@@ -62,6 +65,7 @@ test('combines independently valid banks with stable identities and removes dupl
       await app.stop();
     }
     const reversed = await launchCli(['--product-bank', 'cart', 'payments', '--repo', repo.path]);
+
     try {
       const { runtimeRevision: _revision, ...reordered } = await (
         await fetch(`${reversed.url}/api/quiz`)
@@ -84,10 +88,12 @@ test('combines independently valid banks with stable identities and removes dupl
 
 test('mixed cache outcomes block composition without replacing unaffected module banks', async () => {
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
     repo.write('cart.ts', 'export const total = 10;');
     repo.write('checkout.ts', 'export const order = "cart-then-payment";');
+
     for (const [id, source, supportingFiles] of [
       ['payments', 'payment.ts', []],
       ['cart', 'cart.ts', []],
@@ -137,6 +143,7 @@ test('mixed cache outcomes block composition without replacing unaffected module
     expect(runCli(['--product-bank', 'payments', 'missing', '--repo', repo.path]).status).toBe(1);
     expect(saved('payments')).toBe(paymentBank);
     expect(saved('cart')).toBe(cartBank);
+
     // Regenerate only the affected banks; the reusable bank remains untouched.
     for (const id of ['cart', 'checkout']) {
       expect(
@@ -151,6 +158,7 @@ test('mixed cache outcomes block composition without replacing unaffected module
       '--repo',
       repo.path,
     ]);
+
     try {
       expect((await (await fetch(`${app.url}/api/quiz`)).json()).scope).toEqual([
         'cart',
@@ -168,8 +176,10 @@ test('mixed cache outcomes block composition without replacing unaffected module
 
 test('general overview remains an alternative to combining module banks', () => {
   const repo = createRepository();
+
   try {
     expect(runCli(['--configure-product', 'local', '--repo', repo.path]).status).toBe(0);
+
     for (const kind of ['general', 'module']) {
       repo.write(
         'bank.json',

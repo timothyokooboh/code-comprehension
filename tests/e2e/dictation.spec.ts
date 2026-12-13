@@ -13,9 +13,11 @@ type FakeRecognition = {
   onerror?: (event: { error: string }) => void;
   onresult?: (event: { results: { isFinal: boolean; 0: { transcript: string } }[] }) => void;
 };
+
 type SpeechHarness = Window & {
   speechTest: { current?: FakeRecognition; tracks: MediaStreamTrack[] };
 };
+
 async function installSpeech(page: Page, punctuationSupported = false) {
   await page.addInitScript((punctuationSupported) => {
     const browser = window as unknown as SpeechHarness;
@@ -24,8 +26,10 @@ async function installSpeech(page: Page, punctuationSupported = false) {
     navigator.mediaDevices.getUserMedia = async (constraints) => {
       const stream = await getMedia(constraints);
       browser.speechTest.tracks.push(...stream.getTracks());
+
       return stream;
     };
+
     class FakeSpeech {
       onstart?: () => void;
       onend?: () => void;
@@ -40,6 +44,7 @@ async function installSpeech(page: Page, punctuationSupported = false) {
         queueMicrotask(() => this.onend?.());
       }
     }
+
     if (punctuationSupported)
       Object.defineProperty(FakeSpeech.prototype, 'unspokenPunctuation', {
         value: false,
@@ -48,6 +53,7 @@ async function installSpeech(page: Page, punctuationSupported = false) {
     Object.defineProperty(window, 'SpeechRecognition', { configurable: true, value: FakeSpeech });
   }, punctuationSupported);
 }
+
 async function speak(page: Page, words: string[]) {
   await page.evaluate((words) => {
     (window as unknown as SpeechHarness).speechTest.current?.onresult?.({
@@ -55,6 +61,7 @@ async function speak(page: Page, words: string[]) {
     });
   }, words);
 }
+
 async function expectMicrophoneReleased(page: Page) {
   expect(
     await page.evaluate(() =>
@@ -70,6 +77,7 @@ test('dictation appends once, supports editing and repeat recordings, and releas
 }) => {
   await installSpeech(page);
   const app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json')]);
+
   try {
     await page.goto(app.url);
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
@@ -112,6 +120,7 @@ test('dictation appends once, supports editing and repeat recordings, and releas
 test('cancel discards speech and errors preserve existing text', async ({ page }) => {
   await installSpeech(page);
   const app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json')]);
+
   try {
     await page.goto(app.url);
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
@@ -143,6 +152,7 @@ test('permission denial leaves typing available with recovery guidance', async (
     };
   });
   const app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json')]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('button', { name: 'Dictate your answer' }).click();
@@ -161,6 +171,7 @@ test('unsupported browsers retain the text editor and explain the unavailable mi
     Object.defineProperty(window, 'webkitSpeechRecognition', { value: undefined });
   });
   const app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json')]);
+
   try {
     await page.goto(app.url);
     await expect(page.getByRole('button', { name: 'Dictate your answer' })).toBeDisabled();
@@ -188,6 +199,7 @@ test('cancelling a pending permission request discards the late microphone strea
       });
   });
   const app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json')]);
+
   try {
     await page.goto(app.url);
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
@@ -221,6 +233,7 @@ for (const supported of [true, false]) {
   }) => {
     await installSpeech(page, supported);
     const app = await launchCli(['--quiz', resolve('tests/fixtures/mixed-quiz.json')]);
+
     try {
       await page.goto(app.url);
       const answer = page.getByRole('textbox', { name: 'Your explanation' });

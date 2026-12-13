@@ -13,6 +13,7 @@ import QuizSidebar from './QuizSidebar.vue';
 import { useReviewTransition } from '../../../shared/composables/useReviewTransition';
 
 const props = defineProps<{ quiz: Quiz }>();
+
 const {
   assessment,
   attemptId,
@@ -25,15 +26,18 @@ const {
   restoreReview,
   nextQuestionIds,
 } = useQuizAttempt(props.quiz);
+
 provideCodeEvidence(() => assessment.value.codeEvidence);
 const { unavailable: displayUnavailable } = useAssessmentDisplay(assessment, attemptId);
 const review = useWrittenReview(assessment);
+
 const {
   snapshot: reviewSnapshot,
   busy: reviewBusy,
   error: reviewError,
   locked: reviewLocked,
 } = review;
+
 watch(
   reviewSnapshot,
   (snapshot) => {
@@ -41,15 +45,19 @@ watch(
   },
   { immediate: true },
 );
+
 async function restart() {
   if (review.enabled) await review.retake(nextQuestionIds());
   else retake();
 }
+
 const recordingQuestions = ref(new Set<string>());
+
 function setRecording(id: string, active: boolean) {
   if (active) recordingQuestions.value.add(id);
   else recordingQuestions.value.delete(id);
 }
+
 const formId = useId();
 const { updateReview } = useReviewTransition();
 let pointerSubmission = false;
@@ -57,7 +65,9 @@ let pointerSubmission = false;
 async function submitReview() {
   const animate = pointerSubmission;
   pointerSubmission = false;
+
   if (!canSubmit.value || recordingQuestions.value.size) return;
+
   if (review.enabled && !(await review.submit(answers.value))) return;
   await updateReview(submit, animate);
 }
@@ -79,6 +89,7 @@ async function submitReview() {
       <p v-if="displayUnavailable" role="status" class="mb-4 text-sm">
         {{ messages.quiz.displayUnavailable }}
       </p>
+
       <div class="workspace-caption">
         <span class="eyebrow">{{
           result ? messages.workspace.evidence : messages.workspace.prompt
@@ -87,6 +98,7 @@ async function submitReview() {
           messages.workspace.questionCount(assessment.questions.length)
         }}</span>
       </div>
+
       <form :id="formId" @submit.prevent="submitReview">
         <template v-for="(question, index) in assessment.questions" :key="question.id">
           <WrittenQuestion
@@ -117,10 +129,12 @@ async function submitReview() {
             @answer="answer(question.id, $event)"
           />
         </template>
+
         <p v-if="reviewError" role="alert" class="mt-4 text-danger">
           {{ messages.written.errors[reviewError] }}
           {{ reviewLocked ? messages.written.retryLocked : '' }}
         </p>
+
         <div v-if="!result" class="py-7">
           <p class="mb-4 text-sm text-muted">
             {{ recordingQuestions.size ? messages.speech.finishFirst : messages.quiz.submitHint }}
@@ -147,6 +161,7 @@ async function submitReview() {
   margin: 0 1.5rem 2rem;
   border-top: 1px solid var(--color-line);
 }
+
 .workspace-content {
   width: 100%;
   max-width: 60rem;
@@ -154,6 +169,7 @@ async function submitReview() {
   margin-inline: auto;
   padding-block: 1.5rem;
 }
+
 .workspace-caption {
   display: flex;
   justify-content: space-between;
@@ -162,12 +178,14 @@ async function submitReview() {
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--color-line);
 }
+
 @media (min-width: 1024px) {
   .quiz-workspace {
     grid-template-columns: minmax(0, 1fr) 390px;
     gap: 2.5rem;
     margin-inline: 2.5rem;
   }
+
   .workspace-content {
     grid-column: 1;
     grid-row: 1;

@@ -6,13 +6,19 @@ import globals from 'globals';
 
 function isFixedValue(node) {
   if (!node) return false;
+
   if (node.type === 'TSAsExpression' || node.type === 'TSSatisfiesExpression')
     return isFixedValue(node.expression);
+
   if (node.type === 'Literal') return true;
+
   if (node.type === 'UnaryExpression') return isFixedValue(node.argument);
+
   if (node.type === 'BinaryExpression') return isFixedValue(node.left) && isFixedValue(node.right);
+
   if (node.type === 'ArrayExpression')
     return node.elements.length > 0 && node.elements.every(isFixedValue);
+
   if (node.type === 'ObjectExpression')
     return (
       node.properties.length > 0 &&
@@ -21,6 +27,7 @@ function isFixedValue(node) {
           property.type === 'Property' && !property.computed && isFixedValue(property.value),
       )
     );
+
   return false;
 }
 

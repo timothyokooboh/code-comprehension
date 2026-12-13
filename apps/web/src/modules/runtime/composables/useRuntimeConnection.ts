@@ -11,6 +11,7 @@ export function useRuntimeConnection() {
   async function connect() {
     try {
       await requestRuntimeStatus(controller.signal);
+
       if (!controller.signal.aborted) state.value = { status: connectionStates.connected };
     } catch (error) {
       if (!controller.signal.aborted) {

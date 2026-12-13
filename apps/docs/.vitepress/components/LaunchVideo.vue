@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress';
 import { demoCopy } from '../demo-copy';
+
 const copy = demoCopy.launch;
 </script>
 
@@ -33,6 +34,7 @@ const copy = demoCopy.launch;
   margin: 0;
   text-align: left;
 }
+
 video {
   display: block;
   width: 100%;
@@ -42,6 +44,7 @@ video {
   border-radius: 12px;
   background: #fff;
 }
+
 figcaption,
 details {
   margin-top: 0.75rem;
@@ -49,6 +52,7 @@ details {
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
+
 .try-quiz {
   display: inline-block;
   margin-top: 0.75rem;
@@ -56,13 +60,16 @@ details {
   font-size: 0.875rem;
   font-weight: 600;
 }
+
 summary {
   cursor: pointer;
 }
+
 summary:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 4px;
 }
+
 details p {
   margin-top: 0.5rem;
 }

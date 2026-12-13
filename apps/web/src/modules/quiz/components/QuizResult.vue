@@ -9,6 +9,7 @@ defineProps<{
   hasWritten?: boolean;
   retaking?: boolean;
 }>();
+
 const emit = defineEmits<{ retake: [] }>();
 </script>
 
@@ -26,6 +27,7 @@ const emit = defineEmits<{ retake: [] }>();
     <p v-if="!hasWritten" class="mt-2 text-sm leading-6 text-muted">
       {{ correct === total ? messages.quiz.perfect : messages.quiz.reviewHint }}
     </p>
+
     <p v-else class="mt-2 text-sm leading-6">{{ messages.written.resultHint }}</p>
     <BaseButton
       :disabled="retaking"

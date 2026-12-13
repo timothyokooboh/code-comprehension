@@ -3,6 +3,7 @@ import { launchCli, runCli } from '../support/cli.js';
 
 test('the CLI serves its built UI and local runtime status', async () => {
   const app = await launchCli();
+
   try {
     const page = await fetch(app.url);
     expect(page.status).toBe(200);

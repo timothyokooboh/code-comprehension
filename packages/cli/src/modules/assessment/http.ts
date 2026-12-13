@@ -26,11 +26,14 @@ async function readRequest(request: IncomingMessage) {
     throw new CliError(cliErrorCodes.assessmentInvalid);
   const chunks: Buffer[] = [];
   let size = 0;
+
   for await (const chunk of request) {
     size += chunk.length;
+
     if (size > maximumRequestBytes) throw new CliError(cliErrorCodes.assessmentInvalid);
     chunks.push(chunk);
   }
+
   try {
     return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown;
   } catch {
@@ -53,6 +56,7 @@ export async function handleAssessmentRequest(
       throw new CliError(cliErrorCodes.assessmentInvalid);
     }
     const path = request.url?.split('?')[0];
+
     if (
       path === assessmentPaths.active &&
       (request.method === 'GET' || request.method === 'HEAD')

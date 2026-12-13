@@ -48,6 +48,7 @@ export function mountPlayer(container: HTMLElement, data: Explainer, events: Pla
   let disposed = false;
   let failed = false;
   const timer = window.setTimeout(fail, loadingTimeoutMs);
+
   function fail() {
     if (!disposed && !failed) {
       failed = true;
@@ -57,14 +58,19 @@ export function mountPlayer(container: HTMLElement, data: Explainer, events: Pla
       events.failed();
     }
   }
+
   function logged(event: LogPayload) {
     if (event.level === LogLevel.Error) fail();
   }
+
   project.logger.onLogged.subscribe(logged);
+
   function ready() {
     clearTimeout(timer);
+
     if (!disposed && !failed) events.ready();
   }
+
   async function render() {
     try {
       if (!disposed)
@@ -73,16 +79,20 @@ export function mountPlayer(container: HTMLElement, data: Explainer, events: Pla
       fail();
     }
   }
+
   function frame(value: number) {
     events.frame(value / presentation.fps);
   }
+
   function state(value: { paused: boolean }) {
     events.playing(!value.paused);
   }
+
   player.onRender.subscribe(render);
   player.onFrameChanged.subscribe(frame);
   player.onStateChanged.subscribe(state);
   player.onRecalculated.subscribe(ready);
+
   return {
     setSpeed: (speed: number) => player.setSpeed(speed),
     toggle: () => player.togglePlayback(),

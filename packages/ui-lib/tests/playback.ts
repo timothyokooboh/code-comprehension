@@ -1,5 +1,6 @@
 import { createApp, defineComponent, h, ref } from 'vue';
 import { BaseButton, BaseSelect, BaseSlider } from '../src';
+
 export function mount() {
   createApp(
     defineComponent({
@@ -7,6 +8,7 @@ export function mount() {
         const value = ref(0.5);
         const selection = ref('first');
         const disabled = ref(false);
+
         return () =>
           h('section', [
             h(BaseSelect, {

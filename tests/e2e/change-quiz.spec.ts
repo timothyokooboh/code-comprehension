@@ -23,6 +23,7 @@ test('change quiz displays its actual comparison and survives reload without a p
   quiz.type = 'change';
   writeFileSync(session.quizPath, JSON.stringify(quiz));
   const app = await launchCli(['--change-session', session.directory]);
+
   try {
     await page.goto(app.url);
     const scope = page.getByRole('region', { name: 'Change comparison' });

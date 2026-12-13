@@ -18,6 +18,7 @@ import { manifestSchema } from './schemas.js';
 
 export async function prepareChange(repo: string, target: string, baseline?: string) {
   const snapshot = await captureComparison(repo, target, baseline);
+
   if (!snapshot.diff)
     return { status: changeSessionStatuses.noChanges, comparison: snapshot.comparison };
   const capturedAt = new Date().toISOString();
@@ -27,6 +28,7 @@ export async function prepareChange(repo: string, target: string, baseline?: str
     includesUncommitted: snapshot.comparison.includesUncommitted,
   };
   let directory: string | undefined;
+
   try {
     directory = await mkdtemp(join(await realpath(tmpdir()), sessionPrefix));
     await writeFile(
@@ -42,6 +44,7 @@ export async function prepareChange(repo: string, target: string, baseline?: str
       { mode: 0o600 },
     );
     await writeFile(join(directory, diffName), snapshot.diff, { mode: 0o600 });
+
     return {
       status: changeSessionStatuses.prepared,
       directory,
@@ -61,6 +64,7 @@ export async function prepareChange(repo: string, target: string, baseline?: str
         });
       }
     }
+
     throw new CliError(cliErrorCodes.sessionWriteFailed, { cause });
   }
 }
@@ -68,6 +72,7 @@ export async function prepareChange(repo: string, target: string, baseline?: str
 function readSessionSync(path: string) {
   try {
     const directory = resolve(path);
+
     if (
       !lstatSync(directory).isDirectory() ||
       dirname(directory) !== realpathSync(tmpdir()) ||
@@ -77,6 +82,7 @@ function readSessionSync(path: string) {
     const manifest = manifestSchema.parse(
       JSON.parse(readFileSync(join(directory, manifestName), 'utf8')),
     );
+
     return {
       directory,
       manifest,
@@ -90,6 +96,7 @@ function readSessionSync(path: string) {
 
 export async function discardChange(path: string) {
   const { directory } = await readSession(path);
+
   try {
     await rm(directory, { recursive: true, force: true });
   } catch (cause) {
@@ -104,6 +111,7 @@ export async function readSession(path: string) {
 export function discardChangeSync(path: string) {
   if (!existsSync(path)) return;
   const { directory } = readSessionSync(path);
+
   try {
     rmSync(directory, { recursive: true, force: true });
   } catch (cause) {

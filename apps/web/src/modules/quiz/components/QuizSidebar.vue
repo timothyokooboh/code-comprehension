@@ -22,8 +22,10 @@ const props = defineProps<{
   result: DeepReadonly<AssessmentResult> | null;
   anchorPrefix: string;
 }>();
+
 const emit = defineEmits<{ retake: [] }>();
 const heading = useTemplateRef('heading');
+
 const entries = computed(() =>
   props.quiz.questions.map((question) => {
     const feedback = props.review?.feedback?.reviews.find(
@@ -35,6 +37,7 @@ const entries = computed(() =>
           ? messages.written.verdicts[feedback.verdict]
           : messages.written.states[props.review?.status ?? reviewStates.disconnected].title
         : undefined;
+
     return {
       anchor: `${props.anchorPrefix}-${question.id}`,
       prompt: question.prompt,
@@ -45,6 +48,7 @@ const entries = computed(() =>
     };
   }),
 );
+
 const answeredCount = computed(() => entries.value.filter(({ answered }) => answered).length);
 
 async function restart() {
@@ -103,6 +107,7 @@ async function restart() {
   margin-top: 1.5rem;
   min-width: 0;
 }
+
 .quiz-progress {
   display: block;
   width: 100%;
@@ -112,15 +117,19 @@ async function restart() {
   background: var(--color-line);
   color: var(--color-ink);
 }
+
 .quiz-progress::-webkit-progress-bar {
   background: var(--color-line);
 }
+
 .quiz-progress::-webkit-progress-value {
   background: var(--color-action);
 }
+
 .quiz-progress::-moz-progress-bar {
   background: var(--color-action);
 }
+
 @media (min-width: 1024px) {
   .workspace-sidebar {
     grid-column: 2;
@@ -129,6 +138,7 @@ async function restart() {
     position: sticky;
     top: 1.5rem;
   }
+
   .sidebar-content {
     max-height: calc(100vh - 4rem);
     overflow-y: auto;

@@ -8,6 +8,7 @@ test('answer both question types, review score, and retake to a perfect score', 
   page,
 }) => {
   const app = await launchCli(['--quiz', quizFile]);
+
   try {
     await page.goto(app.url);
     await expect(page.getByRole('heading', { name: 'Payment retries' })).toBeVisible();
@@ -68,6 +69,7 @@ test('submission distinguishes incorrect selections and missed correct answers',
   page,
 }) => {
   const app = await launchCli(['--quiz', quizFile]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -102,6 +104,7 @@ test('changed quiz content and corrupt saved data start a usable fresh attempt',
   page,
 }) => {
   const app = await launchCli(['--quiz', quizFile]);
+
   try {
     await page.goto(app.url);
     const radio = page.getByRole('radio').first();

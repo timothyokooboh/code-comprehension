@@ -16,6 +16,7 @@ export async function startDevelopmentUi(directory: string, server: Server) {
     const vite = (await import(pathToFileURL(require.resolve('vite')).href)) as {
       createServer: typeof createServer;
     };
+
     return await vite.createServer({
       root,
       server: { middlewareMode: true, hmr: { server }, cors: false },

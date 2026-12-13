@@ -7,6 +7,7 @@ export const reviewPaths = {
   feedback: '/api/review/feedback',
   failure: '/api/review/failure',
 } as const;
+
 export const reviewTimings = {
   waitMs: 45_000,
   leaseMs: 120_000,
@@ -14,11 +15,13 @@ export const reviewTimings = {
   requestMs: 5_000,
   retentionMs: 24 * 60 * 60 * 1_000,
 } as const;
+
 export const reviewLimits = {
   answerCharacters: 8_000,
   feedbackCharacters: 8_000,
   requestBytes: 128 * 1024,
 } as const;
+
 export const reviewStates = {
   waiting: 'waiting',
   reviewing: 'reviewing',
@@ -26,6 +29,7 @@ export const reviewStates = {
   completed: 'completed',
   failed: 'failed',
 } as const;
+
 export const reviewErrors = {
   invalid: 'review_invalid',
   stale: 'review_stale',
@@ -37,13 +41,16 @@ export const reviewErrors = {
   storage: 'review_storage',
   address: 'review_address',
 } as const;
+
 export const reviewVerdicts = {
   correct: 'correct',
   partial: 'partial',
   incorrect: 'incorrect',
   uncertain: 'uncertain',
 } as const;
+
 export const reviewProtocolVersion = 1;
+
 export const reviewJobStates = {
   timeout: 'timeout',
   submitted: 'submitted',

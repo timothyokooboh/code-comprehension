@@ -4,6 +4,7 @@ import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { launchCli, runCli } from '../support/cli.js';
+
 const fixture = fileURLToPath(new URL('../fixtures/mixed-quiz.json', import.meta.url));
 
 test('mixed submission shows per-question feedback automatically above the written answer', async ({
@@ -11,6 +12,7 @@ test('mixed submission shows per-question feedback automatically above the writt
 }) => {
   const app = await launchCli(['--quiz', fixture]);
   const directory = await mkdtemp(join(tmpdir(), 'mixed-browser-'));
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -76,6 +78,7 @@ test('written-only assessment has no numeric score and preserves its submitted a
   const path = join(directory, 'quiz.json');
   await writeFile(path, JSON.stringify(quiz));
   const app = await launchCli(['--quiz', path]);
+
   try {
     await page.goto(app.url);
     const answer = page.getByRole('textbox', { name: 'Your explanation' });
@@ -96,6 +99,7 @@ test('an unresolved submission locks answers and can be retried without changing
   page,
 }) => {
   const app = await launchCli(['--quiz', fixture]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -119,6 +123,7 @@ test('a lost acknowledgement survives reload and reconnects without another subm
   page,
 }) => {
   const app = await launchCli(['--quiz', fixture]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -153,6 +158,7 @@ test('offline pending answers reload and retry automatically when the runtime re
   page,
 }) => {
   const app = await launchCli(['--quiz', fixture]);
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
@@ -179,6 +185,7 @@ test('an accepted answer reconnects after process restart without another submit
 }) => {
   const app = await launchCli(['--quiz', fixture]);
   let resumed: Awaited<ReturnType<typeof launchCli>> | undefined;
+
   try {
     await page.goto(app.url);
     await page.getByRole('radio').first().check();
