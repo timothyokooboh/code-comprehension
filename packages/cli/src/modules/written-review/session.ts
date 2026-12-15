@@ -1,3 +1,4 @@
+import { recoveryVersion } from './constants.js';
 import {
   questionTypes,
   reviewStates,
@@ -18,9 +19,9 @@ import { type SavedReview } from './types.js';
 export function createReviewSession(
   quiz: Quiz | null,
   source: AssessmentSource,
-  resumeFile?: string,
+  resumeId?: string,
 ) {
-  const recovery = openRecovery(resumeFile);
+  const recovery = openRecovery(resumeId);
   const tokens = recovery.tokens;
   let url = recovery.data?.url ?? '';
   const state = createAssessmentState(quiz, source, loadRevision, {
@@ -70,7 +71,8 @@ export function createReviewSession(
         displayed: (value.questionIds ?? []).map((id, index) => ({ id, number: index + 1 })),
       };
     recovery.save({
-      version: 1,
+      version: recoveryVersion,
+      jobNumber: review.jobNumber,
       sessionId: review.sessionId,
       url,
       token: tokens.reviewer,
@@ -99,7 +101,6 @@ export function createReviewSession(
     tokens,
     bind,
     expiresAt: recovery.expiresAt,
-    path: recovery.path,
     port: recovery.data ? Number(new URL(recovery.data.url).port) : undefined,
     release: recovery.release,
     remove: recovery.remove,

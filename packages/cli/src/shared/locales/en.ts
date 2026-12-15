@@ -37,10 +37,9 @@ export const messages = {
 
   review: {
     address:
-      'The saved local address is unavailable. Stop the process using that port and retry --resume-review with the same recovery file. No new session was started.',
-    failure: 'Report a failed review using the current submission identity JSON.',
-    resume:
-      'Resume an interrupted review from its private recovery file at the same local address.',
+      'The saved local address is unavailable. Stop the process using that port and retry --resume-review with the same session ID. No new session was started.',
+    failure: 'Report a failed review using the session ID and job number.',
+    resume: 'Resume an interrupted review by session ID at the same local address.',
     close: 'Delete an inactive review session and its private recovery data.',
     recovery:
       'Session recovery data is missing or corrupt. The existing quiz cannot be resumed. Keep any browser draft; explicitly start a new quiz when ready.',
@@ -51,10 +50,10 @@ export const messages = {
     storage:
       'The private session could not be saved. Check local disk space and permissions before retrying.',
 
-    session: (path: string) => `Review session: ${path}`,
-    wait: 'Wait for written answers using a private review session file.',
+    session: (id: string) => `Review session: ${id}`,
+    wait: 'Wait for written answers using the review session ID.',
     feedback: 'Send structured written feedback from a JSON file.',
-    sessionOption: 'Private review session file for sending feedback.',
+    sessionOption: 'Review session ID for sending feedback.',
     invalid: 'Review data is invalid. Repair the reported fields and retry.',
     stale: 'This review no longer matches the active assessment or submission.',
     forbidden: 'This review session is not authorized.',

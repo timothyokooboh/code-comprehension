@@ -34,7 +34,7 @@ export async function startServer(
   port: number,
   quiz: Quiz | null = null,
   source: AssessmentSource = { kind: assessmentSourceKinds.file },
-  resumeFile?: string,
+  resumeId?: string,
   devUi?: string,
   explainer: Explainer | null = null,
   onClose: () => Promise<void> = async () => {},
@@ -42,7 +42,7 @@ export async function startServer(
   const assets = devUi ? null : await loadAssets(fileURLToPath(new URL('./web/', import.meta.url)));
   let developmentUi: Awaited<ReturnType<typeof startDevelopmentUi>> | undefined;
   const status: RuntimeStatus = { name: applicationName, status: runtimeReadyStatus };
-  const session = createReviewSession(quiz, source, resumeFile);
+  const session = createReviewSession(quiz, source, resumeId);
   const { state, review, tokens } = session;
   const server = createServer((request, response) => {
     if (Date.now() >= session.expiresAt) {
@@ -164,11 +164,11 @@ export async function startServer(
     await developmentUi?.close();
     session.release();
 
-    if (!resumeFile) session.remove();
+    if (!resumeId) session.remove();
 
     if (error instanceof CliError) throw error;
 
-    if (resumeFile) throw new ReviewError(reviewErrors.address);
+    if (resumeId) throw new ReviewError(reviewErrors.address);
 
     throw error;
   }
@@ -222,5 +222,5 @@ export async function startServer(
     return closing;
   }
 
-  return { reviewSession: session.path, url, close };
+  return { reviewSession: review.sessionId, url, close };
 }

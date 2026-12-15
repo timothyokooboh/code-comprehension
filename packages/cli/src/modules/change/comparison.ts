@@ -1,11 +1,12 @@
-import { remotePrefix } from './constants.js';
+import { privateGitExclusions } from '../code-evidence/constants.js';
+import { isEvidencePath } from '../code-evidence/policy.js';
 import type { ChangeComparison } from '@code-comprehension/quiz-contract';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { cliErrorCodes } from '../../shared/constants.js';
 import { CliError } from '../../shared/errors.js';
-import { gitTimeoutMs, maximumDiffBytes } from './constants.js';
+import { gitTimeoutMs, maximumDiffBytes, diffOptions, remotePrefix } from './constants.js';
 
 const execute = promisify(execFile);
 
@@ -77,18 +78,14 @@ export async function captureComparison(repo: string, target: string, explicitBa
 
   if (await git(root, ['ls-files', '--unmerged', '-z']))
     throw new CliError(cliErrorCodes.gitFailed);
-  let diff = await git(root, [
-    'diff',
-    '--no-ext-diff',
-    '--no-textconv',
-    '--binary',
-    baseline,
-    '--',
-  ]);
-  const tracked = splitPaths(await git(root, ['diff', '--name-only', '-z', baseline, '--']));
+  // Exclude private files before Git emits any content. Disable rename detection
+  // so the other side of a rename cannot pull a private baseline into the patch.
+  const pathspec = [baseline, '--', ...privateGitExclusions];
+  const tracked = splitPaths(await git(root, [...diffOptions, '--name-only', '-z', ...pathspec]));
   const untracked = splitPaths(
     await git(root, ['ls-files', '--others', '--exclude-standard', '-z']),
-  );
+  ).filter(isEvidencePath);
+  let diff = await git(root, [...diffOptions, '--binary', ...pathspec]);
 
   for (const path of untracked) {
     diff += await git(
@@ -102,7 +99,16 @@ export async function captureComparison(repo: string, target: string, explicitBa
     baseline,
     head,
     includesUncommitted:
-      (await git(root, ['status', '--porcelain', '-z', '--untracked-files=all'])).length > 0,
+      (
+        await git(root, [
+          'status',
+          '--porcelain',
+          '-z',
+          '--untracked-files=all',
+          '--',
+          ...privateGitExclusions,
+        ])
+      ).length > 0,
     files: [...tracked, ...untracked],
   };
   const fingerprint = createHash('sha256')

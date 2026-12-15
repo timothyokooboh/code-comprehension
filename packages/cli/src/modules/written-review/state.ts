@@ -5,6 +5,7 @@ import {
   reviewFeedbackSchema,
   reviewJobStates,
   reviewRetakeSchema,
+  reviewResultSchema,
   reviewStates,
   reviewSubmissionSchema,
   reviewTimings,
@@ -40,7 +41,7 @@ export function createWrittenReview(
   let attemptId = saved?.attemptId ?? saved?.submission?.attemptId ?? randomUUID();
   let questionIds = saved?.questionIds ?? saved?.submission?.questionIds ?? [];
   let leaseUntil = 0;
-  let leaseId: string | null = null;
+  let jobNumber = saved?.jobNumber ?? 0;
   let listener: (() => void) | null = null;
 
   function assertRevision(revision: string) {
@@ -124,18 +125,29 @@ export function createWrittenReview(
   function job() {
     if (!submission || Date.now() < leaseUntil) return { status: reviewJobStates.timeout };
     assertRevision(submission.revision);
-    persist({ sessionId, attemptId, questionIds, submission, feedback, failed: false });
+    const questions = getQuiz()!.questions.filter(
+      (q) => q.type === questionTypes.written && submission!.questionIds.includes(q.id),
+    );
+    // Persist before delivery, so a restarted server never reuses a job number.
+    persist({
+      sessionId,
+      attemptId,
+      questionIds,
+      submission,
+      feedback,
+      failed: false,
+      jobNumber: jobNumber + 1,
+    });
+    jobNumber++;
     failed = false;
-    leaseId = randomUUID();
     leaseUntil = Date.now() + reviewTimings.leaseMs;
 
     return {
       status: reviewJobStates.submitted,
-      leaseId,
-      submission,
-      questions: getQuiz()!.questions.filter(
-        (q) => q.type === questionTypes.written && submission!.questionIds.includes(q.id),
-      ),
+      sessionId,
+      jobNumber,
+      questions,
+      answers: Object.fromEntries(questions.map(({ id }) => [id, submission!.answers[id]])),
     };
   }
 
@@ -217,12 +229,38 @@ export function createWrittenReview(
     return value;
   }
 
+  function assignedSubmission(id: string, number: number) {
+    if (
+      !submission ||
+      sessionId !== id ||
+      jobNumber !== number ||
+      (!feedback && Date.now() >= leaseUntil)
+    )
+      throw new ReviewError(reviewErrors.stale);
+
+    return submission;
+  }
+
   function review(input: unknown) {
-    const value = validateFeedback(input);
+    const parsed = reviewResultSchema.safeParse(input);
+
+    if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
+    const result = parsed.data;
+    const { protocolVersion, revision, submissionId } = assignedSubmission(
+      result.sessionId,
+      result.jobNumber,
+    );
+    const value = validateFeedback({
+      protocolVersion,
+      sessionId,
+      revision,
+      attemptId,
+      submissionId,
+      reviews: result.reviews,
+    });
 
     if (feedback) return snapshot();
 
-    if (value.leaseId !== leaseId) throw new ReviewError(reviewErrors.stale);
     persist({ sessionId, attemptId, questionIds, submission, feedback: value });
     feedback = value;
 
@@ -233,22 +271,11 @@ export function createWrittenReview(
     const parsed = reviewFailureSchema.safeParse(input);
 
     if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
-    const value = parsed.data;
-
-    if (
-      !submission ||
-      feedback ||
-      value.leaseId !== leaseId ||
-      value.sessionId !== sessionId ||
-      value.revision !== submission.revision ||
-      value.attemptId !== submission.attemptId ||
-      value.submissionId !== submission.submissionId
-    )
-      throw new ReviewError(reviewErrors.stale);
+    if (feedback) throw new ReviewError(reviewErrors.stale);
+    const value = assignedSubmission(parsed.data.sessionId, parsed.data.jobNumber);
     assertRevision(value.revision);
     persist({ sessionId, attemptId, questionIds, submission, feedback, failed: true });
     failed = true;
-    leaseId = null;
     leaseUntil = 0;
     listener?.();
 
@@ -261,7 +288,6 @@ export function createWrittenReview(
     submission = null;
     feedback = null;
     failed = false;
-    leaseId = null;
     leaseUntil = 0;
     listener?.();
   }
@@ -302,6 +328,9 @@ export function createWrittenReview(
 
   return {
     sessionId,
+    get jobNumber() {
+      return jobNumber;
+    },
     snapshot,
     submit,
     wait,

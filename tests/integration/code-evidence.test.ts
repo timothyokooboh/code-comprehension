@@ -22,6 +22,7 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
     repo.git('add', '.');
     repo.git('commit', '-m', 'source evidence');
     repo.write('ignored.ts', 'secret ignored text');
+    repo.write('.env.local', 'sensitive configuration');
     symlinkSync('/etc/passwd', join(repo.path, 'outside.ts'));
     const prepared = runCli(['--prepare-change', '--repo', repo.path, '--target', 'main']);
     expect(prepared.status, prepared.stderr).toBe(0);
@@ -41,6 +42,7 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
       { path: '.git/config' },
       { path: 'example.ts', line: 999 },
       { path: 'example.ts', line: 1, endLine: 100 },
+      { path: '.env.local' },
     ];
     quiz.codeEvidence = [
       {
@@ -65,6 +67,8 @@ test('change code evidence is bounded, safe, immutable, and restored with the se
         .every((item: { status: string }) => item.status === 'unavailable'),
     ).toBe(true);
     expect(served.codeEvidence[6]).toMatchObject({ truncated: true });
+    expect(served.codeEvidence[7].status).toBe('unavailable');
+    expect(JSON.stringify(served)).not.toContain('sensitive configuration');
     expect(served.codeEvidence[6].lines.length).toBeLessThanOrEqual(46);
     expect(JSON.stringify(served)).not.toContain('fake source');
     repo.write('example.ts', 'changed after launch');

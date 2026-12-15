@@ -1,25 +1,22 @@
-import { minimatch } from 'minimatch';
+import { isEvidencePath } from '../code-evidence/policy.js';
+import picomatch from 'picomatch';
 import { createHash } from 'node:crypto';
 import { lstat, readFile, realpath } from 'node:fs/promises';
-import { isAbsolute, join, relative, sep } from 'node:path';
+import { join } from 'node:path';
 import { cliErrorCodes } from '../../shared/constants.js';
 import { CliError } from '../../shared/errors.js';
 import { excludedDirectories, sourceGlobOptions } from './constants.js';
 import { projectGit } from './project.js';
 import type { ProductSourceScope } from './types.js';
 
-const isExcluded = (path: string) => path.split('/').some((part) => excludedDirectories.has(part));
+const isExcluded = (path: string) =>
+  !isEvidencePath(path) || path.split('/').some((part) => excludedDirectories.has(part));
 const normalise = (path: string) => path.replace(/^\.\//, '').replace(/\/$/, '');
 
 async function fingerprint(root: string, path: string) {
   try {
-    const resolved = relative(await realpath(root), await realpath(join(root, path)));
-
-    if (
-      resolved.split(sep)[0] === '../..' ||
-      isAbsolute(resolved) ||
-      isExcluded(resolved.split(sep).join('/'))
-    )
+    const target = join(root, path);
+    if ((await realpath(target)) !== target)
       throw new CliError(cliErrorCodes.productSourcesUnavailable);
 
     if (!(await lstat(join(root, path))).isFile())
@@ -41,20 +38,22 @@ export async function captureSourceInventory(
   scope: ProductSourceScope['scope'],
   references: string[] = [],
 ) {
+  const canonicalRoot = await realpath(root);
   const paths = (
     await projectGit(root, ['ls-files', '--cached', '--others', '--exclude-standard', '-z'])
   )
     .split('\0')
     .filter(Boolean);
-  const patterns = scope.sourcePatterns.map(normalise);
+  const visible = new Set(paths);
+  const patterns = scope.sourcePatterns
+    .map(normalise)
+    .map((pattern) => ({ pattern, matches: picomatch(pattern, sourceGlobOptions) }));
   const selected = paths.filter(
     (path) =>
       !isExcluded(path) &&
       patterns.some(
-        (pattern) =>
-          pattern === '.' ||
-          minimatch(path, pattern, sourceGlobOptions) ||
-          path.startsWith(`${pattern}/`),
+        ({ pattern, matches }) =>
+          pattern === '.' || matches(path) || path.startsWith(`${pattern}/`),
       ),
   );
   const supporting = [...scope.supportingFiles, ...references].map(normalise);
@@ -64,7 +63,7 @@ export async function captureSourceInventory(
   const sources = [];
 
   for (const path of inventory) {
-    const hash = await fingerprint(root, path);
+    const hash = visible.has(path) ? await fingerprint(canonicalRoot, path) : null;
 
     if (hash !== null || supporting.includes(path)) sources.push({ path, hash });
   }

@@ -10,3 +10,5 @@ export const gitTimeoutMs = 15_000;
 export const maximumDiffBytes = 16 * 1024 * 1024;
 
 export const remotePrefix = 'refs/remotes/';
+
+export const diffOptions = ['diff', '--no-ext-diff', '--no-textconv', '--no-renames'];

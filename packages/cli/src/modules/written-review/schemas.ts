@@ -1,3 +1,4 @@
+import { recoveryVersion } from './constants.js';
 import {
   activeAssessmentSchema,
   reviewFeedbackSchema,
@@ -11,7 +12,8 @@ export const recoveryDirectoryIdSchema = z.uuid();
 export const recoverySchema = z.strictObject({
   attemptId: z.uuid().optional(),
   questionIds: z.array(z.string()).optional(),
-  version: z.literal(1),
+  version: z.literal(recoveryVersion),
+  jobNumber: z.int().nonnegative(),
   sessionId: z.uuid(),
   expiresAt: z.number().int().positive(),
   url: z
