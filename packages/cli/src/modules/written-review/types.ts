@@ -9,6 +9,7 @@ export type SavedReview = {
   sessionId: string;
   submission: ReviewSubmission | null;
   feedback: ReviewFeedback | null;
+  jobNumber?: number;
   failed?: boolean;
   attemptId?: string;
   questionIds?: string[];

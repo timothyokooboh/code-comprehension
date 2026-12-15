@@ -1,5 +1,6 @@
 import type { Quiz } from '@code-comprehension/quiz-contract';
-import { readFile } from 'node:fs/promises';
+import { realpath } from 'node:fs/promises';
+import { readSource } from '../code-evidence/source.js';
 import { join } from 'node:path';
 import type { z } from 'zod';
 import { cliErrorCodes } from '../../shared/constants.js';
@@ -51,7 +52,7 @@ async function validateReferenceLines(root: string, quiz: Quiz) {
 
       if (count === undefined) {
         try {
-          count = (await readFile(join(root, reference.path), 'utf8')).split('\n').length;
+          count = (await readSource(await realpath(root), reference.path)).split('\n').length;
         } catch (cause) {
           throw new CliError(cliErrorCodes.productSourcesUnavailable, { cause });
         }

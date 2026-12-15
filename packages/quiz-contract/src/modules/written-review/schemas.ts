@@ -34,11 +34,21 @@ export const writtenFeedbackSchema = z.strictObject({
   references: z.array(sourceReferenceSchema).min(1),
 });
 
-export const reviewFailureSchema = z.strictObject({ ...identity, leaseId: z.uuid() });
+// Job numbers order deliveries within one session. Only the HTTP bearer authenticates a reviewer.
+const assignment = {
+  sessionId: z.uuid(),
+  jobNumber: z.int().positive(),
+};
+
+export const reviewFailureSchema = z.strictObject(assignment);
+
+export const reviewResultSchema = z.strictObject({
+  ...assignment,
+  reviews: z.array(writtenFeedbackSchema).min(1),
+});
 
 export const reviewFeedbackSchema = z.strictObject({
   ...identity,
-  leaseId: z.uuid(),
   reviews: z.array(writtenFeedbackSchema).min(1),
 });
 
@@ -73,8 +83,8 @@ export const reviewJobSchema = z.discriminatedUnion('status', [
   z.strictObject({ status: z.literal(reviewJobStates.completed) }),
   z.strictObject({
     status: z.literal(reviewJobStates.submitted),
-    leaseId: z.uuid(),
-    submission: reviewSubmissionSchema,
+    ...assignment,
+    answers: z.record(z.string(), z.array(z.string().max(reviewLimits.answerCharacters)).length(1)),
     questions: z.array(writtenQuestionSchema).min(1),
   }),
 ]);

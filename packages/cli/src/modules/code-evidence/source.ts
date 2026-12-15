@@ -1,20 +1,16 @@
 import { evidenceLimits, type SourceReference } from '@code-comprehension/quiz-contract';
+import { isEvidencePath } from './policy.js';
 import { constants } from 'node:fs';
 import { open, realpath } from 'node:fs/promises';
-import { isAbsolute, relative, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { maximumSourceBytes, openingExcerptLines } from './constants.js';
 
 export async function readSource(root: string, path: string) {
-  if (
-    isAbsolute(path) ||
-    path.includes('\\') ||
-    path.split('/').some((part) => part === '../..' || part === '.git')
-  )
-    throw new Error();
+  if (!isEvidencePath(path)) throw new Error();
   const target = resolve(root, path);
   const actual = await realpath(target);
 
-  if (actual !== target || relative(root, actual).startsWith('../..')) throw new Error();
+  if (actual !== target) throw new Error();
   const file = await open(actual, constants.O_RDONLY | constants.O_NOFOLLOW);
 
   try {

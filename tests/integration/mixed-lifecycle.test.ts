@@ -68,12 +68,11 @@ test('retaking pending mixed work rejects old feedback and delivers only the new
     expect(oldDisplay.status).toBe(409);
     expect(await (await fetch(app.url + '/api/assessment')).json()).toEqual(afterRetake);
     const oldFeedback = join(directory, 'old-feedback.json');
-    const { answers, questionIds, ...identity } = submission;
     await writeFile(
       oldFeedback,
       JSON.stringify({
-        ...identity,
-        leaseId: first.leaseId,
+        sessionId: first.sessionId,
+        jobNumber: first.jobNumber,
         reviews: [
           {
             questionId: 'explain',
@@ -94,8 +93,8 @@ test('retaking pending mixed work rejects old feedback and delivers only the new
     const second = { ...submission, attemptId: nextAttemptId, submissionId: randomUUID() };
     expect((await send('/api/review/submit', second)).ok).toBe(true);
     const nextJob = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
-    expect(nextJob.submission).toEqual(second);
-    expect(nextJob.leaseId).not.toBe(first.leaseId);
+    expect(nextJob.answers).toEqual({ explain: second.answers.explain });
+    expect(nextJob.jobNumber).not.toBe(first.jobNumber);
   } finally {
     await app.stop();
     await rm(directory, { recursive: true, force: true });
@@ -218,12 +217,11 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
     const feedbackPath = join(directory, 'feedback.json');
 
     async function feedback(job: typeof first) {
-      const { answers, questionIds, ...identity } = job.submission;
       await writeFile(
         feedbackPath,
         JSON.stringify({
-          ...identity,
-          leaseId: job.leaseId,
+          sessionId: job.sessionId,
+          jobNumber: job.jobNumber,
           reviews: [
             {
               questionId: 'explain',
@@ -262,7 +260,7 @@ test('a waiting reviewer receives subsequent attempts and session closure cancel
     submission = { ...submission, attemptId: nextAttemptId, submissionId: randomUUID() };
     expect((await submit()).ok).toBe(true);
     const second = await secondWait.job();
-    expect(second.submission.attemptId).toBe(nextAttemptId);
+    expect(second.jobNumber).toBeGreaterThan(first.jobNumber);
     expect((await feedback(first)).status).toBe(1);
     expect((await feedback(second)).status).toBe(0);
     expect((await feedback(second)).status).toBe(0);

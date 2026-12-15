@@ -1,3 +1,4 @@
+import { privateGitExclusions } from '../../code-evidence/constants.js';
 import { cliErrorCodes } from '../../../shared/constants.js';
 import { CliError } from '../../../shared/errors.js';
 import { messages } from '../../../shared/locales/en.js';
@@ -24,7 +25,9 @@ export async function captureProductExplainerEvidence(repo: string, plan: Produc
     for (const source of sources) inventory.set(source.path, source.hash!);
   }
   const revision = (await projectGit(repo, ['rev-parse', 'HEAD'])).trim();
-  const includesUncommitted = (await projectGit(repo, ['status', '--porcelain', '-z'])).length > 0;
+  const includesUncommitted =
+    (await projectGit(repo, ['status', '--porcelain', '-z', '--', ...privateGitExclusions]))
+      .length > 0;
 
   return {
     revision,

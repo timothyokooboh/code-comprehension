@@ -8,3 +8,5 @@ export const recoveryRoot = join(
 
 export const sessionName = 'session.json';
 export const lockName = 'runtime.lock';
+
+export const recoveryVersion = 2;

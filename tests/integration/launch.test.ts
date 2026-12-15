@@ -1,3 +1,4 @@
+import { browserCommand } from '../../packages/cli/src/shared/browser.js';
 import { expect, test } from 'vitest';
 import { launchCli, runCli } from '../support/cli.js';
 
@@ -45,4 +46,20 @@ test('an unavailable development UI gives actionable setup guidance', () => {
   expect(result.status).toBe(1);
   expect(result.stderr).toContain('Could not start the development UI.');
   expect(result.stderr).toContain('pnpm install');
+});
+
+test('browser launchers only receive the local viewer URL as a separate argument', () => {
+  const url = 'http://127.0.0.1:4123/explainer';
+  expect(browserCommand(url, 'darwin')).toEqual({ command: '/usr/bin/open', args: [url] });
+  expect(browserCommand(url, 'win32')).toEqual({
+    command: 'rundll32.exe',
+    args: ['url.dll,FileProtocolHandler', url],
+  });
+  expect(browserCommand(url, 'linux', 'Linux')).toEqual({ command: 'xdg-open', args: [url] });
+  expect(browserCommand(url, 'linux', 'Microsoft WSL2')).toEqual({
+    command: 'explorer.exe',
+    args: [url],
+  });
+  expect(() => browserCommand('https://example.org')).toThrow();
+  expect(() => browserCommand(url + '?other=1')).toThrow();
 });

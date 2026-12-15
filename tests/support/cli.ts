@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +47,17 @@ export async function launchCli(args: string[] = [], env: NodeJS.ProcessEnv = pr
       url,
       get reviewSession() {
         return output.match(/Review session: (.+)/)?.[1];
+      },
+      get recoveryFile() {
+        const id = output.match(/Review session: ([a-f0-9-]{36})/)?.[1];
+        if (!id) throw new Error('Missing public session ID');
+
+        return join(
+          tmpdir(),
+          `comprehension-sessions-${process.getuid?.() ?? 'local'}`,
+          id,
+          'session.json',
+        );
       },
       async stop(signal: NodeJS.Signals = 'SIGTERM') {
         child.kill(signal);

@@ -33,8 +33,8 @@ test('retake during written review clears the current UI and survives reload', a
     await page.getByRole('button', { name: 'Submit answers' }).click();
     await expect(page.getByText(/MCQ score:/)).toBeVisible();
     const second = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
-    expect(second.submission.attemptId).not.toBe(first.submission.attemptId);
-    expect(second.submission.answers.explain).toEqual(['My new explanation.']);
+    expect(second.jobNumber).toBeGreaterThan(first.jobNumber);
+    expect(second.answers.explain).toEqual(['My new explanation.']);
   } finally {
     await app.stop();
   }

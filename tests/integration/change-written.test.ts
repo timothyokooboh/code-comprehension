@@ -77,7 +77,7 @@ test('discarding an interrupted change review removes its comparison and quiz fi
     const closed = runCli(['--close-review', app.reviewSession!]);
     expect(closed.status, closed.stderr).toBe(0);
     expect(existsSync(prepared.directory)).toBe(false);
-    expect(existsSync(app.reviewSession!)).toBe(false);
+    expect(existsSync(app.recoveryFile)).toBe(false);
   } finally {
     repo.dispose();
   }

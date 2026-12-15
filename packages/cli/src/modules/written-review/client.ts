@@ -1,4 +1,4 @@
-import { readRecovery } from './recovery.js';
+import { readRecovery, recoveryFile } from './recovery.js';
 import { readFile } from 'node:fs/promises';
 import {
   reviewJobSchema,
@@ -11,9 +11,9 @@ import {
 } from '@code-comprehension/quiz-contract';
 import { ReviewError } from './state.js';
 
-export async function requestReview(sessionFile: string, feedbackFile?: string, failure = false) {
+export async function requestReview(sessionId: string, feedbackFile?: string, failure = false) {
   try {
-    const session = readRecovery(sessionFile);
+    const session = readRecovery(recoveryFile(sessionId));
     const url = new URL(session.url);
 
     if (
@@ -29,6 +29,8 @@ export async function requestReview(sessionFile: string, feedbackFile?: string, 
     )
       throw new ReviewError(reviewErrors.invalid);
     const body = feedbackFile ? await readFile(feedbackFile, 'utf8') : undefined;
+
+    if (body === '') throw new ReviewError(reviewErrors.invalid);
 
     for (;;) {
       const response = await fetch(
@@ -56,6 +58,8 @@ export async function requestReview(sessionFile: string, feedbackFile?: string, 
       const parsed = (body ? reviewSnapshotSchema : reviewJobSchema).safeParse(data);
 
       if (!parsed.success) throw new ReviewError(reviewErrors.invalid, parsed.error.issues);
+
+      if (body) return { status: parsed.data.status };
 
       if (parsed.data.status !== reviewJobStates.timeout) return parsed.data;
     }

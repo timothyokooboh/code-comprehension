@@ -107,10 +107,20 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
     const wait = runCli(['--wait-review', app.reviewSession!]);
     expect(wait.status, wait.stderr).toBe(0);
     const job = JSON.parse(wait.stdout);
-    expect(job.submission).toEqual(submission);
-    const feedback = {
-      ...submission,
-      leaseId: job.leaseId,
+    expect(app.reviewSession).toBe(session.sessionId);
+    expect(Object.keys(job).sort()).toEqual([
+      'answers',
+      'jobNumber',
+      'questions',
+      'sessionId',
+      'status',
+    ]);
+    expect(job.answers).toEqual(submission.answers);
+    expect(job.jobNumber).toBe(1);
+    expect(wait.stdout).not.toContain(session.token);
+    const review = {
+      sessionId: job.sessionId,
+      jobNumber: job.jobNumber,
       reviews: [
         {
           questionId: 'explain',
@@ -122,7 +132,6 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
         },
       ],
     };
-    const { answers: _, questionIds: __, ...review } = feedback;
     const feedbackPath = join(directory, 'feedback.json');
     await writeFile(feedbackPath, JSON.stringify(review));
     await writeFile(
@@ -137,7 +146,7 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
     ]);
     expect(invalid.status).toBe(1);
     expect(invalid.stderr).toContain('reviews.0.summary');
-    await writeFile(feedbackPath, JSON.stringify({ ...review, attemptId: randomUUID() }));
+    await writeFile(feedbackPath, JSON.stringify({ ...review, sessionId: randomUUID() }));
     expect(
       runCli(['--review-feedback', feedbackPath, '--review-session', app.reviewSession!]).status,
     ).toBe(1);
@@ -149,7 +158,11 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
       app.reviewSession!,
     ]);
     expect(unsupported.status).toBe(1);
-    expect(unsupported.stderr).toContain('protocolVersion');
+    expect(unsupported.stderr).toContain('invalid');
+    await writeFile(feedbackPath, JSON.stringify({ ...review, jobNumber: job.jobNumber + 1 }));
+    expect(
+      runCli(['--review-feedback', feedbackPath, '--review-session', app.reviewSession!]).status,
+    ).toBe(1);
     await writeFile(feedbackPath, JSON.stringify(review));
     const result = runCli([
       '--review-feedback',
@@ -158,6 +171,7 @@ test('a disconnected submission is queued and reviewed through the public CLI', 
       app.reviewSession!,
     ]);
     expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({ status: 'completed' });
     expect(
       runCli(['--review-feedback', feedbackPath, '--review-session', app.reviewSession!]).status,
     ).toBe(0);
