@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Exact version in the tested archive
+        description: Enter the npm version to publish without the v prefix (e.g. 0.1.10)
         required: true
         type: string
 
