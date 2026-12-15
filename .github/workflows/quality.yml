@@ -37,6 +37,8 @@ jobs:
         run: pnpm typecheck
       - name: Build runtime and docs
         run: pnpm build && pnpm docs:build
+      - name: Audit production dependencies including the browser UI
+        run: pnpm audit --prod --audit-level=high
       - name: Audit exact CLI bundle inputs
         run: |
           audit_dir=$(mktemp -d)
