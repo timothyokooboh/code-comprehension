@@ -84,12 +84,12 @@ only with `--product-bank`, and the resolved count stays with the running sessio
 
 ## Written review commands
 
-- --wait-review SESSION_FILE: wait for a submitted job; idle long polls renew internally.
-- --review-feedback INPUT --review-session SESSION_FILE: validate and deliver
+- --wait-review SESSION_ID: wait for a submitted job; idle long polls renew internally.
+- --review-feedback INPUT --review-session SESSION_ID: validate and deliver
   evidence-grounded feedback; invalid fields are reported for repair.
 
 Use the shared written review workflow for authorization, submission identity,
-evaluation and active-turn lifecycle. The runtime prints the private session path
+evaluation and active-turn lifecycle. The runtime prints the public review session ID
 on launch. These commands use the existing agent, not a model API.
 
 Product checks and launches accept --format mcq|written|mixed; launch defaults to mcq.

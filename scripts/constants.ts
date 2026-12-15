@@ -5,6 +5,11 @@ export const output = new URL('../packages/cli/dist/', import.meta.url);
 
 export const references = [
   {
+    source: 'skill-safety',
+    name: 'safety',
+    skills: ['change-quiz', 'change-explainer', 'product-quiz', 'product-explainer'],
+  },
+  {
     source: 'editorial-pass',
     name: 'editorial-pass',
     skills: ['change-quiz', 'change-explainer', 'product-quiz', 'product-explainer'],
