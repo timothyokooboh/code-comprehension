@@ -249,3 +249,39 @@ test('the pre-release CLI advertises change flags and rejects retired PR flags',
     expect(runCli([flag]).status).not.toBe(0);
   }
 });
+
+test('omits credential files from both sides of a change and from untracked evidence', () => {
+  const repo = createRepository();
+  try {
+    repo.write('.env.production', 'PRIVATE_DATA_OLD');
+    repo.git('add', '.');
+    repo.git('commit', '-m', 'baseline');
+    const baseline = repo.git('rev-parse', 'HEAD');
+    repo.write('.env.production', 'PRIVATE_DATA_NEW');
+    repo.write('.npmrc', 'PRIVATE_DATA_STAGED');
+    repo.git('add', '.');
+    repo.write('local.pem', 'PRIVATE_DATA_UNTRACKED');
+    repo.write('payment.ts', 'export const retries = 3;');
+    const result = runCli([
+      '--prepare-change',
+      '--repo',
+      repo.path,
+      '--target',
+      'main',
+      '--baseline',
+      baseline,
+    ]);
+    expect(result.status, result.stderr).toBe(0);
+    const session = JSON.parse(result.stdout);
+    try {
+      const diff = readFileSync(session.diffPath, 'utf8');
+      expect(diff).not.toContain('PRIVATE_DATA');
+      expect(diff).toContain('retries = 3');
+      expect(session.comparison.files).toEqual(['payment.ts']);
+    } finally {
+      runCli(['--discard-change', session.directory]);
+    }
+  } finally {
+    repo.dispose();
+  }
+});

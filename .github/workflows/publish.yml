@@ -1,0 +1,49 @@
+name: Stage verified runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Enter the npm version to stage without the v prefix (e.g. 0.1.10)
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && github.repository == 'timothyokooboh/code-comprehension'
+    runs-on: ubuntu-latest
+    environment: npm
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - name: Find the successful Quality run for this exact main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow quality.yml --branch main \
+            --event push --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          echo "QUALITY_RUN=$run_id" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: runtime-archive
+          run-id: ${{ env.QUALITY_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0' # Includes npm 11.21.3 with staged publishing
+          package-manager-cache: false
+      - name: Verify package identity and stage the tested tarball with provenance
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          tar -xOf code-comprehension.tgz package/package.json | jq -e --arg version "$RELEASE_VERSION" '
+            .name == "@inspiretim_24/code-comprehension" and .version == $version
+            and ((.dependencies // {}) | length == 0)'
+          npm stage publish ./code-comprehension.tgz --access public --provenance --ignore-scripts
+          echo "Staged @inspiretim_24/code-comprehension@$RELEASE_VERSION for review. Approve it in Staged Packages on npm with 2FA to publish." >> "$GITHUB_STEP_SUMMARY"

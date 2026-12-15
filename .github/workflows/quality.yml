@@ -37,6 +37,15 @@ jobs:
         run: pnpm typecheck
       - name: Build runtime and docs
         run: pnpm build && pnpm docs:build
+      - name: Audit production dependencies including the browser UI
+        run: pnpm audit --prod --audit-level=high
+      - name: Audit exact CLI bundle inputs
+        run: |
+          audit_dir=$(mktemp -d)
+          cp packages/cli/dist/runtime-dependencies.json "$audit_dir/package.json"
+          cd "$audit_dir"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=moderate
       - name: Pack runtime
         run: pnpm --dir packages/cli pack --out ../../artifacts/code-comprehension.tgz
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -87,7 +96,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Install archive with consumer Node version
         run: |
-          npm install --prefix "$RUNNER_TEMP/runtime" --engine-strict --no-audit --no-fund ./artifacts/code-comprehension.tgz
+          npm install --ignore-scripts --offline --prefix "$RUNNER_TEMP/runtime" --engine-strict --no-audit --no-fund ./artifacts/code-comprehension.tgz
           echo "TEST_CLI_NODE=$(command -v node)" >> "$GITHUB_ENV"
           echo "TEST_CLI_ENTRY=$RUNNER_TEMP/runtime/node_modules/@inspiretim_24/code-comprehension/dist/index.js" >> "$GITHUB_ENV"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6

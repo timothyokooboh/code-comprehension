@@ -6,7 +6,7 @@ import {
   type Explainer,
   type Quiz,
 } from '@code-comprehension/quiz-contract';
-import open from 'open';
+import { openLocalBrowser } from './browser.js';
 import { cliErrorCodes } from './constants.js';
 import { CliError } from './errors.js';
 import { loadQuiz } from './load-quiz.js';
@@ -34,7 +34,7 @@ function registerShutdown(app: LocalApplication, cleanup: () => Promise<void>) {
 
 async function openBrowser(url: string) {
   try {
-    await open(url);
+    await openLocalBrowser(url);
   } catch {
     console.warn(messages.browserUnavailable(url));
   }

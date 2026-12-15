@@ -101,3 +101,25 @@ App bootstrapping and package public entry points stay at the source root.
 Reuse shared package contracts rather than copying schemas into consuming apps.
 Packages containing only shared controls or design tokens need no empty feature
 modules. VitePress keeps its framework-required `.vitepress/` entry structure.
+
+## Releasing the runtime
+
+The CLI build records exact bundled libraries in `dist/runtime-dependencies.json`.
+Quality audits those versions and tests the tarball with offline installs.
+Review dependency changes and third-party notices before release.
+
+Configure npm trusted publishing for `@inspiretim_24/code-comprehension` once.
+Select the GitHub repository `timothyokooboh/code-comprehension`, workflow `publish.yml`
+and environment `npm`. Leave direct publishing and dist-tag management unchecked.
+Restrict that environment to main and require a release reviewer in GitHub.
+This workflow needs no saved npm token.
+
+1. Merge the runtime version change. Wait for Quality on main to pass.
+2. Run **Stage verified runtime** from main with the exact version (e.g. `0.1.10`).
+   Approve the GitHub deployment to stage the archive tested on that commit.
+   If the artifact expired, rerun the push checks for that commit first.
+3. Open **Staged Packages** on npm. Review the package, version and archive,
+   then approve with two-factor authentication to make the release public.
+4. Verify the published package, integrity and provenance on npm. Then update the
+   pinned runtime and matching skill instructions together. Keep active sessions
+   on their original runtime until they finish.

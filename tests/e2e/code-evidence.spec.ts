@@ -134,13 +134,12 @@ test('written feedback uses the question snapshot even when the reviewer omits t
         .fill('Old feedback belongs to an earlier attempt.');
       await page.getByRole('button', { name: 'Submit answers' }).click();
       const job = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
-      const { answers, questionIds, ...identity } = job.submission;
       const path = `${repo.path}/feedback.json`;
       writeFileSync(
         path,
         JSON.stringify({
-          ...identity,
-          leaseId: job.leaseId,
+          sessionId: job.sessionId,
+          jobNumber: job.jobNumber,
           reviews: [
             {
               questionId: quiz.questions[0].id,

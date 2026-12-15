@@ -205,3 +205,26 @@ test.each([
     repo.dispose();
   }
 });
+
+test('filters broad product scopes and rejects explicit private or ignored supporting files', () => {
+  const repo = createRepository();
+
+  try {
+    prepareBank(repo);
+    repo.write('.gitignore', 'ignored.ts');
+    repo.write('ignored.ts', 'private');
+    repo.write('.env.ts', 'private');
+    repo.write('service-account.json', 'private');
+    expect(check(repo.path).status).toBe('reusable');
+
+    const path = join(repo.path, 'generated.json');
+    const input = JSON.parse(readFileSync(path, 'utf8'));
+    for (const file of ['.env.ts', 'ignored.ts', 'service-account.json']) {
+      input.scope.supportingFiles = [file];
+      repo.write('generated.json', JSON.stringify(input));
+      expect(runCli(['--save-product', path, '--repo', repo.path]).status).toBe(1);
+    }
+  } finally {
+    repo.dispose();
+  }
+});

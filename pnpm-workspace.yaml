@@ -4,3 +4,7 @@ packages:
 
 onlyBuiltDependencies:
   - esbuild
+
+# Keep Mermaid's sanitizer above the affected range in GHSA-hrxw-jjj6-2g2j.
+overrides:
+  'mermaid>dompurify': 3.5.1

@@ -104,7 +104,8 @@ export function readRecovery(file: string) {
       throw new ReviewError(reviewErrors.recovery);
     const parsed = recoverySchema.safeParse(JSON.parse(readFileSync(file, 'utf8')));
 
-    if (!parsed.success) throw new ReviewError(reviewErrors.recovery);
+    if (!parsed.success || recoveryFile(parsed.data.sessionId) !== file)
+      throw new ReviewError(reviewErrors.recovery);
 
     if (parsed.data.expiresAt <= Date.now()) throw new ReviewError(reviewErrors.expired);
     const { assessment, sessionId, submission, feedback, attemptId, questionIds } = parsed.data;
@@ -198,10 +199,19 @@ function sweepExpired() {
   }
 }
 
-export function openRecovery(file?: string) {
+export function recoveryFile(id: string) {
+  if (!recoveryDirectoryIdSchema.safeParse(id).success)
+    throw new ReviewError(reviewErrors.recovery);
+
+  return join(recoveryRoot, id, sessionName);
+}
+
+export function openRecovery(resumeId?: string) {
   try {
     privateDirectory(recoveryRoot);
-    const directory = file ? sessionDirectory(file) : join(recoveryRoot, randomUUID());
+    const sessionId = resumeId ?? randomUUID();
+    const file = resumeId === undefined ? undefined : recoveryFile(resumeId);
+    const directory = file ? sessionDirectory(file) : join(recoveryRoot, sessionId);
 
     if (!file) privateDirectory(directory);
     const release = acquire(directory);
@@ -225,9 +235,8 @@ export function openRecovery(file?: string) {
     const path = join(directory, sessionName);
 
     return {
-      path,
       data,
-      sessionId: data?.sessionId ?? randomUUID(),
+      sessionId,
       expiresAt: data?.expiresAt ?? Date.now() + reviewTimings.retentionMs,
       tokens: {
         browser: data?.browserToken ?? randomBytes(32).toString('hex'),
@@ -254,9 +263,9 @@ export function openRecovery(file?: string) {
   }
 }
 
-export function closeRecovery(file: string) {
+export function closeRecovery(id: string) {
   try {
-    const directory = sessionDirectory(file);
+    const directory = sessionDirectory(recoveryFile(id));
     acquire(directory);
     removeSession(directory);
   } catch (error) {

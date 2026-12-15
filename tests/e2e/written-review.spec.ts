@@ -29,13 +29,12 @@ test('mixed submission shows per-question feedback automatically above the writt
     expect(wait.status, wait.stderr).toBe(0);
     const job = JSON.parse(wait.stdout);
     await expect(page.getByRole('status').getByText('Reviewing your answer…')).toBeVisible();
-    const { answers, questionIds, ...identity } = job.submission;
     const feedbackPath = join(directory, 'feedback.json');
     await writeFile(
       feedbackPath,
       JSON.stringify({
-        ...identity,
-        leaseId: job.leaseId,
+        sessionId: job.sessionId,
+        jobNumber: job.jobNumber,
         reviews: [
           {
             questionId: 'explain',
@@ -148,7 +147,12 @@ test('a lost acknowledgement survives reload and reconnects without another subm
     await page.unroute('**/api/review/state');
     await expect(page.getByText('MCQ score: 1 of 2 (50%)')).toBeVisible();
     const job = runCli(['--wait-review', app.reviewSession!]);
-    expect(JSON.parse(job.stdout).submission).toEqual(submitted);
+    expect(JSON.parse(job.stdout).answers).toEqual({
+      explain: ['The provider may have charged already.'],
+    });
+    expect(submitted).toMatchObject({
+      answers: { explain: ['The provider may have charged already.'] },
+    });
   } finally {
     await app.stop();
   }

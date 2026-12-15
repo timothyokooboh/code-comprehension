@@ -98,7 +98,7 @@ temporary. There is no score-history dashboard.
 To inspect the available commands:
 
 ```sh
-npx --yes --package=@inspiretim_24/code-comprehension@0.1.8 code-comprehension --help
+npx --ignore-scripts --package=@inspiretim_24/code-comprehension@0.1.10 code-comprehension --help
 ```
 
 Normally, your agent handles preparation, generation, validation, and launch.

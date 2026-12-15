@@ -56,3 +56,11 @@ export const cliErrorCodes = {
   startupFailed: 'startup_failed',
   shutdownFailed: 'shutdown_failed',
 } as const;
+
+export const browserLaunchers = {
+  mac: '/usr/bin/open',
+  windows: 'rundll32.exe',
+  windowsHandler: 'url.dll,FileProtocolHandler',
+  linux: 'xdg-open',
+  wsl: 'explorer.exe',
+} as const;

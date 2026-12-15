@@ -28,6 +28,8 @@ test('a crashed runtime resumes the same accepted submission without browser res
     body: JSON.stringify(submission),
   });
   expect(response.status).toBe(200);
+  const before = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
+  expect(before.jobNumber).toBe(1);
   await app.stop('SIGKILL');
   const resumed = await launchCli(['--resume-review', app.reviewSession!]);
 
@@ -37,11 +39,13 @@ test('a crashed runtime resumes the same accepted submission without browser res
     expect(current.sessionId).toBe(session.sessionId);
     const job = runCli(['--wait-review', resumed.reviewSession!]);
     expect(job.status, job.stderr).toBe(0);
-    expect(JSON.parse(job.stdout).submission).toEqual(submission);
+    const after = JSON.parse(job.stdout);
+    expect(after.jobNumber).toBeGreaterThan(before.jobNumber);
+    expect(after.answers).toEqual({ explain: submission.answers.explain });
   } finally {
     await resumed.stop();
   }
-  await expect(access(app.reviewSession!)).rejects.toThrow();
+  await expect(access(app.recoveryFile)).rejects.toThrow();
   const missing = runCli(['--resume-review', app.reviewSession!]);
   expect(missing.status).toBe(1);
   expect(missing.stderr).toContain('recovery');
@@ -76,8 +80,8 @@ test('completed feedback survives restart and duplicate runtimes are rejected', 
   expect(submit.ok).toBe(true);
   const job = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
   const feedback = {
-    ...identity,
-    leaseId: job.leaseId,
+    sessionId: job.sessionId,
+    jobNumber: job.jobNumber,
     reviews: [
       {
         questionId: 'explain',
@@ -101,7 +105,10 @@ test('completed feedback survives restart and duplicate runtimes are rejected', 
     const response = await fetch(resumed.url + '/api/review/state', {
       headers: { Authorization: 'Bearer ' + session.token },
     });
-    expect(await response.json()).toMatchObject({ status: 'completed', feedback });
+    expect(await response.json()).toMatchObject({
+      status: 'completed',
+      feedback: { ...identity, reviews: feedback.reviews },
+    });
   } finally {
     await resumed.stop();
     await rm(directory, { recursive: true, force: true });
@@ -112,12 +119,12 @@ test('corrupt recovery never launches a fresh quiz and can be explicitly discard
   const { writeFile } = await import('node:fs/promises');
   const app = await launchCli(['--quiz', fixture]);
   await app.stop('SIGKILL');
-  await writeFile(app.reviewSession!, '{broken');
+  await writeFile(app.recoveryFile, '{broken');
   const result = runCli(['--resume-review', app.reviewSession!]);
   expect(result.status).toBe(1);
   expect(result.stderr).toContain('missing or corrupt');
   expect(runCli(['--close-review', app.reviewSession!]).status).toBe(0);
-  await expect(access(app.reviewSession!)).rejects.toThrow();
+  await expect(access(app.recoveryFile)).rejects.toThrow();
 });
 
 test('review failure is visible and reconnect retrieves the same pending job', async () => {
@@ -149,7 +156,10 @@ test('review failure is visible and reconnect retrieves the same pending job', a
     const file = join(directory, 'failure.json');
     await writeFile(
       file,
-      JSON.stringify({ ...identity, leaseId: JSON.parse(first.stdout).leaseId }),
+      JSON.stringify({
+        sessionId: session.sessionId,
+        jobNumber: JSON.parse(first.stdout).jobNumber,
+      }),
     );
     const failure = runCli(['--review-failure', file, '--review-session', app.reviewSession!]);
     expect(failure.status, failure.stderr).toBe(0);
@@ -159,8 +169,8 @@ test('review failure is visible and reconnect retrieves the same pending job', a
       })
     ).json();
     expect(state.status).toBe('failed');
-    expect(JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout).submission).toEqual(
-      JSON.parse(first.stdout).submission,
+    expect(JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout).answers).toEqual(
+      JSON.parse(first.stdout).answers,
     );
   } finally {
     await app.stop();
@@ -184,8 +194,8 @@ test('an expired lease requeues the same job and retention expiry deletes privat
   const app = await launchCli(['--quiz', fixture], env);
 
   try {
-    expect((await stat(app.reviewSession!)).mode & 0o077).toBe(0);
-    expect((await stat(dirname(app.reviewSession!))).mode & 0o077).toBe(0);
+    expect((await stat(app.recoveryFile)).mode & 0o077).toBe(0);
+    expect((await stat(dirname(app.recoveryFile))).mode & 0o077).toBe(0);
     const session = await (await fetch(app.url + '/api/review/session')).json();
     const identity = {
       protocolVersion: 1,
@@ -214,12 +224,15 @@ test('an expired lease requeues the same job and retention expiry deletes privat
     await writeFile(clock, String(now + 121_000));
     expect((await state()).status).toBe('disconnected');
     const replacement = JSON.parse(runCli(['--wait-review', app.reviewSession!]).stdout);
-    expect(replacement.submission).toEqual(JSON.parse(first.stdout).submission);
-    expect(replacement.leaseId).not.toBe(JSON.parse(first.stdout).leaseId);
+    expect(replacement.answers).toEqual(JSON.parse(first.stdout).answers);
+    expect(replacement.jobNumber).not.toBe(JSON.parse(first.stdout).jobNumber);
     const lateFailure = join(directory, 'late-failure.json');
     await writeFile(
       lateFailure,
-      JSON.stringify({ ...identity, leaseId: JSON.parse(first.stdout).leaseId }),
+      JSON.stringify({
+        sessionId: session.sessionId,
+        jobNumber: JSON.parse(first.stdout).jobNumber,
+      }),
     );
     expect(
       runCli(['--review-failure', lateFailure, '--review-session', app.reviewSession!]).status,
@@ -229,7 +242,7 @@ test('an expired lease requeues the same job and retention expiry deletes privat
     await writeFile(clock, String(now + 25 * 60 * 60 * 1000));
     const expired = runCli(['--resume-review', app.reviewSession!], env);
     expect(expired.status).toBe(1);
-    await expect(access(app.reviewSession!)).rejects.toThrow();
+    await expect(access(app.recoveryFile)).rejects.toThrow();
   } finally {
     await app.stop();
     await rm(directory, { recursive: true, force: true });
@@ -252,7 +265,7 @@ test('competing resumes cannot release or delete the surviving runtime ownership
 
   try {
     expect(runCli(['--close-review', app.reviewSession!]).status).toBe(1);
-    await expect(access(app.reviewSession!)).resolves.toBeUndefined();
+    await expect(access(app.recoveryFile)).resolves.toBeUndefined();
     expect((await fetch(owner.url + '/api/review/session')).ok).toBe(true);
   } finally {
     await owner.stop();
