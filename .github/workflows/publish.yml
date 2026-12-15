@@ -1,17 +1,17 @@
-name: Publish verified runtime
+name: Stage verified runtime
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Enter the npm version to publish without the v prefix (e.g. 0.1.10)
+        description: Enter the npm version to stage without the v prefix (e.g. 0.1.10)
         required: true
         type: string
 
 permissions: {}
 
 jobs:
-  publish:
+  stage:
     if: github.ref == 'refs/heads/main' && github.repository == 'timothyokooboh/code-comprehension'
     runs-on: ubuntu-latest
     environment: npm
@@ -36,13 +36,14 @@ jobs:
           github-token: ${{ github.token }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '24.13.0'
+          node-version: '24.24.0' # Includes npm 11.21.3 with staged publishing
           package-manager-cache: false
-      - name: Verify package identity and publish the tested tarball with provenance
+      - name: Verify package identity and stage the tested tarball with provenance
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
           tar -xOf code-comprehension.tgz package/package.json | jq -e --arg version "$RELEASE_VERSION" '
             .name == "@inspiretim_24/code-comprehension" and .version == $version
             and ((.dependencies // {}) | length == 0)'
-          npm publish ./code-comprehension.tgz --access public --provenance --ignore-scripts
+          npm stage publish ./code-comprehension.tgz --access public --provenance --ignore-scripts
+          echo "Staged @inspiretim_24/code-comprehension@$RELEASE_VERSION for review. Approve it in Staged Packages on npm with 2FA to publish." >> "$GITHUB_STEP_SUMMARY"
